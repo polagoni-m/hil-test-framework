@@ -33,6 +33,7 @@ hilstation = ["sim/*.yaml", "templates/*.j2"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+addopts = "-p pytester"
 markers = [
   "dut: needs the native_sim firmware image (build/dut/zephyr/zephyr.exe)",
 ]
