@@ -1,0 +1,33 @@
+# Time-compressed simulated life test (SYNTHETIC wear model).
+#
+# Nothing here was measured. Each unit on test is a defect-free unit drawn
+# from config/variation.yaml. Its gearbox/brush friction grows with
+# operating hours following a power law with a unit-specific
+# characteristic time tau (log-normally distributed across units):
+#
+#     friction(t) = friction(0) * (1 + growth * (t / tau)^k)      (tc and b)
+#     r_motor(t)  = r_motor(0)  * (1 + r_growth * (t / tau)^k)    (brush contact)
+#
+# At every inspection the unit's aged parameters are loaded into the
+# firmware's native_sim plant and the station runs a functional check (the
+# EOL load-test measurements below, judged with the EOL limits). The first
+# inspection a unit fails gives an interval-censored failure time; units
+# that never fail are right-censored at the end of the test. The Weibull
+# fit then sees only what a real inspection-based life test would see.
+
+units: 30
+seed: 4242
+inspection_interval_h: 250
+end_of_test_h: 5000
+
+wear:
+  k: 2.5                 # wear-curve exponent (accelerating wear)
+  growth: 1.0            # friction doubles at t = tau
+  r_growth: 0.05         # +5 % resistance at t = tau
+  tau_median_h: 3500
+  tau_sigma_ln: 0.30
+
+functional_check:
+  - speed_under_load_dyno
+  - load_current_120rpm
+  - no_load_current_120rpm
