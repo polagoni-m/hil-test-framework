@@ -1,0 +1,42 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "hilstation"
+version = "0.1.0"
+description = "End-of-line / HIL test-station framework: SCPI instrument layer (PyVISA, pyvisa-sim), pytest sequencer, SQLite + HTML reports, SPC/Cpk, Weibull and FMEA tools"
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.10"
+dependencies = [
+  "pyvisa>=1.13",
+  "pyvisa-sim>=0.6",
+  "pytest>=8",
+  "pyyaml>=6",
+  "jinja2>=3.1",
+  "numpy>=1.26",
+  "scipy>=1.11",
+  "matplotlib>=3.8",
+  "python-can>=4.3",
+  "pyserial>=3.5",
+]
+
+[project.optional-dependencies]
+dev = ["pillow>=10", "ruff>=0.5"]
+
+[tool.setuptools.packages.find]
+include = ["hilstation*"]
+
+[tool.setuptools.package-data]
+hilstation = ["sim/*.yaml", "templates/*.j2"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = [
+  "dut: needs the native_sim firmware image (build/dut/zephyr/zephyr.exe)",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"

@@ -1,0 +1,31 @@
+# Simulated end-of-line station: pyvisa-sim instruments + the motor
+# controller firmware on Zephyr native_sim. No hardware is involved.
+station:
+  id: EOL-SIM-01
+  visa_backend: sim          # pyvisa-sim; "py" or "ivi" for real instruments
+  sim_yaml: hilstation/sim/instruments.yaml
+
+instruments:
+  psu:  {resource: "TCPIP0::192.168.10.11::inst0::INSTR"}
+  dmm:  {resource: "TCPIP0::192.168.10.12::inst0::INSTR"}
+  dyno: {resource: "TCPIP0::192.168.10.13::inst0::INSTR"}
+
+dut:
+  kind: native_sim
+  exe: build/dut/zephyr/zephyr.exe      # built by firmware/build_dut.sh
+  can_interface: vcan0                  # tools/setup_vcan.sh
+  node_id: 1
+
+bench:
+  kind: simulated     # couple instruments to the native_sim plant (hilstation/sim/bench.py)
+  # Instrument noise model (1 sigma = sigma_abs + sigma_rel * |reading|).
+  # Assumed values, not taken from a datasheet.
+  noise:
+    psu.voltage:    {sigma_abs: 0.002, sigma_rel: 0.0002}
+    psu.current:    {sigma_abs: 0.0005, sigma_rel: 0.0005}
+    dmm.dc_current: {sigma_abs: 0.0001, sigma_rel: 0.0002}
+    dyno.speed:     {sigma_abs: 0.05, sigma_rel: 0.0}
+
+supply:
+  nominal_v: 12.0
+  current_limit_a: 3.0

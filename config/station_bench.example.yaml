@@ -1,0 +1,25 @@
+# Example config for a physical bench (NOT used or tested in this repo:
+# no real instruments were connected). Shows what changes when the
+# simulated instruments are replaced: VISA backend, resource strings, no
+# simulated bench, and the DUT console on a serial port.
+station:
+  id: EOL-BENCH-01
+  visa_backend: py           # pyvisa-py; use "ivi" for NI-VISA / Keysight IO Libraries
+
+instruments:
+  psu:  {resource: "TCPIP0::10.0.0.21::inst0::INSTR"}
+  dmm:  {resource: "USB0::0x0000::0x0000::SERIAL::INSTR"}
+  dyno: {resource: "ASRL/dev/ttyUSB1::INSTR"}
+
+dut:
+  kind: serial
+  serial_url: /dev/ttyACM0   # ST-LINK virtual COM port of the NUCLEO-G474RE
+  can_interface: can0        # SocketCAN adapter on the bench PC
+  node_id: 1
+
+bench:
+  kind: none
+
+supply:
+  nominal_v: 12.0
+  current_limit_a: 3.0
