@@ -1,0 +1,267 @@
+title: "Design/process FMEA: DC motor controller (DRV8871 driver board + NUCLEO-G474RE firmware)"
+scope: >
+  Failure modes of the motor-controller assembly and firmware that an end-of-line
+  test can or cannot catch. The board has not been built; this worksheet is a
+  design-review exercise tied to the simulated end-of-line test.
+rating_basis: >
+  1-10 scales in the style of the AIAG FMEA 4th edition tables. Ratings are
+  engineering judgement for a design review; occurrence is NOT based on field or
+  production data. Detection 2 = automated EOL measurement with a limit that the
+  failure clearly violates; 7-8 = no EOL coverage, found only by chance or in the
+  field. 'evidence' says whether the detection was shown in the simulated batch.
+
+failure_modes:
+  - id: FM01
+    item: Current-sense amplifier (INA180)
+    function: Scale supply current to 1.0 V/A for the ADC
+    mode: Wrong gain variant fitted (A2, 50 V/V, instead of A1, 20 V/V)
+    effect: Current loop delivers ~40 % of commanded current; OC protection threshold shifted
+    cause: Reel mix-up at pick-and-place; look-alike parts
+    prevention: Feeder verification, BOM-to-reel barcode check
+    detection_control: EOL current-sense check against the supply ammeter, locked rotor
+    detected_by: [bus_current_sense_error_ma, locked_rotor_current, armature_estimate_error_pct]
+    evidence: Injected defect (sense_amp_wrong_gain_variant) in batch L01
+    severity: 7
+    occurrence: 3
+    detection: 2
+
+  - id: FM02
+    item: Current-sense shunt (50 mOhm)
+    function: Convert supply current to a voltage
+    mode: Resistance out of tolerance (wrong value or poor solder joint)
+    effect: Current reading scaled wrongly; torque/current limits wrong
+    cause: Wrong part, solder voids under the shunt pads
+    prevention: AOI, solder-paste inspection
+    detection_control: EOL current-sense check
+    detected_by: [bus_current_sense_error_ma, armature_estimate_error_pct]
+    evidence: Covered by the same measurements as FM01; not injected separately
+    severity: 6
+    occurrence: 2
+    detection: 3
+
+  - id: FM03
+    item: Current-sense amplifier (INA180)
+    function: Provide a stable zero-current offset
+    mode: Output offset beyond the firmware's calibration range (> 0.1 V)
+    effect: Firmware latches SENSOR fault at boot; unit does not run
+    cause: Damaged amplifier (ESD), leakage on the sense node
+    prevention: ESD handling, conformal coat
+    detection_control: Boot log calibration state, idle fault flags
+    detected_by: [calibration_state, idle_fault_flags]
+    evidence: Not injected (plant offset varied only within +-9 mV)
+    severity: 5
+    occurrence: 2
+    detection: 2
+
+  - id: FM04
+    item: VM sense divider (100k / 22k)
+    function: Scale supply voltage for the ADC
+    mode: Wrong resistor value (e.g. 27k instead of 22k)
+    effect: Supply reading 18 % high; under-voltage protection trips ~1.4 V too late
+    cause: Wrong part placed
+    prevention: Feeder verification
+    detection_control: EOL VM accuracy and under-voltage trip-point ramp
+    detected_by: [vm_sense_error_pct, uv_trip_voltage, can_telem_vm_error_pct]
+    evidence: Injected defect (vm_divider_wrong_resistor) in batch L01
+    severity: 6
+    occurrence: 3
+    detection: 2
+
+  - id: FM05
+    item: DRV8871 current-limit resistor (R_ILIM)
+    function: Set the driver's I_TRIP above the firmware OC limit (1.8 A)
+    mode: I_TRIP below 1.8 A (R_ILIM too large)
+    effect: Firmware over-current fault never trips; only the 500 ms stall monitor protects the motor
+    cause: Wrong resistor, tolerance stack-up
+    prevention: Design margin (2.13 A nominal vs 1.8 A), 1 % resistor
+    detection_control: EOL over-current trip test into a locked rotor (critical, aborts)
+    detected_by: [oc_trip_time_ms, oc_safe_state_duty]
+    evidence: Injected defect (ilim_resistor_too_large) in batch L01
+    severity: 8
+    occurrence: 3
+    detection: 2
+
+  - id: FM06
+    item: DRV8871 H-bridge
+    function: Drive the motor in both directions
+    mode: One half-bridge open (damaged FET)
+    effect: Motor does not run or runs one direction only
+    cause: ESD, over-current damage during earlier test
+    prevention: ESD handling; current limit
+    detection_control: EOL speed step and speed under load
+    detected_by: [speed_120rpm_dyno, speed_rise_ms]
+    evidence: Not simulated (plant has no bridge-fault model); detection is a design claim
+    severity: 7
+    occurrence: 2
+    detection: 2
+
+  - id: FM07
+    item: Encoder / gearmotor
+    function: 48 counts per motor revolution for speed feedback
+    mode: Gearmotor with a different encoder resolution fitted (64 CPR)
+    effect: Speed regulated 25 % low; speed reported wrong
+    cause: Wrong motor variant in kit
+    prevention: Part-number scan at assembly
+    detection_control: EOL speed vs dynamometer
+    detected_by: [speed_estimate_error_rpm, speed_120rpm_dyno, speed_under_load_dyno]
+    evidence: Injected defect (wrong_encoder_cpr) in batch L01
+    severity: 6
+    occurrence: 3
+    detection: 2
+
+  - id: FM08
+    item: Encoder wiring
+    function: Correct A/B phase order
+    mode: A and B swapped
+    effect: Positive speed feedback; motor runs away to full duty
+    cause: Harness assembled mirrored
+    prevention: Keyed connector
+    detection_control: EOL speed step (overshoot, steady speed)
+    detected_by: [speed_120rpm_dyno, speed_overshoot_pct]
+    evidence: Not simulated (plant encoder has fixed phase order); detection is a design claim
+    severity: 8
+    occurrence: 3
+    detection: 2
+
+  - id: FM09
+    item: Gearbox
+    function: Low, stable friction
+    mode: Binding / high friction
+    effect: High no-load current, early wear-out, reduced torque margin
+    cause: Misaligned gears, contamination, wrong lubricant
+    prevention: Supplier incoming inspection
+    detection_control: EOL no-load and loaded current at 120 rpm
+    detected_by: [no_load_current_120rpm, load_current_120rpm]
+    evidence: Injected defect (tight_gearbox) in batch L01; wear-out in the synthetic life test
+    severity: 5
+    occurrence: 4
+    detection: 3
+
+  - id: FM10
+    item: Motor
+    function: Torque constant Kt within tolerance
+    mode: Weak magnets (low Kt)
+    effect: Higher current for the same load, less torque margin
+    cause: Magnet grade or magnetisation process
+    prevention: Supplier control plan
+    detection_control: EOL loaded current and speed under load
+    detected_by: [load_current_120rpm, speed_under_load_dyno]
+    evidence: Kt varied within +-7.5 % in batch L01; no gross defect injected
+    severity: 5
+    occurrence: 3
+    detection: 3
+
+  - id: FM11
+    item: CAN interface (SN65HVD230, termination)
+    function: Command and telemetry on the CAN bus
+    mode: No or intermittent CAN communication
+    effect: Host loses telemetry; commands not received (watchdog stops the motor)
+    cause: Transceiver damaged, missing termination, solder bridge
+    prevention: AOI
+    detection_control: EOL telemetry rate and heartbeat gap check
+    detected_by: [can_telem_rate_hz, can_frames_lost, can_speed_tracking_rpm]
+    evidence: Not injected (simulation uses a virtual CAN bus)
+    severity: 6
+    occurrence: 3
+    detection: 2
+
+  - id: FM12
+    item: Firmware image
+    function: Correct firmware version for the part revision
+    mode: Wrong or old image programmed
+    effect: Missing fixes; mismatched protection settings
+    cause: Programming station uses a stale file
+    prevention: Release process, image checksum at programming
+    detection_control: EOL firmware version and board check (critical)
+    detected_by: [firmware_version, firmware_board]
+    evidence: Checked on every unit
+    severity: 7
+    occurrence: 2
+    detection: 1
+
+  - id: FM13
+    item: Firmware command watchdog
+    function: Stop the motor within 200 ms when the host stops commanding
+    mode: Watchdog disabled or timeout misconfigured
+    effect: Motor keeps running after host failure (safety)
+    cause: Configuration error in a firmware build
+    prevention: Unit tests and SIL tests in the firmware CI
+    detection_control: EOL watchdog trip time and coast check
+    detected_by: [watchdog_trip_time_ms, coast_speed_after_timeout]
+    evidence: Checked on every unit (nominal 200 ms)
+    severity: 9
+    occurrence: 2
+    detection: 2
+
+  - id: FM14
+    item: Firmware stall monitor
+    function: Latch a stall fault after 500 ms at current with no motion
+    mode: Stall threshold misconfigured or monitor disabled
+    effect: Winding overheats in a jam
+    cause: Configuration error
+    prevention: Firmware SIL test
+    detection_control: EOL locked-rotor stall test
+    detected_by: [stall_trip_time_ms]
+    evidence: Checked on every unit
+    severity: 7
+    occurrence: 2
+    detection: 2
+
+  - id: FM15
+    item: Firmware CAN command validation
+    function: Reject frames with a bad CRC, DLC or range
+    mode: CRC check ineffective
+    effect: Corrupted command accepted; wrong setpoint applied
+    cause: Software defect
+    prevention: Unit tests of the protocol codec
+    detection_control: EOL bad-CRC injection
+    detected_by: [can_crc_rejects]
+    evidence: Checked on every unit (3 injected frames)
+    severity: 8
+    occurrence: 2
+    detection: 2
+
+  - id: FM16
+    item: Bulk capacitor on VM
+    function: Absorb regenerative energy and PWM ripple
+    mode: Missing or high ESR
+    effect: Over-voltage spikes during braking; ripple on current sense
+    cause: Part not placed, aged electrolytic
+    prevention: AOI
+    detection_control: None at EOL (no regeneration or ripple test)
+    detected_by: []
+    evidence: Gap - needs a braking/over-voltage step or a ripple measurement with a scope
+    severity: 6
+    occurrence: 3
+    detection: 8
+    action: Add an over-voltage trip ramp and a ripple measurement to the EOL plan
+
+  - id: FM17
+    item: DRV8871 thermal pad
+    function: Conduct heat to the PCB
+    mode: Thermal pad not soldered (voids)
+    effect: Thermal shutdown under sustained load in the field
+    cause: Insufficient paste, reflow profile
+    prevention: Stencil design, X-ray sampling
+    detection_control: None at EOL (test is too short to heat the driver)
+    detected_by: []
+    evidence: Gap - the plant has no thermal model
+    severity: 6
+    occurrence: 3
+    detection: 8
+    action: X-ray sampling or a thermal soak step with a thermal camera
+
+  - id: FM18
+    item: Motor connector and crimps
+    function: Reliable motor connection
+    mode: Intermittent contact
+    effect: Random resets of current loop, stall faults in the field
+    cause: Bad crimp, connector not fully latched
+    prevention: Crimp-height monitoring
+    detection_control: None reliable at EOL (intermittent)
+    detected_by: []
+    evidence: Gap - intermittent faults are rarely caught by a short functional test
+    severity: 6
+    occurrence: 4
+    detection: 7
+    action: Pull test on crimps; vibration screening on a sample basis

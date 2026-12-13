@@ -38,6 +38,7 @@ class FailureMode:
     detection_control: str = ""
     detected_by: list[str] = field(default_factory=list)
     action: str = ""
+    evidence: str = ""
 
     def __post_init__(self) -> None:
         for name in ("severity", "occurrence", "detection"):
@@ -87,8 +88,8 @@ def coverage(modes: list[FailureMode]) -> dict:
 
 
 COLUMNS = ["id", "item", "function", "mode", "effect", "cause", "prevention",
-           "detection_control", "detected_by", "severity", "occurrence", "detection", "rpn",
-           "action"]
+           "detection_control", "detected_by", "evidence", "severity", "occurrence", "detection",
+           "rpn", "action"]
 
 
 def rows(modes: list[FailureMode]) -> list[dict]:
@@ -100,7 +101,7 @@ def rows(modes: list[FailureMode]) -> list[dict]:
             "detection_control": m.detection_control,
             "detected_by": "; ".join(m.detected_by), "severity": m.severity,
             "occurrence": m.occurrence, "detection": m.detection, "rpn": m.rpn,
-            "action": m.action,
+            "action": m.action, "evidence": m.evidence,
         })
     return out
 
