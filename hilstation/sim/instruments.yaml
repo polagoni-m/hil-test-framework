@@ -1,0 +1,140 @@
+# pyvisa-sim definitions of the station's bench instruments.
+#
+# The SCPI subsets are modelled on common bench instruments (IEEE 488.2
+# common commands, SCPI SOURce/OUTPut/MEASure trees, SYSTem:ERRor? queue),
+# but the instruments are generic: no vendor's model is emulated.
+#
+# Measured values (MEAS...?) are NOT constants. Each measured quantity has
+# a "SIM:..." backdoor setter that only the simulated bench
+# (hilstation/sim/bench.py) uses: before every measurement it reads the
+# plant ground truth from the firmware's native_sim fixture, adds the
+# instrument's noise model and writes the result into the instrument, so
+# the test code reads it back through the normal SCPI query. Real
+# instruments never receive SIM: commands.
+spec: "1.1"
+
+devices:
+  psu:
+    eom:
+      TCPIP INSTR: {q: "\n", r: "\n"}
+      USB INSTR: {q: "\n", r: "\n"}
+      ASRL INSTR: {q: "\n", r: "\n"}
+    error:
+      error_queue:
+        - q: "SYST:ERR?"
+          default: '+0,"No error"'
+          command_error: '-100,"Command error"'
+          query_error: '-400,"Query error"'
+    dialogues:
+      - q: "*IDN?"
+        r: "HILSIM,PSU-30V3A,SIM-PSU-0001,1.0"
+      - q: "*RST"
+      - q: "*CLS"
+      - q: "*OPC?"
+        r: "1"
+    properties:
+      voltage:
+        default: 0.0
+        getter: {q: "VOLT?", r: "{:.4f}"}
+        setter: {q: "VOLT {:.4f}"}
+        specs: {min: 0.0, max: 30.0, type: float}
+      current_limit:
+        default: 0.1
+        getter: {q: "CURR?", r: "{:.4f}"}
+        setter: {q: "CURR {:.4f}"}
+        specs: {min: 0.0, max: 3.0, type: float}
+      output:
+        default: 0
+        getter: {q: "OUTP?", r: "{:d}"}
+        setter: {q: "OUTP {:d}"}
+        specs: {valid: [0, 1], type: int}
+      meas_voltage:
+        default: 0.0
+        getter: {q: "MEAS:VOLT?", r: "{:+.6E}"}
+        setter: {q: "SIM:MEAS:VOLT {:f}"}
+        specs: {min: -1.0, max: 40.0, type: float}
+      meas_current:
+        default: 0.0
+        getter: {q: "MEAS:CURR?", r: "{:+.6E}"}
+        setter: {q: "SIM:MEAS:CURR {:f}"}
+        specs: {min: -5.0, max: 5.0, type: float}
+
+  dmm:
+    eom:
+      TCPIP INSTR: {q: "\n", r: "\n"}
+      USB INSTR: {q: "\n", r: "\n"}
+      ASRL INSTR: {q: "\n", r: "\n"}
+    error:
+      error_queue:
+        - q: "SYST:ERR?"
+          default: '+0,"No error"'
+          command_error: '-100,"Command error"'
+          query_error: '-400,"Query error"'
+    dialogues:
+      - q: "*IDN?"
+        r: "HILSIM,DMM-6.5D,SIM-DMM-0001,1.0"
+      - q: "*RST"
+      - q: "*CLS"
+      - q: "*OPC?"
+        r: "1"
+    properties:
+      function:
+        default: "VOLT:DC"
+        getter: {q: "FUNC?", r: "{:s}"}
+        setter: {q: "FUNC {:s}"}
+        specs: {valid: ["VOLT:DC", "CURR:DC"], type: str}
+      dc_voltage:
+        default: 0.0
+        getter: {q: "MEAS:VOLT:DC?", r: "{:+.8E}"}
+        setter: {q: "SIM:VOLT:DC {:f}"}
+        specs: {min: -1000.0, max: 1000.0, type: float}
+      dc_current:
+        default: 0.0
+        getter: {q: "MEAS:CURR:DC?", r: "{:+.8E}"}
+        setter: {q: "SIM:CURR:DC {:f}"}
+        specs: {min: -10.0, max: 10.0, type: float}
+
+  dyno:
+    # Brake / dynamometer controller on the motor output: applies a load
+    # torque or locks the shaft, and measures shaft speed and torque.
+    eom:
+      TCPIP INSTR: {q: "\n", r: "\n"}
+      USB INSTR: {q: "\n", r: "\n"}
+      ASRL INSTR: {q: "\n", r: "\n"}
+    error:
+      error_queue:
+        - q: "SYST:ERR?"
+          default: '+0,"No error"'
+          command_error: '-100,"Command error"'
+          query_error: '-400,"Query error"'
+    dialogues:
+      - q: "*IDN?"
+        r: "HILSIM,DYNO-0.1NM,SIM-DYN-0001,1.0"
+      - q: "*RST"
+      - q: "*CLS"
+      - q: "*OPC?"
+        r: "1"
+    properties:
+      torque:
+        default: 0.0
+        getter: {q: "LOAD:TORQ?", r: "{:.6f}"}
+        setter: {q: "LOAD:TORQ {:.6f}"}
+        specs: {min: 0.0, max: 0.05, type: float}
+      lock:
+        default: 0
+        getter: {q: "LOAD:LOCK?", r: "{:d}"}
+        setter: {q: "LOAD:LOCK {:d}"}
+        specs: {valid: [0, 1], type: int}
+      speed:
+        default: 0.0
+        getter: {q: "MEAS:SPEED?", r: "{:+.6E}"}
+        setter: {q: "SIM:SPEED {:f}"}
+        specs: {min: -10000.0, max: 10000.0, type: float}
+
+resources:
+  TCPIP0::192.168.10.11::inst0::INSTR:
+    device: psu
+  TCPIP0::192.168.10.12::inst0::INSTR:
+    device: dmm
+  TCPIP0::192.168.10.13::inst0::INSTR:
+    device: dyno
