@@ -1,0 +1,233 @@
+# End-of-line limits for the motor controller (DRV8871 driver + NUCLEO-G474RE
+# firmware), as run on the simulated station.
+#
+# Where a limit comes from:
+#   [P1]   the firmware repository's documented behaviour and Kconfig/default
+#          configuration (github.com/polagoni-m/motor-controller-firmware,
+#          README "Results" and lib/motorctl/src/ctrl.c mc_ctrl_default_cfg)
+#   [NOM]  the nominal-unit run on this station (results/nominal_run/)
+#   [ENG]  engineering judgement, stated in the rationale
+# Bounds are inclusive. critical: true aborts the sequence on failure.
+part: MC-DRV8871-G474
+revision: A
+
+limits:
+  # -- 1 power-on ------------------------------------------------------------
+  supply_voltage:
+    lo: 11.9
+    hi: 12.1
+    units: V
+    critical: true
+    rationale: >
+      Station self-check: the supply must be at 12 V +-1 % before anything
+      else is judged. [ENG]
+  idle_supply_current:
+    hi: 0.020
+    units: A
+    critical: true
+    retries: 1
+    rationale: >
+      Bridge in coast after boot: the bridge draws no current. The plant does
+      not model MCU/regulator quiescent current, so on a real board this limit
+      would sit above the measured quiescent draw. Catches a bridge that is
+      driven at power-on. [P1][ENG]
+  calibration_state:
+    expected: ready
+    critical: true
+    rationale: Boot log must report the current-sense offset calibration done. [P1]
+
+  # -- 2 identity --------------------------------------------------------------
+  firmware_version:
+    expected: "0.1.0"
+    critical: true
+    rationale: Released firmware version for this part revision. [P1 main.c FW_VERSION]
+  firmware_board:
+    expected: native_sim/native
+    critical: true
+    rationale: Build target; would be nucleo_g474re/stm32g474xx on hardware. [P1]
+  idle_fault_flags:
+    expected: "0x00"
+    rationale: No latched fault after boot. [P1]
+
+  # -- 3 shell ----------------------------------------------------------------
+  shell_latency_max_ms:
+    hi: 250
+    units: ms
+    retries: 1
+    rationale: >
+      Worst of 20 'motor status' round trips, host wall clock. Generous because
+      native_sim runs slower than real time on a loaded host. [ENG]
+
+  # -- 4 supply sense / under-voltage ---------------------------------------------
+  vm_sense_error_pct:
+    lo: -2.0
+    hi: 2.0
+    units: "%"
+    retries: 1
+    rationale: >
+      Firmware VM reading vs supply. The 100k/22k divider with 1 % resistors
+      gives up to about +-1.6 % ratio error; +-2 % leaves room for ADC error. [ENG]
+  uv_trip_voltage:
+    lo: 8.75
+    hi: 9.25
+    units: V
+    rationale: >
+      Under-voltage fault at 9.0 V (mc_fault_cfg.uv_v) found with a 50 mV
+      supply ramp; +-0.25 V allows divider tolerance plus one ramp step. [P1]
+  uv_fault_cleared:
+    expected: "0x00"
+    rationale: Fault clears once VM is back above 9.5 V (0.5 V hysteresis). [P1]
+
+  # -- 5 current sense ------------------------------------------------------------
+  locked_rotor_current:
+    lo: 0.76
+    hi: 0.84
+    units: A
+    rationale: >
+      Current loop holds the 0.8 A command into a locked rotor, measured
+      with the DMM in the motor lead; +-5 %. [P1 README: 0.8 mA RMS tracking]
+  bus_current_sense_error_ma:
+    lo: -12
+    hi: 12
+    units: mA
+    rationale: >
+      Firmware supply-current reading vs the supply's ammeter at ~0.18 A bus
+      current. INA180A1 gain error and shunt tolerance (about +-2 % combined)
+      plus offset-calibration residual and 1 LSB = 0.8 mA ADC noise. [ENG]
+  armature_estimate_error_pct:
+    lo: -5
+    hi: 5
+    units: "%"
+    rationale: Observer estimate of armature current vs DMM. [ENG]
+
+  # -- 6 speed step ----------------------------------------------------------------
+  speed_rise_ms:
+    lo: 40
+    hi: 80
+    units: ms
+    rationale: >
+      10-90 % rise of the 0 -> 120 rpm step. The firmware's SIL result is
+      57 ms with nominal parameters; +-40 % covers motor-constant and inertia
+      tolerance. [P1]
+  speed_overshoot_pct:
+    hi: 5.0
+    units: "%"
+    rationale: 2-DOF PI is designed for ~0 % overshoot (SIL 0.3 %). [P1]
+  speed_settling_ms:
+    hi: 200
+    units: ms
+    rationale: Settling into +-2 % (SIL 124 ms with nominal parameters). [P1]
+  speed_120rpm_dyno:
+    lo: 118.0
+    hi: 122.0
+    units: rpm
+    rationale: Steady-state speed at the output shaft, dynamometer reading. [P1][ENG]
+  speed_estimate_error_rpm:
+    lo: -2.0
+    hi: 2.0
+    units: rpm
+    rationale: >
+      Firmware speed estimate vs dynamometer. One encoder count per 10 ms
+      window is 2.7 rpm at the output, averaged over 5 readings. Catches a
+      wrong encoder or gearbox. [P1 design notes]
+  no_load_current_120rpm:
+    lo: 0.10
+    hi: 0.30
+    units: A
+    rationale: >
+      Armature current at 120 rpm, no load (friction torque / Kt). Catches a
+      tight gearbox or a dragging brake. [NOM][ENG]
+
+  # -- 7 load ---------------------------------------------------------------------
+  speed_under_load_dyno:
+    lo: 117.6
+    hi: 122.4
+    units: rpm
+    rationale: Speed held within +-2 % with 4 mN m at the motor shaft. [P1 load-step test]
+  load_current_120rpm:
+    lo: 0.40
+    hi: 0.70
+    units: A
+    rationale: >
+      (4 mN m + friction) / Kt. A low torque constant or high friction raises
+      it. [NOM][ENG]
+
+  # -- 8 over-current --------------------------------------------------------------
+  oc_trip_time_ms:
+    hi: 3.0
+    units: ms
+    critical: true
+    rationale: >
+      Over-current fault (1.8 A for 5 consecutive 100 us samples) after a 0.6
+      duty step into a locked rotor; SIL result 1.1 ms. Safety function:
+      a unit that does not trip is not shipped and testing stops. [P1]
+  oc_peak_current:
+    hi: 2.4
+    units: A
+    rationale: Peak armature current limited by DRV8871 I_TRIP (~2.13 A). [P1]
+  oc_safe_state_duty:
+    hi: 0.0
+    units: "-"
+    critical: true
+    rationale: Bridge must be in coast (duty 0) after the trip. [P1]
+  oc_fault_cleared:
+    expected: "0x00"
+    rationale: Latched OC fault clears once the condition is gone. [P1]
+
+  # -- 9 stall ---------------------------------------------------------------------
+  stall_trip_time_ms:
+    lo: 480
+    hi: 540
+    units: ms
+    rationale: Stall detection threshold 500 ms (SIL 502 ms). [P1]
+  stall_fault_cleared:
+    expected: "0x00"
+    rationale: Stall fault clears after the rotor is released. [P1]
+
+  # -- 10 CAN telemetry -------------------------------------------------------------
+  can_telem_rate_hz:
+    lo: 98
+    hi: 102
+    units: Hz
+    retries: 1
+    rationale: TELEM at 100 Hz (CONFIG_MOTOR_TELEM_PERIOD_MS = 10), DUT clock. [P1]
+  can_heartbeat_period_ms:
+    lo: 98
+    hi: 102
+    units: ms
+    retries: 1
+    rationale: HEARTBEAT at 10 Hz from its uptime field. [P1]
+  can_frames_lost:
+    hi: 0
+    units: frames
+    retries: 1
+    rationale: No gaps in the heartbeat rolling counter. [P1]
+  can_telem_vm_error_pct:
+    lo: -2.0
+    hi: 2.0
+    units: "%"
+    rationale: TELEM supply-voltage signal vs supply reading; same budget as vm_sense_error_pct. [ENG]
+
+  # -- 11 CAN control / CRC / watchdog -----------------------------------------------
+  can_speed_tracking_rpm:
+    lo: 57.0
+    hi: 63.0
+    units: rpm
+    rationale: Speed reported in TELEM while commanded to 60 rpm over CAN; +-5 %. [ENG]
+  can_crc_rejects:
+    expected: "3"
+    rationale: Exactly the 3 injected bad-CRC frames are rejected and counted. [P1]
+  watchdog_trip_time_ms:
+    lo: 180
+    hi: 230
+    units: ms
+    rationale: >
+      200 ms command watchdog (SIL 201 ms). Measured in TELEM periods, so the
+      resolution is 10 ms. [P1]
+  coast_speed_after_timeout:
+    hi: 5.0
+    units: rpm
+    rationale: Motor coasts to rest after the watchdog trip. [P1]
+  watchdog_fault_cleared:
+    expected: "0x00"
+    rationale: Timeout fault clears. [P1]
