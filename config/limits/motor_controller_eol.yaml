@@ -169,6 +169,7 @@ limits:
     hi: 0.0
     units: "-"
     critical: true
+    spc: false
     rationale: Bridge must be in coast (duty 0) after the trip. [P1]
   oc_fault_cleared:
     expected: "0x00"
@@ -201,6 +202,7 @@ limits:
     hi: 0
     units: frames
     retries: 1
+    spc: false
     rationale: No gaps in the heartbeat rolling counter. [P1]
   can_telem_vm_error_pct:
     lo: -2.0

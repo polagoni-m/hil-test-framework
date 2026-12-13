@@ -267,12 +267,15 @@ def test_can_control_crc_and_watchdog(station, dut, meas):
     before = dut.can_stats()
     mark = can.mark()
     t_end = dut.sim_time() + 0.8
-    sent = 0
-    while dut.sim_time() < t_end:
+    sent = corrupted = 0
+    # at least 0.8 s of DUT time and 20 valid frames; a bad-CRC frame after
+    # valid frames 5, 10 and 15
+    while dut.sim_time() < t_end or sent < 20:
         can.send_cmd(Mode.SPEED, 60.0)
         sent += 1
-        if sent in (10, 20, 30):
+        if sent in (5, 10, 15):
             can.send_cmd(Mode.SPEED, 150.0, corrupt_crc=True)
+            corrupted += 1
         time.sleep(0.02)
     # last valid command was just sent; watch the watchdog trip
     t_last = time.time()
@@ -286,6 +289,7 @@ def test_can_control_crc_and_watchdog(station, dut, meas):
     meas.check("can_speed_tracking_rpm", statistics.fmean(speeds) if speeds else None)
     meas.check("can_crc_rejects", str(after["rx_rejected"] - before["rx_rejected"]))
     meas.info("can_cmd_frames_sent", sent)
+    meas.info("can_bad_crc_frames_sent", corrupted)
     wd = watchdog_trip_s(frames, can.telem_id, can.hb_id)
     meas.check("watchdog_trip_time_ms", None if wd is None else wd * 1000.0)
 
