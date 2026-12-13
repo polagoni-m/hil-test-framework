@@ -1,0 +1,3 @@
+[submodule "external/motor-controller-firmware"]
+	path = external/motor-controller-firmware
+	url = https://github.com/polagoni-m/motor-controller-firmware

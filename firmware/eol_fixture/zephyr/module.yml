@@ -1,0 +1,4 @@
+name: eol_fixture
+build:
+  cmake: .
+  kconfig: Kconfig

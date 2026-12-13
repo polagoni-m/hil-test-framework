@@ -1,0 +1,20 @@
+# SPDX-License-Identifier: MIT
+
+config EOL_FIXTURE
+	bool "End-of-line test fixture hooks for the native_sim plant"
+	default y
+	depends on MOTOR_HAL_SIM && SHELL
+	help
+	  Adds a 'fixture' shell command group and native_sim command-line
+	  options that let the test station play the role of the physical
+	  test fixture: supply voltage, shaft load / locked rotor, plant
+	  ground truth (what bench instruments would measure), a triggered
+	  capture of the control loop, and per-unit plant parameters for
+	  production-variation studies. Built only into the station's
+	  native_sim variant of the firmware; the firmware sources are not
+	  modified.
+
+config EOL_FIXTURE_CAPTURE_LEN
+	int "Capture buffer length [samples]"
+	default 4096
+	depends on EOL_FIXTURE
