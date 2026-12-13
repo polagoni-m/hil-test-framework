@@ -298,6 +298,12 @@ additions (vibration, ripple and thermal tests). Worksheet:
 - Runs are reproducible statistically but not bit-for-bit: parameter
   draws and instrument noise are seeded, but the station polls a firmware
   that runs at a wall-clock-dependent speed.
+- The station is an ordinary (not real-time) host process: it paces the
+  CAN commands and polls the firmware. Test time scales with host load (a
+  re-run of the 200-unit batch on a busy machine took 22.3 s per unit on
+  average instead of 11.8 s, with the same verdicts), and under very heavy
+  CPU and disk load the CAN-watchdog and over-current steps can fail
+  spuriously when the host misses its timing.
 - RPN follows the AIAG 4th-edition S x O x D; the AIAG-VDA action-priority
   table is not implemented.
 
