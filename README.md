@@ -1,5 +1,7 @@
 # hil-test-framework
 
+[![CI](https://github.com/polagoni-m/hil-test-framework/actions/workflows/ci.yml/badge.svg)](https://github.com/polagoni-m/hil-test-framework/actions/workflows/ci.yml)
+
 An end-of-line (EOL) test-station framework in Python: SCPI instrument
 automation (simulated instruments via pyvisa-sim), a pytest-based test
 sequencer with a limits file, SQLite logging and HTML reports, run against
@@ -79,9 +81,14 @@ the CAN controller at a host SocketCAN interface).
 
 ## How to run
 
-Tested on Ubuntu 24.04 with Python 3.12 and the Zephyr SDK.
+Tested on Ubuntu 24.04 with Python 3.12. Host packages: the Zephyr
+[getting-started dependencies](https://docs.zephyrproject.org/latest/develop/getting_started/index.html)
+(cmake, ninja, dtc, ...) plus `gcc-multilib`, because `native_sim` builds a
+32-bit host executable (the DUT is compiled with the host gcc; Zephyr's
+toolchain variant is `host`).
 
 ```bash
+sudo apt install cmake ninja-build device-tree-compiler gcc-multilib g++-multilib python3-venv
 git clone --recursive https://github.com/polagoni-m/hil-test-framework.git
 cd hil-test-framework
 python3 -m venv .venv && . .venv/bin/activate
@@ -190,7 +197,10 @@ too-large R_ILIM shows up as a missing OC trip, a wrong encoder as a
 rise-time failure).
 
 Capability (Cpk, defect-free units, from
-[capability.csv](results/batch/capability.csv)):
+[capability.csv](results/batch/capability.csv)). Cpk uses the within
+sigma from the moving range (MR-bar / 1.128) over units in test order; Ppk,
+with the overall sample standard deviation, is in the same file. Both
+columns below are Cpk; "all units" includes the injected-defect units:
 
 | Measurement | Limits | Cpk | Cpk all units |
 |---|---|---|---|

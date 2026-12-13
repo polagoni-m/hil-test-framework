@@ -37,6 +37,12 @@ jobs:
           toolchains: arm-zephyr-eabi
           enable-ccache: false
 
+      # native_sim builds a 32-bit host executable by default
+      - name: Host packages for native_sim
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends gcc-multilib g++-multilib
+
       - name: Build the DUT firmware for native_sim (with the station fixture)
         working-directory: hil-test-framework
         run: |
@@ -52,9 +58,13 @@ jobs:
         id: vcan
         working-directory: hil-test-framework
         run: |
-          sudo apt-get update
           sudo apt-get install -y --no-install-recommends "linux-modules-extra-$(uname -r)" || true
-          if tools/setup_vcan.sh 2; then echo "require=1" >> "$GITHUB_OUTPUT"; else echo "require=0" >> "$GITHUB_OUTPUT"; fi
+          if tools/setup_vcan.sh 2; then
+            echo "require=1" >> "$GITHUB_OUTPUT"
+          else
+            echo "require=0" >> "$GITHUB_OUTPUT"
+            echo "::warning::vcan is not available on this runner: the CAN steps (can_telemetry, can_control_crc_and_watchdog) and the CAN parts of the integration tests will be SKIPPED"
+          fi
 
       - name: Unit and integration tests
         working-directory: hil-test-framework
