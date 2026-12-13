@@ -74,10 +74,18 @@ class ResultsDB:
         self.path = str(path)
         if self.path != ":memory:":
             Path(self.path).parent.mkdir(parents=True, exist_ok=True)
-        self.conn = sqlite3.connect(self.path, timeout=30.0)
+        # Several station processes write to one database during a batch.
+        # WAL lets readers run alongside the writer; synchronous=NORMAL skips
+        # the fsync on every commit (in WAL mode a power loss can drop the
+        # last commits but cannot corrupt the file), so a write lock is held
+        # for microseconds instead of a disk flush. On a host with heavy disk
+        # I/O the per-commit fsync made other stations wait past the busy
+        # timeout ("database is locked"); the timeout is generous as well.
+        self.conn = sqlite3.connect(self.path, timeout=120.0)
         self.conn.row_factory = sqlite3.Row
         if self.path != ":memory:":
             self.conn.execute("PRAGMA journal_mode=WAL")
+            self.conn.execute("PRAGMA synchronous=NORMAL")
         self.conn.executescript(SCHEMA)
         self.conn.commit()
 
