@@ -126,6 +126,13 @@ CI ([.github/workflows/ci.yml](.github/workflows/ci.yml)) sets up the Zephyr
 workspace and SDK, builds the DUT, creates vcan interfaces, runs the test
 suite, a nominal EOL run, a 6-unit batch and the FMEA, and re-fits the
 committed life data against [results/lifetest/weibull_fit.json](results/lifetest/weibull_fit.json).
+On the GitHub-hosted `ubuntu-24.04` runner the `vcan` module loads (from
+`linux-modules-extra`), so CI runs all 95 tests, including the 6 CAN
+integration tests, with `HIL_REQUIRE_CAN=1`, and the nominal EOL run includes
+both CAN steps. If `vcan` cannot be loaded, the workflow prints a warning and
+the CAN steps are skipped instead of failing. CI does not re-run the 200-unit
+batch or the full life test (about 20 minutes); those numbers come from
+`tools/evaluate.sh` runs.
 
 ## The EOL test plan
 
@@ -293,7 +300,6 @@ additions (vibration, ripple and thermal tests). Worksheet:
   that runs at a wall-clock-dependent speed.
 - RPN follows the AIAG 4th-edition S x O x D; the AIAG-VDA action-priority
   table is not implemented.
-- The CI workflow is written but was not run on GitHub before publishing.
 
 ## Next steps
 
