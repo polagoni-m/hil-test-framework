@@ -1,0 +1,50 @@
+# Unit-to-unit variation for the simulated production batch.
+#
+# Every simulated unit gets its own plant parameters (passed to the
+# firmware's native_sim plant through the station fixture's -eol_* options).
+# Each parameter is drawn from a normal distribution around the firmware
+# repository's nominal value, truncated at +-3 sigma. The tolerances are
+# ASSUMPTIONS typical of the component class, not datasheet or measured
+# values; the 3-sigma band is given in each comment.
+#
+# Defects are gross assembly/component errors injected with an assumed
+# probability per unit, to give the end-of-line test something to catch.
+
+batch:
+  lot: L01
+  units: 200
+  seed: 20261212
+
+parameters:
+  r_motor:        {nominal: 2.1,      rel_sigma: 0.033}   # winding resistance, +-10 %
+  l:              {nominal: 1.5e-3,   rel_sigma: 0.05}    # inductance, +-15 %
+  ke:             {nominal: 0.0112,   rel_sigma: 0.025}   # Ke = Kt (magnet strength), +-7.5 %
+  j:              {nominal: 1.5e-6,   rel_sigma: 0.033}   # rotor + gearbox inertia, +-10 %
+  b:              {nominal: 1.2e-6,   rel_sigma: 0.10}    # viscous friction, +-30 %
+  tc:             {nominal: 1.0e-3,   rel_sigma: 0.10}    # Coulomb friction, +-30 %
+  i_trip:         {nominal: 2.13,     rel_sigma: 0.033}   # DRV8871 I_TRIP via R_ILIM, +-10 %
+  isense_gain:    {nominal: 1.0,      rel_sigma: 0.005}   # 50 mOhm 1 % shunt x INA180A1 gain error, +-1.5 %
+  isense_offset:  {nominal: 0.012,    abs_sigma: 0.003}   # amplifier output offset [V], +-9 mV
+  vdiv_ratio:     {nominal: 0.180328, rel_sigma: 0.0038}  # 22k/(100k+22k), two 1 % resistors, +-1.1 %
+
+defects:
+  - name: sense_amp_wrong_gain_variant
+    description: INA180A2 (50 V/V) fitted instead of INA180A1 (20 V/V); sense gain 2.5x
+    probability: 0.010
+    set: {isense_gain: 2.5}
+  - name: vm_divider_wrong_resistor
+    description: 27k fitted instead of 22k in the VM divider; ratio 27/127
+    probability: 0.010
+    set: {vdiv_ratio: 0.212598}
+  - name: wrong_encoder_cpr
+    description: gearmotor with a 64 CPR encoder instead of 48 CPR
+    probability: 0.010
+    set: {enc_cpr: 64}
+  - name: ilim_resistor_too_large
+    description: R_ILIM out of tolerance, DRV8871 I_TRIP at 1.6 A (below the 1.8 A firmware OC limit)
+    probability: 0.010
+    set: {i_trip: 1.6}
+  - name: tight_gearbox
+    description: gearbox binding, friction 3x (Coulomb) and 2x (viscous)
+    probability: 0.015
+    scale: {tc: 3.0, b: 2.0}
