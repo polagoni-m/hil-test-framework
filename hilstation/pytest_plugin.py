@@ -117,6 +117,7 @@ def pytest_report_header(config):
             f"limits {state.limits.source} (part {state.limits.part} rev {state.limits.revision})"]
 
 
+@pytest.hookimpl(trylast=True)  # after -k / -m deselection
 def pytest_collection_modifyitems(session, config, items):
     state = config.stash.get(STATE_KEY, None)
     if state is None:
