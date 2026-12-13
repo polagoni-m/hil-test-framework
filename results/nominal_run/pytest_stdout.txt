@@ -1,0 +1,23 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/mayank/ws/hil-test-framework/.venv/bin/python
+station EOL-SIM-01  serial MC-NOMINAL-0001  run EOLSIM01-20261213T034537-28d6d525
+limits /home/mayank/ws/hil-test-framework/config/limits/motor_controller_eol.yaml (part MC-DRV8871-G474 rev A)
+rootdir: /home/mayank/ws/hil-test-framework
+configfile: pyproject.toml
+collecting ... collected 11 items
+
+eol_tests/test_motor_controller_eol.py::test_power_on PASSED             [  9%]
+eol_tests/test_motor_controller_eol.py::test_firmware_identity PASSED    [ 18%]
+eol_tests/test_motor_controller_eol.py::test_shell_responsiveness PASSED [ 27%]
+eol_tests/test_motor_controller_eol.py::test_supply_sense_and_undervoltage PASSED [ 36%]
+eol_tests/test_motor_controller_eol.py::test_current_sense_locked_rotor PASSED [ 45%]
+eol_tests/test_motor_controller_eol.py::test_speed_step_response PASSED  [ 54%]
+eol_tests/test_motor_controller_eol.py::test_load_regulation PASSED      [ 63%]
+eol_tests/test_motor_controller_eol.py::test_overcurrent_trip PASSED     [ 72%]
+eol_tests/test_motor_controller_eol.py::test_stall_detection PASSED      [ 81%]
+eol_tests/test_motor_controller_eol.py::test_can_telemetry PASSED        [ 90%]
+eol_tests/test_motor_controller_eol.py::test_can_control_crc_and_watchdog PASSED [100%]
+= UNIT MC-NOMINAL-0001: PASS  (run EOLSIM01-20261213T034537-28d6d525, 11.8 s) ==
+report: /home/mayank/ws/hil-test-framework/out/eval/nominal/MC-NOMINAL-0001_EOLSIM01-20261213T034537-28d6d525.html
+
+============================= 11 passed in 11.76s ==============================

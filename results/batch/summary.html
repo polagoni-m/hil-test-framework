@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Batch L01 summary</title>
+<style>
+ body { font-family: system-ui, sans-serif; margin: 24px; color: #222; max-width: 1200px; }
+ table { border-collapse: collapse; margin: 10px 0 22px; font-size: 13px; }
+ th, td { border: 1px solid #d0d7de; padding: 4px 8px; text-align: left; }
+ th { background: #f6f8fa; } td.num { text-align: right; font-variant-numeric: tabular-nums; }
+ .bad { background: #ffebe9; } .warn { background: #fff8c5; }
+ img { max-width: 100%; border: 1px solid #d0d7de; margin: 8px 0; }
+ .note { color: #57606a; font-size: 12px; }
+</style>
+</head>
+<body>
+<h1>Batch L01: end-of-line summary</h1>
+<p class="note">Simulated production run: every unit is the motor-controller firmware on Zephyr
+native_sim with its own plant parameters (assumed tolerances) and, for a few units, an injected
+defect. Instruments are pyvisa-sim simulations. No hardware was tested.</p>
+<table>
+<tr><th>Units</th><td class="num">200</td></tr>
+<tr><th>Results</th><td>FAIL 13, PASS 187</td></tr>
+<tr><th>First-pass yield</th><td class="num">93.5 %</td></tr>
+<tr><th>Injected-defect units rejected</th><td class="num">13 / 13</td></tr>
+<tr><th>Defect-free units rejected</th><td class="num">0 / 187</td></tr>
+<tr><th>Test time per unit (mean / p95)</th><td class="num">11.78 s / 13.36 s</td></tr>
+</table>
+
+<h2>Failure Pareto</h2>
+<table><tr><th>First failing measurement</th><th>Units</th><th>Cumulative %</th></tr>
+<tr><td>oc_trip_time_ms</td><td class="num">5</td><td class="num">38.5</td></tr><tr><td>speed_rise_ms</td><td class="num">3</td><td class="num">61.5</td></tr><tr><td>no_load_current_120rpm</td><td class="num">2</td><td class="num">76.9</td></tr><tr><td>vm_sense_error_pct</td><td class="num">2</td><td class="num">92.3</td></tr><tr><td>locked_rotor_current</td><td class="num">1</td><td class="num">100.0</td></tr>
+</table>
+
+<h2>Injected defects and what caught them</h2>
+<table><tr><th>Serial</th><th>Defect</th><th>Result</th><th>First failure</th></tr>
+<tr class=""><td>MCL01-0015</td><td>ilim_resistor_too_large</td><td>FAIL</td><td>oc_trip_time_ms</td></tr><tr class=""><td>MCL01-0060</td><td>sense_amp_wrong_gain_variant</td><td>FAIL</td><td>locked_rotor_current</td></tr><tr class=""><td>MCL01-0063</td><td>tight_gearbox</td><td>FAIL</td><td>no_load_current_120rpm</td></tr><tr class=""><td>MCL01-0078</td><td>ilim_resistor_too_large</td><td>FAIL</td><td>oc_trip_time_ms</td></tr><tr class=""><td>MCL01-0086</td><td>ilim_resistor_too_large</td><td>FAIL</td><td>oc_trip_time_ms</td></tr><tr class=""><td>MCL01-0092</td><td>wrong_encoder_cpr</td><td>FAIL</td><td>speed_rise_ms</td></tr><tr class=""><td>MCL01-0095</td><td>ilim_resistor_too_large</td><td>FAIL</td><td>oc_trip_time_ms</td></tr><tr class=""><td>MCL01-0098</td><td>vm_divider_wrong_resistor</td><td>FAIL</td><td>vm_sense_error_pct</td></tr><tr class=""><td>MCL01-0130</td><td>vm_divider_wrong_resistor</td><td>FAIL</td><td>vm_sense_error_pct</td></tr><tr class=""><td>MCL01-0135</td><td>wrong_encoder_cpr</td><td>FAIL</td><td>speed_rise_ms</td></tr><tr class=""><td>MCL01-0155</td><td>tight_gearbox</td><td>FAIL</td><td>no_load_current_120rpm</td></tr><tr class=""><td>MCL01-0165</td><td>ilim_resistor_too_large</td><td>FAIL</td><td>oc_trip_time_ms</td></tr><tr class=""><td>MCL01-0193</td><td>wrong_encoder_cpr</td><td>FAIL</td><td>speed_rise_ms</td></tr>
+</table>
+
+<h2>Process capability</h2>
+<table><tr><th>Measurement</th><th>Units</th><th>LSL</th><th>USL</th><th>n</th><th>Mean</th><th>&sigma; within</th><th>Cpk</th><th>Ppk</th><th>Out of spec</th><th>Cpk w/o injected defects</th></tr>
+
+<tr class="">
+<td>supply_voltage</td><td>V</td><td class="num">11.9</td><td class="num">12.1</td>
+<td class="num">200</td><td class="num">12.00022</td><td class="num">0.00442</td><td class="num">7.528</td><td class="num">7.819</td><td class="num">0</td><td class="num">7.588</td></tr>
+
+<tr class="">
+<td>idle_supply_current</td><td>A</td><td class="num"></td><td class="num">0.02</td>
+<td class="num">200</td><td class="num">1e-05</td><td class="num">0.00021</td><td class="num">31.6</td><td class="num">31.199</td><td class="num">0</td><td class="num">32.493</td></tr>
+
+<tr class="">
+<td>shell_latency_max_ms</td><td>ms</td><td class="num"></td><td class="num">250.0</td>
+<td class="num">200</td><td class="num">22.7948</td><td class="num">7.61535</td><td class="num">9.945</td><td class="num">8.024</td><td class="num">0</td><td class="num">9.76</td></tr>
+
+<tr class="">
+<td>vm_sense_error_pct</td><td>%</td><td class="num">-2.0</td><td class="num">2.0</td>
+<td class="num">200</td><td class="num">0.17543</td><td class="num">0.71101</td><td class="num">0.855</td><td class="num">0.333</td><td class="num">2</td><td class="num">1.648</td></tr>
+
+<tr class="">
+<td>uv_trip_voltage</td><td>V</td><td class="num">8.75</td><td class="num">9.25</td>
+<td class="num">198</td><td class="num">8.97286</td><td class="num">0.03825</td><td class="num">1.942</td><td class="num">1.957</td><td class="num">0</td><td class="num">1.907</td></tr>
+
+<tr class="">
+<td>locked_rotor_current</td><td>A</td><td class="num">0.76</td><td class="num">0.84</td>
+<td class="num">200</td><td class="num">0.79741</td><td class="num">0.00804</td><td class="num">1.552</td><td class="num">0.386</td><td class="num">1</td><td class="num">3.447</td></tr>
+
+<tr class="">
+<td>bus_current_sense_error_ma</td><td>mA</td><td class="num">-12.0</td><td class="num">12.0</td>
+<td class="num">200</td><td class="num">0.2837</td><td class="num">1.29219</td><td class="num">3.022</td><td class="num">1.246</td><td class="num">1</td><td class="num">4.492</td></tr>
+
+<tr class="">
+<td>armature_estimate_error_pct</td><td>%</td><td class="num">-5.0</td><td class="num">5.0</td>
+<td class="num">200</td><td class="num">0.698</td><td class="num">1.66875</td><td class="num">0.859</td><td class="num">0.154</td><td class="num">1</td><td class="num">3.438</td></tr>
+
+<tr class="">
+<td>speed_rise_ms</td><td>ms</td><td class="num">40.0</td><td class="num">80.0</td>
+<td class="num">197</td><td class="num">56.53299</td><td class="num">1.5876</td><td class="num">3.471</td><td class="num">1.047</td><td class="num">1</td><td class="num">6.811</td></tr>
+
+<tr class="">
+<td>speed_overshoot_pct</td><td>%</td><td class="num"></td><td class="num">5.0</td>
+<td class="num">200</td><td class="num">0.32477</td><td class="num">0.12214</td><td class="num">12.759</td><td class="num">2.199</td><td class="num">1</td><td class="num">58.976</td></tr>
+
+<tr class="">
+<td>speed_settling_ms</td><td>ms</td><td class="num"></td><td class="num">200.0</td>
+<td class="num">197</td><td class="num">123.02538</td><td class="num">11.8143</td><td class="num">2.172</td><td class="num">1.483</td><td class="num">1</td><td class="num">2.529</td></tr>
+
+<tr class="">
+<td>speed_120rpm_dyno</td><td>rpm</td><td class="num">118.0</td><td class="num">122.0</td>
+<td class="num">200</td><td class="num">119.55315</td><td class="num">0.84214</td><td class="num">0.615</td><td class="num">0.142</td><td class="num">3</td><td class="num">15.448</td></tr>
+
+<tr class="">
+<td>speed_estimate_error_rpm</td><td>rpm</td><td class="num">-2.0</td><td class="num">2.0</td>
+<td class="num">200</td><td class="num">0.46315</td><td class="num">1.03386</td><td class="num">0.496</td><td class="num">0.141</td><td class="num">3</td><td class="num">2.655</td></tr>
+
+<tr class="warn">
+<td>no_load_current_120rpm</td><td>A</td><td class="num">0.1</td><td class="num">0.3</td>
+<td class="num">200</td><td class="num">0.15341</td><td class="num">0.01775</td><td class="num">1.003</td><td class="num">0.637</td><td class="num">2</td><td class="num">1.246</td></tr>
+
+<tr class="">
+<td>speed_under_load_dyno</td><td>rpm</td><td class="num">117.6</td><td class="num">122.4</td>
+<td class="num">200</td><td class="num">119.55513</td><td class="num">0.84059</td><td class="num">0.775</td><td class="num">0.178</td><td class="num">3</td><td class="num">19.62</td></tr>
+
+<tr class="">
+<td>load_current_120rpm</td><td>A</td><td class="num">0.4</td><td class="num">0.7</td>
+<td class="num">200</td><td class="num">0.51031</td><td class="num">0.02125</td><td class="num">1.73</td><td class="num">1.163</td><td class="num">2</td><td class="num">2.139</td></tr>
+
+<tr class="">
+<td>oc_trip_time_ms</td><td>ms</td><td class="num"></td><td class="num">3.0</td>
+<td class="num">195</td><td class="num">1.14359</td><td class="num">0.05072</td><td class="num">12.199</td><td class="num">10.613</td><td class="num">0</td><td class="num">13.637</td></tr>
+
+<tr class="">
+<td>oc_peak_current</td><td>A</td><td class="num"></td><td class="num">2.4</td>
+<td class="num">200</td><td class="num">2.11834</td><td class="num">0.08625</td><td class="num">1.089</td><td class="num">0.885</td><td class="num">0</td><td class="num">1.378</td></tr>
+
+<tr class="">
+<td>stall_trip_time_ms</td><td>ms</td><td class="num">480.0</td><td class="num">540.0</td>
+<td class="num">195</td><td class="num">501.7159</td><td class="num">0.08134</td><td class="num">88.991</td><td class="num">73.131</td><td class="num">0</td><td class="num">93.747</td></tr>
+
+<tr class="">
+<td>can_telem_rate_hz</td><td>Hz</td><td class="num">98.0</td><td class="num">102.0</td>
+<td class="num">195</td><td class="num">100.0</td><td class="num">0.0</td><td class="num">None</td><td class="num">None</td><td class="num">0</td><td class="num">None</td></tr>
+
+<tr class="">
+<td>can_heartbeat_period_ms</td><td>ms</td><td class="num">98.0</td><td class="num">102.0</td>
+<td class="num">195</td><td class="num">100.0</td><td class="num">0.0</td><td class="num">None</td><td class="num">None</td><td class="num">0</td><td class="num">None</td></tr>
+
+<tr class="">
+<td>can_telem_vm_error_pct</td><td>%</td><td class="num">-2.0</td><td class="num">2.0</td>
+<td class="num">195</td><td class="num">0.17613</td><td class="num">0.72282</td><td class="num">0.841</td><td class="num">0.33</td><td class="num">2</td><td class="num">1.627</td></tr>
+
+<tr class="">
+<td>can_speed_tracking_rpm</td><td>rpm</td><td class="num">57.0</td><td class="num">63.0</td>
+<td class="num">195</td><td class="num">59.994</td><td class="num">0.13942</td><td class="num">7.158</td><td class="num">7.39</td><td class="num">0</td><td class="num">7.109</td></tr>
+
+<tr class="">
+<td>watchdog_trip_time_ms</td><td>ms</td><td class="num">180.0</td><td class="num">230.0</td>
+<td class="num">195</td><td class="num">200.05128</td><td class="num">0.09139</td><td class="num">73.131</td><td class="num">9.333</td><td class="num">0</td><td class="num">None</td></tr>
+
+<tr class="">
+<td>coast_speed_after_timeout</td><td>rpm</td><td class="num"></td><td class="num">5.0</td>
+<td class="num">195</td><td class="num">0.0385</td><td class="num">0.03101</td><td class="num">53.33</td><td class="num">57.303</td><td class="num">0</td><td class="num">52.694</td></tr>
+
+</table>
+<p class="note">Cpk uses &sigma; within = MR&#772;/1.128 (individuals); Ppk uses the overall sample
+standard deviation. Yellow: Cpk &lt; 1.33, red: Cpk &lt; 1.0 (defect-free units).</p>
+
+<p><img src="plots/pareto.png" alt="plots/pareto.png"></p><p><img src="plots/spc_imr.png" alt="plots/spc_imr.png"></p><p><img src="plots/capability_hist.png" alt="plots/capability_hist.png"></p><p><img src="plots/test_time.png" alt="plots/test_time.png"></p>
+
+<h2>Units</h2>
+<table><tr><th>Serial</th><th>Result</th><th>First failure</th><th>Duration [s]</th><th>Injected defect</th></tr>
+<tr class=""><td>MCL01-0004</td><td>PASS</td><td></td><td class="num">13.8</td><td></td></tr><tr class=""><td>MCL01-0003</td><td>PASS</td><td></td><td class="num">13.7</td><td></td></tr><tr class=""><td>MCL01-0001</td><td>PASS</td><td></td><td class="num">13.7</td><td></td></tr><tr class=""><td>MCL01-0002</td><td>PASS</td><td></td><td class="num">13.8</td><td></td></tr><tr class=""><td>MCL01-0005</td><td>PASS</td><td></td><td class="num">11.9</td><td></td></tr><tr class=""><td>MCL01-0006</td><td>PASS</td><td></td><td class="num">12.0</td><td></td></tr><tr class=""><td>MCL01-0007</td><td>PASS</td><td></td><td class="num">11.4</td><td></td></tr><tr class=""><td>MCL01-0008</td><td>PASS</td><td></td><td class="num">11.4</td><td></td></tr><tr class=""><td>MCL01-0009</td><td>PASS</td><td></td><td class="num">10.0</td><td></td></tr><tr class=""><td>MCL01-0010</td><td>PASS</td><td></td><td class="num">10.9</td><td></td></tr><tr class=""><td>MCL01-0011</td><td>PASS</td><td></td><td class="num">10.8</td><td></td></tr><tr class=""><td>MCL01-0012</td><td>PASS</td><td></td><td class="num">10.0</td><td></td></tr><tr class=""><td>MCL01-0013</td><td>PASS</td><td></td><td class="num">9.9</td><td></td></tr><tr class=""><td>MCL01-0014</td><td>PASS</td><td></td><td class="num">10.9</td><td></td></tr><tr class="bad"><td>MCL01-0015</td><td>FAIL</td><td>oc_trip_time_ms</td><td class="num">7.1</td><td>ilim_resistor_too_large</td></tr><tr class=""><td>MCL01-0016</td><td>PASS</td><td></td><td class="num">10.7</td><td></td></tr><tr class=""><td>MCL01-0017</td><td>PASS</td><td></td><td class="num">12.8</td><td></td></tr><tr class=""><td>MCL01-0018</td><td>PASS</td><td></td><td class="num">13.2</td><td></td></tr><tr class=""><td>MCL01-0019</td><td>PASS</td><td></td><td class="num">13.1</td><td></td></tr><tr class=""><td>MCL01-0020</td><td>PASS</td><td></td><td class="num">13.0</td><td></td></tr><tr class=""><td>MCL01-0021</td><td>PASS</td><td></td><td class="num">12.8</td><td></td></tr><tr class=""><td>MCL01-0022</td><td>PASS</td><td></td><td class="num">12.0</td><td></td></tr><tr class=""><td>MCL01-0023</td><td>PASS</td><td></td><td class="num">11.7</td><td></td></tr><tr class=""><td>MCL01-0024</td><td>PASS</td><td></td><td class="num">11.0</td><td></td></tr><tr class=""><td>MCL01-0025</td><td>PASS</td><td></td><td class="num">12.5</td><td></td></tr><tr class=""><td>MCL01-0026</td><td>PASS</td><td></td><td class="num">12.3</td><td></td></tr><tr class=""><td>MCL01-0027</td><td>PASS</td><td></td><td class="num">12.2</td><td></td></tr><tr class=""><td>MCL01-0028</td><td>PASS</td><td></td><td class="num">12.8</td><td></td></tr><tr class=""><td>MCL01-0029</td><td>PASS</td><td></td><td class="num">12.1</td><td></td></tr><tr class=""><td>MCL01-0030</td><td>PASS</td><td></td><td class="num">12.0</td><td></td></tr><tr class=""><td>MCL01-0031</td><td>PASS</td><td></td><td class="num">10.8</td><td></td></tr><tr class=""><td>MCL01-0032</td><td>PASS</td><td></td><td class="num">10.9</td><td></td></tr><tr class=""><td>MCL01-0033</td><td>PASS</td><td></td><td class="num">11.8</td><td></td></tr><tr class=""><td>MCL01-0034</td><td>PASS</td><td></td><td class="num">11.2</td><td></td></tr><tr class=""><td>MCL01-0035</td><td>PASS</td><td></td><td class="num">12.0</td><td></td></tr><tr class=""><td>MCL01-0036</td><td>PASS</td><td></td><td class="num">11.2</td><td></td></tr><tr class=""><td>MCL01-0037</td><td>PASS</td><td></td><td class="num">11.4</td><td></td></tr><tr class=""><td>MCL01-0038</td><td>PASS</td><td></td><td class="num">12.0</td><td></td></tr><tr class=""><td>MCL01-0039</td><td>PASS</td><td></td><td class="num">12.1</td><td></td></tr><tr class=""><td>MCL01-0040</td><td>PASS</td><td></td><td class="num">11.2</td><td></td></tr><tr class=""><td>MCL01-0041</td><td>PASS</td><td></td><td class="num">13.2</td><td></td></tr><tr class=""><td>MCL01-0042</td><td>PASS</td><td></td><td class="num">13.8</td><td></td></tr><tr class=""><td>MCL01-0043</td><td>PASS</td><td></td><td class="num">13.8</td><td></td></tr><tr class=""><td>MCL01-0044</td><td>PASS</td><td></td><td class="num">14.4</td><td></td></tr><tr class=""><td>MCL01-0045</td><td>PASS</td><td></td><td class="num">13.2</td><td></td></tr><tr class=""><td>MCL01-0046</td><td>PASS</td><td></td><td class="num">12.7</td><td></td></tr><tr class=""><td>MCL01-0047</td><td>PASS</td><td></td><td class="num">13.0</td><td></td></tr><tr class=""><td>MCL01-0048</td><td>PASS</td><td></td><td class="num">12.5</td><td></td></tr><tr class=""><td>MCL01-0049</td><td>PASS</td><td></td><td class="num">13.1</td><td></td></tr><tr class=""><td>MCL01-0050</td><td>PASS</td><td></td><td class="num">13.0</td><td></td></tr><tr class=""><td>MCL01-0051</td><td>PASS</td><td></td><td class="num">12.9</td><td></td></tr><tr class=""><td>MCL01-0052</td><td>PASS</td><td></td><td class="num">12.9</td><td></td></tr><tr class=""><td>MCL01-0053</td><td>PASS</td><td></td><td class="num">12.4</td><td></td></tr><tr class=""><td>MCL01-0054</td><td>PASS</td><td></td><td class="num">12.4</td><td></td></tr><tr class=""><td>MCL01-0055</td><td>PASS</td><td></td><td class="num">12.4</td><td></td></tr><tr class=""><td>MCL01-0056</td><td>PASS</td><td></td><td class="num">12.3</td><td></td></tr><tr class=""><td>MCL01-0057</td><td>PASS</td><td></td><td class="num">10.0</td><td></td></tr><tr class=""><td>MCL01-0058</td><td>PASS</td><td></td><td class="num">10.1</td><td></td></tr><tr class=""><td>MCL01-0059</td><td>PASS</td><td></td><td class="num">10.1</td><td></td></tr><tr class="bad"><td>MCL01-0060</td><td>FAIL</td><td>locked_rotor_current</td><td class="num">10.2</td><td>sense_amp_wrong_gain_variant</td></tr><tr class=""><td>MCL01-0061</td><td>PASS</td><td></td><td class="num">10.1</td><td></td></tr><tr class=""><td>MCL01-0062</td><td>PASS</td><td></td><td class="num">10.9</td><td></td></tr><tr class="bad"><td>MCL01-0063</td><td>FAIL</td><td>no_load_current_120rpm</td><td class="num">11.4</td><td>tight_gearbox</td></tr><tr class=""><td>MCL01-0064</td><td>PASS</td><td></td><td class="num">12.2</td><td></td></tr><tr class=""><td>MCL01-0065</td><td>PASS</td><td></td><td class="num">10.4</td><td></td></tr><tr class=""><td>MCL01-0066</td><td>PASS</td><td></td><td class="num">10.9</td><td></td></tr><tr class=""><td>MCL01-0067</td><td>PASS</td><td></td><td class="num">10.1</td><td></td></tr><tr class=""><td>MCL01-0068</td><td>PASS</td><td></td><td class="num">10.4</td><td></td></tr><tr class=""><td>MCL01-0069</td><td>PASS</td><td></td><td class="num">11.5</td><td></td></tr><tr class=""><td>MCL01-0070</td><td>PASS</td><td></td><td class="num">11.6</td><td></td></tr><tr class=""><td>MCL01-0071</td><td>PASS</td><td></td><td class="num">11.8</td><td></td></tr><tr class=""><td>MCL01-0072</td><td>PASS</td><td></td><td class="num">12.8</td><td></td></tr><tr class=""><td>MCL01-0073</td><td>PASS</td><td></td><td class="num">12.7</td><td></td></tr><tr class=""><td>MCL01-0074</td><td>PASS</td><td></td><td class="num">12.8</td><td></td></tr><tr class=""><td>MCL01-0075</td><td>PASS</td><td></td><td class="num">12.6</td><td></td></tr><tr class=""><td>MCL01-0076</td><td>PASS</td><td></td><td class="num">12.4</td><td></td></tr><tr class=""><td>MCL01-0077</td><td>PASS</td><td></td><td class="num">11.8</td><td></td></tr><tr class="bad"><td>MCL01-0078</td><td>FAIL</td><td>oc_trip_time_ms</td><td class="num">7.0</td><td>ilim_resistor_too_large</td></tr><tr class=""><td>MCL01-0079</td><td>PASS</td><td></td><td class="num">11.2</td><td></td></tr><tr class=""><td>MCL01-0080</td><td>PASS</td><td></td><td class="num">11.4</td><td></td></tr><tr class=""><td>MCL01-0081</td><td>PASS</td><td></td><td class="num">10.4</td><td></td></tr><tr class=""><td>MCL01-0082</td><td>PASS</td><td></td><td class="num">11.3</td><td></td></tr><tr class=""><td>MCL01-0083</td><td>PASS</td><td></td><td class="num">11.1</td><td></td></tr><tr class=""><td>MCL01-0084</td><td>PASS</td><td></td><td class="num">11.0</td><td></td></tr><tr class=""><td>MCL01-0085</td><td>PASS</td><td></td><td class="num">9.3</td><td></td></tr><tr class="bad"><td>MCL01-0086</td><td>FAIL</td><td>oc_trip_time_ms</td><td class="num">5.7</td><td>ilim_resistor_too_large</td></tr><tr class=""><td>MCL01-0087</td><td>PASS</td><td></td><td class="num">9.3</td><td></td></tr><tr class=""><td>MCL01-0088</td><td>PASS</td><td></td><td class="num">12.2</td><td></td></tr><tr class=""><td>MCL01-0089</td><td>PASS</td><td></td><td class="num">11.6</td><td></td></tr><tr class=""><td>MCL01-0090</td><td>PASS</td><td></td><td class="num">11.7</td><td></td></tr><tr class=""><td>MCL01-0091</td><td>PASS</td><td></td><td class="num">13.0</td><td></td></tr><tr class="bad"><td>MCL01-0092</td><td>FAIL</td><td>speed_rise_ms</td><td class="num">12.4</td><td>wrong_encoder_cpr</td></tr><tr class=""><td>MCL01-0093</td><td>PASS</td><td></td><td class="num">12.2</td><td></td></tr><tr class=""><td>MCL01-0094</td><td>PASS</td><td></td><td class="num">12.3</td><td></td></tr><tr class="bad"><td>MCL01-0095</td><td>FAIL</td><td>oc_trip_time_ms</td><td class="num">7.2</td><td>ilim_resistor_too_large</td></tr><tr class=""><td>MCL01-0096</td><td>PASS</td><td></td><td class="num">9.7</td><td></td></tr><tr class=""><td>MCL01-0097</td><td>PASS</td><td></td><td class="num">9.3</td><td></td></tr><tr class="bad"><td>MCL01-0098</td><td>FAIL</td><td>vm_sense_error_pct</td><td class="num">11.7</td><td>vm_divider_wrong_resistor</td></tr><tr class=""><td>MCL01-0099</td><td>PASS</td><td></td><td class="num">9.5</td><td></td></tr><tr class=""><td>MCL01-0100</td><td>PASS</td><td></td><td class="num">9.3</td><td></td></tr><tr class=""><td>MCL01-0101</td><td>PASS</td><td></td><td class="num">9.6</td><td></td></tr><tr class=""><td>MCL01-0102</td><td>PASS</td><td></td><td class="num">10.1</td><td></td></tr><tr class=""><td>MCL01-0103</td><td>PASS</td><td></td><td class="num">10.5</td><td></td></tr><tr class=""><td>MCL01-0104</td><td>PASS</td><td></td><td class="num">12.0</td><td></td></tr><tr class=""><td>MCL01-0105</td><td>PASS</td><td></td><td class="num">12.3</td><td></td></tr><tr class=""><td>MCL01-0106</td><td>PASS</td><td></td><td class="num">12.6</td><td></td></tr><tr class=""><td>MCL01-0107</td><td>PASS</td><td></td><td class="num">12.6</td><td></td></tr><tr class=""><td>MCL01-0108</td><td>PASS</td><td></td><td class="num">12.2</td><td></td></tr><tr class=""><td>MCL01-0109</td><td>PASS</td><td></td><td class="num">11.7</td><td></td></tr><tr class=""><td>MCL01-0110</td><td>PASS</td><td></td><td class="num">10.6</td><td></td></tr><tr class=""><td>MCL01-0111</td><td>PASS</td><td></td><td class="num">11.4</td><td></td></tr><tr class=""><td>MCL01-0112</td><td>PASS</td><td></td><td class="num">9.7</td><td></td></tr><tr class=""><td>MCL01-0113</td><td>PASS</td><td></td><td class="num">9.2</td><td></td></tr><tr class=""><td>MCL01-0114</td><td>PASS</td><td></td><td class="num">9.8</td><td></td></tr><tr class=""><td>MCL01-0115</td><td>PASS</td><td></td><td class="num">10.0</td><td></td></tr><tr class=""><td>MCL01-0116</td><td>PASS</td><td></td><td class="num">10.0</td><td></td></tr><tr class=""><td>MCL01-0117</td><td>PASS</td><td></td><td class="num">10.3</td><td></td></tr><tr class=""><td>MCL01-0118</td><td>PASS</td><td></td><td class="num">11.0</td><td></td></tr><tr class=""><td>MCL01-0119</td><td>PASS</td><td></td><td class="num">12.0</td><td></td></tr><tr class=""><td>MCL01-0120</td><td>PASS</td><td></td><td class="num">12.4</td><td></td></tr><tr class=""><td>MCL01-0121</td><td>PASS</td><td></td><td class="num">12.6</td><td></td></tr><tr class=""><td>MCL01-0122</td><td>PASS</td><td></td><td class="num">11.9</td><td></td></tr><tr class=""><td>MCL01-0123</td><td>PASS</td><td></td><td class="num">12.0</td><td></td></tr><tr class=""><td>MCL01-0124</td><td>PASS</td><td></td><td class="num">9.6</td><td></td></tr><tr class=""><td>MCL01-0125</td><td>PASS</td><td></td><td class="num">9.6</td><td></td></tr><tr class=""><td>MCL01-0126</td><td>PASS</td><td></td><td class="num">9.7</td><td></td></tr><tr class=""><td>MCL01-0127</td><td>PASS</td><td></td><td class="num">10.5</td><td></td></tr><tr class=""><td>MCL01-0128</td><td>PASS</td><td></td><td class="num">11.1</td><td></td></tr><tr class=""><td>MCL01-0129</td><td>PASS</td><td></td><td class="num">11.4</td><td></td></tr><tr class="bad"><td>MCL01-0130</td><td>FAIL</td><td>vm_sense_error_pct</td><td class="num">12.0</td><td>vm_divider_wrong_resistor</td></tr><tr class=""><td>MCL01-0131</td><td>PASS</td><td></td><td class="num">12.0</td><td></td></tr><tr class=""><td>MCL01-0132</td><td>PASS</td><td></td><td class="num">11.6</td><td></td></tr><tr class=""><td>MCL01-0133</td><td>PASS</td><td></td><td class="num">11.8</td><td></td></tr><tr class=""><td>MCL01-0134</td><td>PASS</td><td></td><td class="num">12.1</td><td></td></tr><tr class="bad"><td>MCL01-0135</td><td>FAIL</td><td>speed_rise_ms</td><td class="num">12.3</td><td>wrong_encoder_cpr</td></tr><tr class=""><td>MCL01-0136</td><td>PASS</td><td></td><td class="num">12.8</td><td></td></tr><tr class=""><td>MCL01-0137</td><td>PASS</td><td></td><td class="num">12.8</td><td></td></tr><tr class=""><td>MCL01-0138</td><td>PASS</td><td></td><td class="num">12.6</td><td></td></tr><tr class=""><td>MCL01-0139</td><td>PASS</td><td></td><td class="num">12.5</td><td></td></tr><tr class=""><td>MCL01-0140</td><td>PASS</td><td></td><td class="num">11.7</td><td></td></tr><tr class=""><td>MCL01-0141</td><td>PASS</td><td></td><td class="num">12.4</td><td></td></tr><tr class=""><td>MCL01-0142</td><td>PASS</td><td></td><td class="num">11.9</td><td></td></tr><tr class=""><td>MCL01-0143</td><td>PASS</td><td></td><td class="num">12.1</td><td></td></tr><tr class=""><td>MCL01-0144</td><td>PASS</td><td></td><td class="num">12.8</td><td></td></tr><tr class=""><td>MCL01-0145</td><td>PASS</td><td></td><td class="num">13.0</td><td></td></tr><tr class=""><td>MCL01-0146</td><td>PASS</td><td></td><td class="num">13.4</td><td></td></tr><tr class=""><td>MCL01-0147</td><td>PASS</td><td></td><td class="num">12.7</td><td></td></tr><tr class=""><td>MCL01-0148</td><td>PASS</td><td></td><td class="num">12.8</td><td></td></tr><tr class=""><td>MCL01-0149</td><td>PASS</td><td></td><td class="num">12.0</td><td></td></tr><tr class=""><td>MCL01-0150</td><td>PASS</td><td></td><td class="num">12.2</td><td></td></tr><tr class=""><td>MCL01-0151</td><td>PASS</td><td></td><td class="num">12.4</td><td></td></tr><tr class=""><td>MCL01-0152</td><td>PASS</td><td></td><td class="num">12.0</td><td></td></tr><tr class=""><td>MCL01-0153</td><td>PASS</td><td></td><td class="num">13.4</td><td></td></tr><tr class=""><td>MCL01-0154</td><td>PASS</td><td></td><td class="num">12.5</td><td></td></tr><tr class="bad"><td>MCL01-0155</td><td>FAIL</td><td>no_load_current_120rpm</td><td class="num">12.8</td><td>tight_gearbox</td></tr><tr class=""><td>MCL01-0156</td><td>PASS</td><td></td><td class="num">12.2</td><td></td></tr><tr class=""><td>MCL01-0157</td><td>PASS</td><td></td><td class="num">12.5</td><td></td></tr><tr class=""><td>MCL01-0158</td><td>PASS</td><td></td><td class="num">12.6</td><td></td></tr><tr class=""><td>MCL01-0159</td><td>PASS</td><td></td><td class="num">12.9</td><td></td></tr><tr class=""><td>MCL01-0160</td><td>PASS</td><td></td><td class="num">11.4</td><td></td></tr><tr class=""><td>MCL01-0161</td><td>PASS</td><td></td><td class="num">12.8</td><td></td></tr><tr class=""><td>MCL01-0162</td><td>PASS</td><td></td><td class="num">12.7</td><td></td></tr><tr class=""><td>MCL01-0163</td><td>PASS</td><td></td><td class="num">12.2</td><td></td></tr><tr class=""><td>MCL01-0164</td><td>PASS</td><td></td><td class="num">12.2</td><td></td></tr><tr class="bad"><td>MCL01-0165</td><td>FAIL</td><td>oc_trip_time_ms</td><td class="num">7.3</td><td>ilim_resistor_too_large</td></tr><tr class=""><td>MCL01-0166</td><td>PASS</td><td></td><td class="num">12.1</td><td></td></tr><tr class=""><td>MCL01-0167</td><td>PASS</td><td></td><td class="num">12.1</td><td></td></tr><tr class=""><td>MCL01-0168</td><td>PASS</td><td></td><td class="num">11.9</td><td></td></tr><tr class=""><td>MCL01-0169</td><td>PASS</td><td></td><td class="num">11.6</td><td></td></tr><tr class=""><td>MCL01-0170</td><td>PASS</td><td></td><td class="num">13.0</td><td></td></tr><tr class=""><td>MCL01-0171</td><td>PASS</td><td></td><td class="num">13.2</td><td></td></tr><tr class=""><td>MCL01-0172</td><td>PASS</td><td></td><td class="num">12.7</td><td></td></tr><tr class=""><td>MCL01-0173</td><td>PASS</td><td></td><td class="num">13.1</td><td></td></tr><tr class=""><td>MCL01-0174</td><td>PASS</td><td></td><td class="num">12.5</td><td></td></tr><tr class=""><td>MCL01-0175</td><td>PASS</td><td></td><td class="num">12.1</td><td></td></tr><tr class=""><td>MCL01-0176</td><td>PASS</td><td></td><td class="num">12.8</td><td></td></tr><tr class=""><td>MCL01-0177</td><td>PASS</td><td></td><td class="num">12.3</td><td></td></tr><tr class=""><td>MCL01-0178</td><td>PASS</td><td></td><td class="num">13.4</td><td></td></tr><tr class=""><td>MCL01-0179</td><td>PASS</td><td></td><td class="num">13.2</td><td></td></tr><tr class=""><td>MCL01-0180</td><td>PASS</td><td></td><td class="num">12.5</td><td></td></tr><tr class=""><td>MCL01-0181</td><td>PASS</td><td></td><td class="num">12.6</td><td></td></tr><tr class=""><td>MCL01-0182</td><td>PASS</td><td></td><td class="num">12.2</td><td></td></tr><tr class=""><td>MCL01-0183</td><td>PASS</td><td></td><td class="num">11.9</td><td></td></tr><tr class=""><td>MCL01-0184</td><td>PASS</td><td></td><td class="num">12.1</td><td></td></tr><tr class=""><td>MCL01-0185</td><td>PASS</td><td></td><td class="num">12.6</td><td></td></tr><tr class=""><td>MCL01-0186</td><td>PASS</td><td></td><td class="num">12.9</td><td></td></tr><tr class=""><td>MCL01-0187</td><td>PASS</td><td></td><td class="num">12.9</td><td></td></tr><tr class=""><td>MCL01-0188</td><td>PASS</td><td></td><td class="num">12.6</td><td></td></tr><tr class=""><td>MCL01-0189</td><td>PASS</td><td></td><td class="num">12.9</td><td></td></tr><tr class=""><td>MCL01-0190</td><td>PASS</td><td></td><td class="num">12.2</td><td></td></tr><tr class=""><td>MCL01-0191</td><td>PASS</td><td></td><td class="num">12.3</td><td></td></tr><tr class=""><td>MCL01-0192</td><td>PASS</td><td></td><td class="num">12.6</td><td></td></tr><tr class="bad"><td>MCL01-0193</td><td>FAIL</td><td>speed_rise_ms</td><td class="num">12.5</td><td>wrong_encoder_cpr</td></tr><tr class=""><td>MCL01-0194</td><td>PASS</td><td></td><td class="num">13.4</td><td></td></tr><tr class=""><td>MCL01-0195</td><td>PASS</td><td></td><td class="num">12.5</td><td></td></tr><tr class=""><td>MCL01-0196</td><td>PASS</td><td></td><td class="num">12.9</td><td></td></tr><tr class=""><td>MCL01-0197</td><td>PASS</td><td></td><td class="num">13.2</td><td></td></tr><tr class=""><td>MCL01-0198</td><td>PASS</td><td></td><td class="num">13.0</td><td></td></tr><tr class=""><td>MCL01-0199</td><td>PASS</td><td></td><td class="num">12.6</td><td></td></tr><tr class=""><td>MCL01-0200</td><td>PASS</td><td></td><td class="num">12.9</td><td></td></tr>
+</table>
+<p class="note">Generated by hilstation 0.1.0.</p>
+</body>
+</html>

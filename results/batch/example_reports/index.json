@@ -1,0 +1,8 @@
+{
+ "PASS": "MCL01-0001_EOLSIM01-20261213T034550-23c87d6d.html",
+ "locked_rotor_current": "MCL01-0060_EOLSIM01-20261213T034908-c2a58d2e.html",
+ "no_load_current_120rpm": "MCL01-0063_EOLSIM01-20261213T034918-dd71424e.html",
+ "oc_trip_time_ms": "MCL01-0015_EOLSIM01-20261213T034634-519bdfef.html",
+ "speed_rise_ms": "MCL01-0092_EOLSIM01-20261213T035055-9bfa2418.html",
+ "vm_sense_error_pct": "MCL01-0098_EOLSIM01-20261213T035112-dbc93e62.html"
+}

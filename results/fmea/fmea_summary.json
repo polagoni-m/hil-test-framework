@@ -1,0 +1,29 @@
+{
+ "n_modes": 18,
+ "n_covered_by_eol": 15,
+ "uncovered": [
+  "FM16",
+  "FM17",
+  "FM18"
+ ],
+ "top_rpn": [
+  {
+   "id": "FM18",
+   "mode": "Intermittent contact",
+   "rpn": 168
+  },
+  {
+   "id": "FM16",
+   "mode": "Missing or high ESR",
+   "rpn": 144
+  },
+  {
+   "id": "FM17",
+   "mode": "Thermal pad not soldered (voids)",
+   "rpn": 144
+  }
+ ],
+ "max_severity_modes": [
+  "FM13"
+ ]
+}

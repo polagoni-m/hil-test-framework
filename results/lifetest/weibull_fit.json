@@ -1,0 +1,27 @@
+{
+ "method": "MLE",
+ "ci": 0.9,
+ "n_failures": 0,
+ "n_interval": 22,
+ "n_right_censored": 8,
+ "beta": 3.3356,
+ "beta_lower": 2.4773,
+ "beta_upper": 4.4914,
+ "eta": 4457.284,
+ "eta_lower": 4012.018,
+ "eta_upper": 4951.9671,
+ "b10": 2270.2658,
+ "b10_lower": 1815.3098,
+ "b10_upper": 2839.2435,
+ "loglik": -74.8929,
+ "synthetic": true,
+ "data": "interval-censored inspection data from a synthetic wear model",
+ "n_units": 30,
+ "inspection_interval_h": 250.0,
+ "end_of_test_h": 5000.0,
+ "midpoint_approximation": {
+  "beta": 3.334207778907798,
+  "eta": 4455.993003301794,
+  "b10": 2268.9491435374935
+ }
+}

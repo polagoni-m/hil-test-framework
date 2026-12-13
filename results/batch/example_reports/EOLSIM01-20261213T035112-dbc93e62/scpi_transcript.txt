@@ -1,0 +1,182 @@
+psu > *IDN?
+psu < HILSIM,PSU-30V3A,SIM-PSU-0001,1.0
+psu > CURR 3.0000
+psu > VOLT 12.0000
+psu > OUTP 1
+psu > MEAS:VOLT?
+psu < +1.199566E+01
+psu > MEAS:CURR?
+psu < +3.444800E-05
+psu > MEAS:CURR?
+psu < +2.517330E-04
+psu > MEAS:CURR?
+psu < -6.536310E-04
+psu > MEAS:CURR?
+psu < +4.455140E-04
+psu > MEAS:CURR?
+psu < +1.693500E-05
+psu > MEAS:VOLT?
+psu < +1.200046E+01
+psu > MEAS:VOLT?
+psu < +1.200710E+01
+psu > MEAS:VOLT?
+psu < +1.199716E+01
+psu > MEAS:VOLT?
+psu < +1.200382E+01
+psu > MEAS:VOLT?
+psu < +1.199859E+01
+psu > MEAS:VOLT?
+psu < +1.200560E+01
+psu > VOLT 9.8000
+psu > VOLT 9.7500
+psu > VOLT 9.7000
+psu > VOLT 9.6500
+psu > VOLT 9.6000
+psu > VOLT 9.5500
+psu > VOLT 9.5000
+psu > VOLT 9.4500
+psu > VOLT 9.4000
+psu > VOLT 9.3500
+psu > VOLT 9.3000
+psu > VOLT 9.2500
+psu > VOLT 9.2000
+psu > VOLT 9.1500
+psu > VOLT 9.1000
+psu > VOLT 9.0500
+psu > VOLT 9.0000
+psu > VOLT 8.9500
+psu > VOLT 8.9000
+psu > VOLT 8.8500
+psu > VOLT 8.8000
+psu > VOLT 8.7500
+psu > VOLT 8.7000
+psu > VOLT 8.6500
+psu > VOLT 8.6000
+psu > VOLT 8.5500
+psu > VOLT 8.5000
+psu > VOLT 8.4500
+psu > VOLT 8.4000
+psu > VOLT 12.0000
+psu > MEAS:CURR?
+psu < +1.407576E-01
+psu > MEAS:CURR?
+psu < +1.395738E-01
+psu > MEAS:CURR?
+psu < +1.406347E-01
+psu > MEAS:CURR?
+psu < +1.401578E-01
+psu > MEAS:CURR?
+psu < +1.414469E-01
+psu > MEAS:VOLT?
+psu < +1.200184E+01
+dmm > *IDN?
+dmm < HILSIM,DMM-6.5D,SIM-DMM-0001,1.0
+dmm > FUNC?
+dmm < VOLT:DC
+dmm > FUNC CURR:DC
+dmm > MEAS:CURR:DC?
+dmm < +8.06429026E-01
+dmm > FUNC?
+dmm < CURR:DC
+dmm > MEAS:CURR:DC?
+dmm < +8.06050886E-01
+dmm > FUNC?
+dmm < CURR:DC
+dmm > MEAS:CURR:DC?
+dmm < +8.06995011E-01
+dmm > FUNC?
+dmm < CURR:DC
+dmm > MEAS:CURR:DC?
+dmm < +8.06038903E-01
+dmm > FUNC?
+dmm < CURR:DC
+dmm > MEAS:CURR:DC?
+dmm < +8.06058329E-01
+dmm > FUNC?
+dmm < CURR:DC
+dmm > MEAS:CURR:DC?
+dmm < +8.38816830E-02
+dmm > FUNC?
+dmm < CURR:DC
+dmm > MEAS:CURR:DC?
+dmm < +1.43039293E-01
+dmm > FUNC?
+dmm < CURR:DC
+dmm > MEAS:CURR:DC?
+dmm < +1.47180859E-01
+dmm > FUNC?
+dmm < CURR:DC
+dmm > MEAS:CURR:DC?
+dmm < +1.49249402E-01
+dmm > FUNC?
+dmm < CURR:DC
+dmm > MEAS:CURR:DC?
+dmm < +1.31977910E-01
+dmm > FUNC?
+dmm < CURR:DC
+dmm > MEAS:CURR:DC?
+dmm < +4.37093798E-01
+dmm > FUNC?
+dmm < CURR:DC
+dmm > MEAS:CURR:DC?
+dmm < +4.96415525E-01
+dmm > FUNC?
+dmm < CURR:DC
+dmm > MEAS:CURR:DC?
+dmm < +5.00060243E-01
+dmm > FUNC?
+dmm < CURR:DC
+dmm > MEAS:CURR:DC?
+dmm < +5.02790549E-01
+dmm > FUNC?
+dmm < CURR:DC
+dmm > MEAS:CURR:DC?
+dmm < +4.85477704E-01
+dyno > *IDN?
+dyno < HILSIM,DYNO-0.1NM,SIM-DYN-0001,1.0
+dyno > LOAD:LOCK 0
+dyno > LOAD:TORQ 0.000000
+dyno > LOAD:LOCK 1
+dyno > LOAD:TORQ 0.000000
+dyno > LOAD:LOCK 0
+dyno > MEAS:SPEED?
+dyno < +1.198109E+02
+dyno > MEAS:SPEED?
+dyno < +1.199637E+02
+dyno > MEAS:SPEED?
+dyno < +1.203316E+02
+dyno > MEAS:SPEED?
+dyno < +1.200312E+02
+dyno > MEAS:SPEED?
+dyno < +1.199002E+02
+dyno > MEAS:SPEED?
+dyno < +1.201808E+02
+dyno > MEAS:SPEED?
+dyno < +1.200731E+02
+dyno > MEAS:SPEED?
+dyno < +1.199696E+02
+dyno > MEAS:SPEED?
+dyno < +1.199052E+02
+dyno > MEAS:SPEED?
+dyno < +1.201812E+02
+dyno > LOAD:TORQ 0.004000
+dyno > MEAS:SPEED?
+dyno < +1.201423E+02
+dyno > MEAS:SPEED?
+dyno < +1.200338E+02
+dyno > MEAS:SPEED?
+dyno < +1.198594E+02
+dyno > MEAS:SPEED?
+dyno < +1.200015E+02
+dyno > MEAS:SPEED?
+dyno < +1.201213E+02
+dyno > LOAD:TORQ 0.000000
+dyno > LOAD:LOCK 0
+dyno > LOAD:LOCK 1
+dyno > LOAD:TORQ 0.000000
+dyno > LOAD:LOCK 0
+dyno > LOAD:LOCK 1
+dyno > LOAD:TORQ 0.000000
+dyno > LOAD:LOCK 0
+dyno > MEAS:SPEED?
+dyno < +3.610249E-02

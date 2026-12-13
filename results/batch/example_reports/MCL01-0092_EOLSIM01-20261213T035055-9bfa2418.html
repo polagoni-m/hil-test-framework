@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>MCL01-0092 FAIL - EOL report</title>
+<style>
+ body { font-family: system-ui, sans-serif; margin: 24px; color: #222; max-width: 1100px; }
+ h1 { margin-bottom: 4px; }
+ .verdict { display: inline-block; padding: 4px 14px; border-radius: 4px; font-weight: 700; color: #fff; }
+ .PASS { background: #1a7f37; } .FAIL { background: #cf222e; } .ERROR, .INCOMPLETE { background: #9a6700; }
+ table { border-collapse: collapse; margin: 10px 0 22px; font-size: 13px; }
+ th, td { border: 1px solid #d0d7de; padding: 4px 8px; text-align: left; }
+ th { background: #f6f8fa; }
+ td.num { text-align: right; font-variant-numeric: tabular-nums; }
+ tr.fail td { background: #ffebe9; } tr.retry td { color: #777; }
+ .note { color: #57606a; font-size: 12px; }
+ img { max-width: 100%; border: 1px solid #d0d7de; margin: 6px 0; }
+</style>
+</head>
+<body>
+<h1>End-of-line test report</h1>
+<p><span class="verdict FAIL">FAIL</span>
+ &nbsp; serial <b>MCL01-0092</b> &nbsp; run <code>EOLSIM01-20261213T035055-9bfa2418</code></p>
+
+<table>
+<tr><th>Station</th><td>EOL-SIM-01</td><th>Batch</th><td>L01</td></tr>
+<tr><th>Part / limits rev</th><td>MC-DRV8871-G474 / A</td><th>Firmware</th><td>0.1.0</td></tr>
+<tr><th>Started (UTC)</th><td>2026-12-13T03:50:55.106+00:00</td><th>Duration</th><td>12.4 s</td></tr>
+<tr><th>First failure</th><td colspan="3">speed_rise_ms</td></tr>
+</table>
+<p class="note">Instruments are pyvisa-sim simulations and the DUT is the motor-controller
+firmware running on Zephyr native_sim with a plant model; no hardware was connected.</p>
+
+<h2>Measurements</h2>
+<table>
+<tr><th>Step</th><th>Measurement</th><th>Value</th><th>Low</th><th>High</th><th>Units</th><th>Attempt</th><th>Verdict</th></tr>
+
+<tr class=" ">
+<td>test_power_on</td><td>supply_voltage *</td>
+<td class="num">11.9989</td>
+<td class="num">11.9</td>
+<td class="num">12.1</td>
+<td>V</td><td class="num">1</td>
+<td>PASS</td></tr>
+
+<tr class=" ">
+<td>test_power_on</td><td>idle_supply_current *</td>
+<td class="num">8.63914e-05</td>
+<td class="num"></td>
+<td class="num">0.02</td>
+<td>A</td><td class="num">1</td>
+<td>PASS</td></tr>
+
+<tr class=" ">
+<td>test_power_on</td><td>calibration_state *</td>
+<td class="num">ready</td>
+<td class="num">ready</td>
+<td class="num"></td>
+<td></td><td class="num">1</td>
+<td>PASS</td></tr>
+
+<tr class=" ">
+<td>test_firmware_identity</td><td>firmware_version *</td>
+<td class="num">0.1.0</td>
+<td class="num">0.1.0</td>
+<td class="num"></td>
+<td></td><td class="num">1</td>
+<td>PASS</td></tr>
+
+<tr class=" ">
+<td>test_firmware_identity</td><td>firmware_board *</td>
+<td class="num">native_sim/native</td>
+<td class="num">native_sim/native</td>
+<td class="num"></td>
+<td></td><td class="num">1</td>
+<td>PASS</td></tr>
+
+<tr class=" ">
+<td>test_firmware_identity</td><td>idle_fault_flags</td>
+<td class="num">0x00</td>
+<td class="num">0x00</td>
+<td class="num"></td>
+<td></td><td class="num">1</td>
+<td>PASS</td></tr>
+
+<tr class=" ">
+<td>test_shell_responsiveness</td><td>shell_latency_max_ms</td>
+<td class="num">27.308</td>
+<td class="num"></td>
+<td class="num">250</td>
+<td>ms</td><td class="num">1</td>
+<td>PASS</td></tr>
+
+<tr class=" ">
+<td>test_supply_sense_and_undervoltage</td><td>vm_sense_error_pct</td>
+<td class="num">0.490537</td>
+<td class="num">-2</td>
+<td class="num">2</td>
+<td>%</td><td class="num">1</td>
+<td>PASS</td></tr>
+
+<tr class=" ">
+<td>test_supply_sense_and_undervoltage</td><td>uv_trip_voltage</td>
+<td class="num">8.95336</td>
+<td class="num">8.75</td>
+<td class="num">9.25</td>
+<td>V</td><td class="num">1</td>
+<td>PASS</td></tr>
+
+<tr class=" ">
+<td>test_supply_sense_and_undervoltage</td><td>uv_fault_cleared</td>
+<td class="num">0x00</td>
+<td class="num">0x00</td>
+<td class="num"></td>
+<td></td><td class="num">1</td>
+<td>PASS</td></tr>
+
+<tr class=" ">
+<td>test_current_sense_locked_rotor</td><td>locked_rotor_current</td>
+<td class="num">0.798475</td>
+<td class="num">0.76</td>
+<td class="num">0.84</td>
+<td>A</td><td class="num">1</td>
+<td>PASS</td></tr>
+
+<tr class=" ">
+<td>test_current_sense_locked_rotor</td><td>bus_current_sense_error_ma</td>
+<td class="num">-0.79514</td>
+<td class="num">-12</td>
+<td class="num">12</td>
+<td>mA</td><td class="num">1</td>
+<td>PASS</td></tr>
+
+<tr class=" ">
+<td>test_current_sense_locked_rotor</td><td>armature_estimate_error_pct</td>
+<td class="num">-0.00938457</td>
+<td class="num">-5</td>
+<td class="num">5</td>
+<td>%</td><td class="num">1</td>
+<td>PASS</td></tr>
+
+<tr class="fail ">
+<td>test_speed_step_response</td><td>speed_rise_ms</td>
+<td class="num">NaN</td>
+<td class="num">40</td>
+<td class="num">80</td>
+<td>ms</td><td class="num">1</td>
+<td>FAIL</td></tr>
+
+<tr class=" ">
+<td>test_speed_step_response</td><td>speed_overshoot_pct</td>
+<td class="num">0</td>
+<td class="num"></td>
+<td class="num">5</td>
+<td>%</td><td class="num">1</td>
+<td>PASS</td></tr>
+
+<tr class="fail ">
+<td>test_speed_step_response</td><td>speed_settling_ms</td>
+<td class="num">NaN</td>
+<td class="num"></td>
+<td class="num">200</td>
+<td>ms</td><td class="num">1</td>
+<td>FAIL</td></tr>
+
+<tr class="fail ">
+<td>test_speed_step_response</td><td>speed_120rpm_dyno</td>
+<td class="num">90.0539</td>
+<td class="num">118</td>
+<td class="num">122</td>
+<td>rpm</td><td class="num">1</td>
+<td>FAIL</td></tr>
+
+<tr class="fail ">
+<td>test_speed_step_response</td><td>speed_estimate_error_rpm</td>
+<td class="num">29.7133</td>
+<td class="num">-2</td>
+<td class="num">2</td>
+<td>rpm</td><td class="num">1</td>
+<td>FAIL</td></tr>
+
+<tr class=" ">
+<td>test_speed_step_response</td><td>no_load_current_120rpm</td>
+<td class="num">0.137247</td>
+<td class="num">0.1</td>
+<td class="num">0.3</td>
+<td>A</td><td class="num">1</td>
+<td>PASS</td></tr>
+
+<tr class="fail ">
+<td>test_load_regulation</td><td>speed_under_load_dyno</td>
+<td class="num">89.9957</td>
+<td class="num">117.6</td>
+<td class="num">122.4</td>
+<td>rpm</td><td class="num">1</td>
+<td>FAIL</td></tr>
+
+<tr class=" ">
+<td>test_load_regulation</td><td>load_current_120rpm</td>
+<td class="num">0.489412</td>
+<td class="num">0.4</td>
+<td class="num">0.7</td>
+<td>A</td><td class="num">1</td>
+<td>PASS</td></tr>
+
+<tr class=" ">
+<td>test_overcurrent_trip</td><td>oc_trip_time_ms *</td>
+<td class="num">1</td>
+<td class="num"></td>
+<td class="num">3</td>
+<td>ms</td><td class="num">1</td>
+<td>PASS</td></tr>
+
+<tr class=" ">
+<td>test_overcurrent_trip</td><td>oc_peak_current</td>
+<td class="num">2.1894</td>
+<td class="num"></td>
+<td class="num">2.4</td>
+<td>A</td><td class="num">1</td>
+<td>PASS</td></tr>
+
+<tr class=" ">
+<td>test_overcurrent_trip</td><td>oc_safe_state_duty *</td>
+<td class="num">0</td>
+<td class="num"></td>
+<td class="num">0</td>
+<td>-</td><td class="num">1</td>
+<td>PASS</td></tr>
+
+<tr class=" ">
+<td>test_overcurrent_trip</td><td>oc_fault_cleared</td>
+<td class="num">0x00</td>
+<td class="num">0x00</td>
+<td class="num"></td>
+<td></td><td class="num">1</td>
+<td>PASS</td></tr>
+
+<tr class=" ">
+<td>test_stall_detection</td><td>stall_trip_time_ms</td>
+<td class="num">501.8</td>
+<td class="num">480</td>
+<td class="num">540</td>
+<td>ms</td><td class="num">1</td>
+<td>PASS</td></tr>
+
+<tr class=" ">
+<td>test_stall_detection</td><td>stall_fault_cleared</td>
+<td class="num">0x00</td>
+<td class="num">0x00</td>
+<td class="num"></td>
+<td></td><td class="num">1</td>
+<td>PASS</td></tr>
+
+<tr class=" ">
+<td>test_can_telemetry</td><td>can_telem_rate_hz</td>
+<td class="num">100</td>
+<td class="num">98</td>
+<td class="num">102</td>
+<td>Hz</td><td class="num">1</td>
+<td>PASS</td></tr>
+
+<tr class=" ">
+<td>test_can_telemetry</td><td>can_heartbeat_period_ms</td>
+<td class="num">100</td>
+<td class="num">98</td>
+<td class="num">102</td>
+<td>ms</td><td class="num">1</td>
+<td>PASS</td></tr>
+
+<tr class=" ">
+<td>test_can_telemetry</td><td>can_frames_lost</td>
+<td class="num">0</td>
+<td class="num"></td>
+<td class="num">0</td>
+<td>frames</td><td class="num">1</td>
+<td>PASS</td></tr>
+
+<tr class=" ">
+<td>test_can_telemetry</td><td>can_telem_vm_error_pct</td>
+<td class="num">0.594672</td>
+<td class="num">-2</td>
+<td class="num">2</td>
+<td>%</td><td class="num">1</td>
+<td>PASS</td></tr>
+
+<tr class=" ">
+<td>test_can_control_crc_and_watchdog</td><td>can_speed_tracking_rpm</td>
+<td class="num">59.85</td>
+<td class="num">57</td>
+<td class="num">63</td>
+<td>rpm</td><td class="num">1</td>
+<td>PASS</td></tr>
+
+<tr class=" ">
+<td>test_can_control_crc_and_watchdog</td><td>can_crc_rejects</td>
+<td class="num">3</td>
+<td class="num">3</td>
+<td class="num"></td>
+<td></td><td class="num">1</td>
+<td>PASS</td></tr>
+
+<tr class=" ">
+<td>test_can_control_crc_and_watchdog</td><td>watchdog_trip_time_ms</td>
+<td class="num">200</td>
+<td class="num">180</td>
+<td class="num">230</td>
+<td>ms</td><td class="num">1</td>
+<td>PASS</td></tr>
+
+<tr class=" ">
+<td>test_can_control_crc_and_watchdog</td><td>coast_speed_after_timeout</td>
+<td class="num">0.0356262</td>
+<td class="num"></td>
+<td class="num">5</td>
+<td>rpm</td><td class="num">1</td>
+<td>PASS</td></tr>
+
+<tr class=" ">
+<td>test_can_control_crc_and_watchdog</td><td>watchdog_fault_cleared</td>
+<td class="num">0x00</td>
+<td class="num">0x00</td>
+<td class="num"></td>
+<td></td><td class="num">1</td>
+<td>PASS</td></tr>
+
+</table>
+<p class="note">* critical: a failure aborts the sequence. Greyed rows are attempts that were re-measured.</p>
+
+<h2>Steps</h2>
+<table>
+<tr><th>#</th><th>Step</th><th>Outcome</th><th>Duration [s]</th><th>Message</th></tr>
+
+<tr class=""><td class="num">1</td><td>test_power_on</td>
+<td>PASS</td><td class="num">0.28</td><td></td></tr>
+
+<tr class=""><td class="num">2</td><td>test_firmware_identity</td>
+<td>PASS</td><td class="num">0.01</td><td></td></tr>
+
+<tr class=""><td class="num">3</td><td>test_shell_responsiveness</td>
+<td>PASS</td><td class="num">0.27</td><td></td></tr>
+
+<tr class=""><td class="num">4</td><td>test_supply_sense_and_undervoltage</td>
+<td>PASS</td><td class="num">1.59</td><td></td></tr>
+
+<tr class=""><td class="num">5</td><td>test_current_sense_locked_rotor</td>
+<td>PASS</td><td class="num">0.48</td><td></td></tr>
+
+<tr class="fail"><td class="num">6</td><td>test_speed_step_response</td>
+<td>FAIL</td><td class="num">2.62</td><td>hilstation/pytest_plugin.py:147: AssertionError</td></tr>
+
+<tr class="fail"><td class="num">7</td><td>test_load_regulation</td>
+<td>FAIL</td><td class="num">1.25</td><td>hilstation/pytest_plugin.py:147: AssertionError</td></tr>
+
+<tr class=""><td class="num">8</td><td>test_overcurrent_trip</td>
+<td>PASS</td><td class="num">0.22</td><td></td></tr>
+
+<tr class=""><td class="num">9</td><td>test_stall_detection</td>
+<td>PASS</td><td class="num">1.31</td><td></td></tr>
+
+<tr class=""><td class="num">10</td><td>test_can_telemetry</td>
+<td>PASS</td><td class="num">1.13</td><td></td></tr>
+
+<tr class=""><td class="num">11</td><td>test_can_control_crc_and_watchdog</td>
+<td>PASS</td><td class="num">2.70</td><td></td></tr>
+
+</table>
+
+
+<h2>Simulated unit</h2>
+<table>
+<tr><th>serial</th><td>MCL01-0092</td></tr><tr><th>plant.r_motor</th><td>2.11293</td></tr><tr><th>plant.l</th><td>0.00146404</td></tr><tr><th>plant.ke</th><td>0.0113923</td></tr><tr><th>plant.j</th><td>1.491e-06</td></tr><tr><th>plant.b</th><td>1.066e-06</td></tr><tr><th>plant.tc</th><td>0.00100865</td></tr><tr><th>plant.i_trip</th><td>2.18664</td></tr><tr><th>plant.isense_gain</th><td>1.00175</td></tr><tr><th>plant.isense_offset</th><td>0.014398</td></tr><tr><th>plant.vdiv_ratio</th><td>0.181285</td></tr><tr><th>plant.enc_cpr</th><td>64</td></tr><tr><th>plant.seed</th><td>1.01711e+09</td></tr><tr><th>defects</th><td>[&#34;wrong_encoder_cpr&#34;]</td></tr><tr><th>noise_seed</th><td>1.16927e+09</td></tr>
+</table>
+
+
+
+<h2>Station info</h2>
+<table>
+<tr><th>instruments</th><td>{&#39;psu&#39;: &#39;HILSIM,PSU-30V3A,SIM-PSU-0001,1.0&#39;, &#39;dmm&#39;: &#39;HILSIM,DMM-6.5D,SIM-DMM-0001,1.0&#39;, &#39;dyno&#39;: &#39;HILSIM,DYNO-0.1NM,SIM-DYN-0001,1.0&#39;}</td></tr><tr><th>boot_wall_s</th><td>0.036</td></tr><tr><th>can_heartbeats_seen</th><td>7</td></tr><tr><th>can_cmd_frames_sent</th><td>40</td></tr><tr><th>can_bad_crc_frames_sent</th><td>3</td></tr>
+</table>
+
+
+
+<h2>Attachments</h2>
+<p><b>speed_step</b><br><img src="EOLSIM01-20261213T035055-9bfa2418/speed_step.png" alt="speed_step"></p>
+<ul><li><a href="EOLSIM01-20261213T035055-9bfa2418/dut_console.txt">dut_console</a></li><li><a href="EOLSIM01-20261213T035055-9bfa2418/scpi_transcript.txt">scpi_transcript</a></li></ul>
+
+<p class="note">Generated by hilstation 0.1.0.</p>
+</body>
+</html>

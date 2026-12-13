@@ -1,0 +1,2840 @@
+*** Booting Zephyr OS build v4.5.0-7787-g1b0463223f6d ***
+motor-controller-firmware 0.1.0 on native_sim/native (native_sim plant model)
+
+eol:~$ current-sense offset calibrated, state ready, VM 12.07 V
+current-sense offset calibrated, state ready, VM 12.07 V
+eol:~$ [00:00:00.025,610] <inf> can_if: CAN node 1: cmd 0x201, telem 0x181, heartbeat 0x701 @ 500000 bit/s
+[00:00:00.025,610] <inf> can_if: CAN node 1: cmd 0x201, telem 0x181, heartbeat 0x701 @ 500000 bit/s
+eol:~$ ready: type 'motor' for commands
+ready: type 'motor' for commands
+eol:~$ 
+truth t=0.030000 i=0.00000 rpm=0.0000 ibus=0.00000 vterm=0.00000 vm=12.0000 load=0.000000 itrip=0
+eol:~$ 
+sync 1
+eol:~$ 
+truth t=0.040000 i=0.00000 rpm=0.0000 ibus=0.00000 vterm=0.00000 vm=12.0000 load=0.000000 itrip=0
+eol:~$ 
+sync 2
+eol:~$ 
+truth t=0.050000 i=0.00000 rpm=0.0000 ibus=0.00000 vterm=0.00000 vm=12.0000 load=0.000000 itrip=0
+eol:~$ 
+sync 3
+eol:~$ 
+truth t=0.080000 i=0.00000 rpm=0.0000 ibus=0.00000 vterm=0.00000 vm=12.0000 load=0.000000 itrip=0
+eol:~$ 
+sync 4
+eol:~$ 
+truth t=0.110000 i=0.00000 rpm=0.0000 ibus=0.00000 vterm=0.00000 vm=12.0000 load=0.000000 itrip=0
+eol:~$ 
+sync 5
+eol:~$ 
+truth t=0.120000 i=0.00000 rpm=0.0000 ibus=0.00000 vterm=0.00000 vm=12.0000 load=0.000000 itrip=0
+eol:~$ 
+sync 6
+eol:~$ 
+truth t=0.130000 i=0.00000 rpm=0.0000 ibus=0.00000 vterm=0.00000 vm=12.0000 load=0.000000 itrip=0
+eol:~$ 
+sync 7
+eol:~$ 
+truth t=0.140000 i=0.00000 rpm=0.0000 ibus=0.00000 vterm=0.00000 vm=12.0000 load=0.000000 itrip=0
+eol:~$ 
+sync 8
+eol:~$ 
+truth t=0.150000 i=0.00000 rpm=0.0000 ibus=0.00000 vterm=0.00000 vm=12.0000 load=0.000000 itrip=0
+eol:~$ 
+sync 9
+eol:~$ 
+truth t=0.160000 i=0.00000 rpm=0.0000 ibus=0.00000 vterm=0.00000 vm=12.0000 load=0.000000 itrip=0
+eol:~$ 
+sync 10
+eol:~$ 
+state    : ready
+mode     : disabled
+setpoint : 0.000
+speed    : 0.0 rpm (output)
+current  : ref 0.000 A, est 0.000 A, bus 0.001 A
+supply   : 12.07 V, duty 0.000
+position : 0.000 rev
+faults   : 0x00 (NONE), trips 0
+loop     : 1800 ticks, 0 overruns
+eol:~$ 
+sync 11
+eol:~$ 
+state    : ready
+mode     : disabled
+setpoint : 0.000
+speed    : 0.0 rpm (output)
+current  : ref 0.000 A, est 0.000 A, bus 0.000 A
+supply   : 12.07 V, duty 0.000
+position : 0.000 rev
+faults   : 0x00 (NONE), trips 0
+loop     : 1900 ticks, 0 overruns
+eol:~$ 
+sync 12
+eol:~$ 
+state    : ready
+mode     : disabled
+setpoint : 0.000
+speed    : 0.0 rpm (output)
+current  : ref 0.000 A, est 0.000 A, bus -0.001 A
+supply   : 12.07 V, duty 0.000
+position : 0.000 rev
+faults   : 0x00 (NONE), trips 0
+loop     : 2000 ticks, 0 overruns
+eol:~$ 
+sync 13
+eol:~$ 
+state    : ready
+mode     : disabled
+setpoint : 0.000
+speed    : 0.0 rpm (output)
+current  : ref 0.000 A, est 0.000 A, bus -0.002 A
+supply   : 12.07 V, duty 0.000
+position : 0.000 rev
+faults   : 0x00 (NONE), trips 0
+loop     : 2100 ticks, 0 overruns
+eol:~$ 
+sync 14
+eol:~$ 
+state    : ready
+mode     : disabled
+setpoint : 0.000
+speed    : 0.0 rpm (output)
+current  : ref 0.000 A, est 0.000 A, bus 0.000 A
+supply   : 12.07 V, duty 0.000
+position : 0.000 rev
+faults   : 0x00 (NONE), trips 0
+loop     : 2200 ticks, 0 overruns
+eol:~$ 
+sync 15
+eol:~$ 
+state    : ready
+mode     : disabled
+setpoint : 0.000
+speed    : 0.0 rpm (output)
+current  : ref 0.000 A, est 0.000 A, bus 0.001 A
+supply   : 12.07 V, duty 0.000
+position : 0.000 rev
+faults   : 0x00 (NONE), trips 0
+loop     : 2300 ticks, 0 overruns
+eol:~$ 
+sync 16
+eol:~$ 
+state    : ready
+mode     : disabled
+setpoint : 0.000
+speed    : 0.0 rpm (output)
+current  : ref 0.000 A, est 0.000 A, bus 0.000 A
+supply   : 12.07 V, duty 0.000
+position : 0.000 rev
+faults   : 0x00 (NONE), trips 0
+loop     : 2400 ticks, 0 overruns
+eol:~$ 
+sync 17
+eol:~$ 
+state    : ready
+mode     : disabled
+setpoint : 0.000
+speed    : 0.0 rpm (output)
+current  : ref 0.000 A, est 0.000 A, bus 0.001 A
+supply   : 12.07 V, duty 0.000
+position : 0.000 rev
+faults   : 0x00 (NONE), trips 0
+loop     : 2500 ticks, 0 overruns
+eol:~$ 
+sync 18
+eol:~$ 
+state    : ready
+mode     : disabled
+setpoint : 0.000
+speed    : 0.0 rpm (output)
+current  : ref 0.000 A, est 0.000 A, bus -0.001 A
+supply   : 12.07 V, duty 0.000
+position : 0.000 rev
+faults   : 0x00 (NONE), trips 0
+loop     : 2600 ticks, 0 overruns
+eol:~$ 
+sync 19
+eol:~$ 
+state    : ready
+mode     : disabled
+setpoint : 0.000
+speed    : 0.0 rpm (output)
+current  : ref 0.000 A, est 0.000 A, bus 0.000 A
+supply   : 12.07 V, duty 0.000
+position : 0.000 rev
+faults   : 0x00 (NONE), trips 0
+loop     : 2700 ticks, 0 overruns
+eol:~$ 
+sync 20
+eol:~$ 
+state    : ready
+mode     : disabled
+setpoint : 0.000
+speed    : 0.0 rpm (output)
+current  : ref 0.000 A, est 0.000 A, bus 0.002 A
+supply   : 12.07 V, duty 0.000
+position : 0.000 rev
+faults   : 0x00 (NONE), trips 0
+loop     : 2800 ticks, 0 overruns
+eol:~$ 
+sync 21
+eol:~$ 
+state    : ready
+mode     : disabled
+setpoint : 0.000
+speed    : 0.0 rpm (output)
+current  : ref 0.000 A, est 0.000 A, bus 0.001 A
+supply   : 12.07 V, duty 0.000
+position : 0.000 rev
+faults   : 0x00 (NONE), trips 0
+loop     : 2900 ticks, 0 overruns
+eol:~$ 
+sync 22
+eol:~$ 
+state    : ready
+mode     : disabled
+setpoint : 0.000
+speed    : 0.0 rpm (output)
+current  : ref 0.000 A, est 0.000 A, bus 0.001 A
+supply   : 12.07 V, duty 0.000
+position : 0.000 rev
+faults   : 0x00 (NONE), trips 0
+loop     : 3000 ticks, 0 overruns
+eol:~$ 
+sync 23
+eol:~$ 
+state    : ready
+mode     : disabled
+setpoint : 0.000
+speed    : 0.0 rpm (output)
+current  : ref 0.000 A, est 0.000 A, bus -0.001 A
+supply   : 12.07 V, duty 0.000
+position : 0.000 rev
+faults   : 0x00 (NONE), trips 0
+loop     : 3100 ticks, 0 overruns
+eol:~$ 
+sync 24
+eol:~$ 
+state    : ready
+mode     : disabled
+setpoint : 0.000
+speed    : 0.0 rpm (output)
+current  : ref 0.000 A, est 0.000 A, bus 0.000 A
+supply   : 12.07 V, duty 0.000
+position : 0.000 rev
+faults   : 0x00 (NONE), trips 0
+loop     : 3200 ticks, 0 overruns
+eol:~$ 
+sync 25
+eol:~$ 
+state    : ready
+mode     : disabled
+setpoint : 0.000
+speed    : 0.0 rpm (output)
+current  : ref 0.000 A, est 0.000 A, bus 0.000 A
+supply   : 12.07 V, duty 0.000
+position : 0.000 rev
+faults   : 0x00 (NONE), trips 0
+loop     : 3300 ticks, 0 overruns
+eol:~$ 
+sync 26
+eol:~$ 
+state    : ready
+mode     : disabled
+setpoint : 0.000
+speed    : 0.0 rpm (output)
+current  : ref 0.000 A, est 0.000 A, bus -0.001 A
+supply   : 12.07 V, duty 0.000
+position : 0.000 rev
+faults   : 0x00 (NONE), trips 0
+loop     : 3400 ticks, 0 overruns
+eol:~$ 
+sync 27
+eol:~$ 
+state    : ready
+mode     : disabled
+setpoint : 0.000
+speed    : 0.0 rpm (output)
+current  : ref 0.000 A, est 0.000 A, bus 0.000 A
+supply   : 12.07 V, duty 0.000
+position : 0.000 rev
+faults   : 0x00 (NONE), trips 0
+loop     : 3500 ticks, 0 overruns
+eol:~$ 
+sync 28
+eol:~$ 
+state    : ready
+mode     : disabled
+setpoint : 0.000
+speed    : 0.0 rpm (output)
+current  : ref 0.000 A, est 0.000 A, bus -0.002 A
+supply   : 12.07 V, duty 0.000
+position : 0.000 rev
+faults   : 0x00 (NONE), trips 0
+loop     : 3600 ticks, 0 overruns
+eol:~$ 
+sync 29
+eol:~$ 
+state    : ready
+mode     : disabled
+setpoint : 0.000
+speed    : 0.0 rpm (output)
+current  : ref 0.000 A, est 0.000 A, bus -0.001 A
+supply   : 12.08 V, duty 0.000
+position : 0.000 rev
+faults   : 0x00 (NONE), trips 0
+loop     : 3700 ticks, 0 overruns
+eol:~$ 
+sync 30
+eol:~$ 
+state    : ready
+mode     : disabled
+setpoint : 0.000
+speed    : 0.0 rpm (output)
+current  : ref 0.000 A, est 0.000 A, bus 0.001 A
+supply   : 12.07 V, duty 0.000
+position : 0.000 rev
+faults   : 0x00 (NONE), trips 0
+loop     : 3800 ticks, 0 overruns
+eol:~$ 
+sync 31
+eol:~$ 
+truth t=0.390000 i=0.00000 rpm=0.0000 ibus=0.00000 vterm=0.00000 vm=12.0000 load=0.000000 itrip=0
+eol:~$ 
+sync 32
+eol:~$ 
+truth t=0.400000 i=0.00000 rpm=0.0000 ibus=0.00000 vterm=0.00000 vm=12.0000 load=0.000000 itrip=0
+eol:~$ 
+sync 33
+eol:~$ 
+truth t=0.410000 i=0.00000 rpm=0.0000 ibus=0.00000 vterm=0.00000 vm=12.0000 load=0.000000 itrip=0
+eol:~$ 
+sync 34
+eol:~$ 
+state    : ready
+mode     : disabled
+setpoint : 0.000
+speed    : 0.0 rpm (output)
+current  : ref 0.000 A, est 0.000 A, bus 0.000 A
+supply   : 12.07 V, duty 0.000
+position : 0.000 rev
+faults   : 0x00 (NONE), trips 0
+loop     : 4200 ticks, 0 overruns
+eol:~$ 
+sync 35
+eol:~$ 
+state    : ready
+mode     : disabled
+setpoint : 0.000
+speed    : 0.0 rpm (output)
+current  : ref 0.000 A, est 0.000 A, bus 0.001 A
+supply   : 12.07 V, duty 0.000
+position : 0.000 rev
+faults   : 0x00 (NONE), trips 0
+loop     : 4300 ticks, 0 overruns
+eol:~$ 
+sync 36
+eol:~$ 
+state    : ready
+mode     : disabled
+setpoint : 0.000
+speed    : 0.0 rpm (output)
+current  : ref 0.000 A, est 0.000 A, bus -0.001 A
+supply   : 12.07 V, duty 0.000
+position : 0.000 rev
+faults   : 0x00 (NONE), trips 0
+loop     : 4400 ticks, 0 overruns
+eol:~$ 
+sync 37
+eol:~$ 
+ok
+eol:~$ 
+sync 38
+eol:~$ 
+truth t=0.460000 i=0.00000 rpm=0.0000 ibus=0.00000 vterm=0.00000 vm=9.8000 load=0.000000 itrip=0
+eol:~$ 
+sync 39
+eol:~$ 
+truth t=0.470000 i=0.00000 rpm=0.0000 ibus=0.00000 vterm=0.00000 vm=9.8000 load=0.000000 itrip=0
+eol:~$ 
+sync 40
+eol:~$ 
+truth t=0.490000 i=0.00000 rpm=0.0000 ibus=0.00000 vterm=0.00000 vm=9.8000 load=0.000000 itrip=0
+eol:~$ 
+sync 41
+eol:~$ 
+state    : ready
+mode     : disabled
+setpoint : 0.000
+speed    : 0.0 rpm (output)
+current  : ref 0.000 A, est 0.000 A, bus -0.001 A
+supply   : 9.86 V, duty 0.000
+position : 0.000 rev
+faults   : 0x00 (NONE), trips 0
+loop     : 5000 ticks, 0 overruns
+eol:~$ 
+sync 42
+eol:~$ 
+ok
+eol:~$ 
+sync 43
+eol:~$ 
+truth t=0.520000 i=0.00000 rpm=0.0000 ibus=0.00000 vterm=0.00000 vm=9.7500 load=0.000000 itrip=0
+eol:~$ 
+sync 44
+eol:~$ 
+truth t=0.530000 i=0.00000 rpm=0.0000 ibus=0.00000 vterm=0.00000 vm=9.7500 load=0.000000 itrip=0
+eol:~$ 
+sync 45
+eol:~$ 
+truth t=0.550000 i=0.00000 rpm=0.0000 ibus=0.00000 vterm=0.00000 vm=9.7500 load=0.000000 itrip=0
+eol:~$ 
+sync 46
+eol:~$ 
+state    : ready
+mode     : disabled
+setpoint : 0.000
+speed    : 0.0 rpm (output)
+current  : ref 0.000 A, est 0.000 A, bus 0.001 A
+supply   : 9.81 V, duty 0.000
+position : 0.000 rev
+faults   : 0x00 (NONE), trips 0
+loop     : 5600 ticks, 0 overruns
+eol:~$ 
+sync 47
+eol:~$ 
+ok
+eol:~$ 
+sync 48
+eol:~$ 
+truth t=0.580000 i=0.00000 rpm=0.0000 ibus=0.00000 vterm=0.00000 vm=9.7000 load=0.000000 itrip=0
+eol:~$ 
+sync 49
+eol:~$ 
+truth t=0.590000 i=0.00000 rpm=0.0000 ibus=0.00000 vterm=0.00000 vm=9.7000 load=0.000000 itrip=0
+eol:~$ 
+sync 50
+eol:~$ 
+truth t=0.670000 i=0.00000 rpm=0.0000 ibus=0.00000 vterm=0.00000 vm=9.7000 load=0.000000 itrip=0
+eol:~$ 
+sync 51
+eol:~$ 
+state    : ready
+mode     : disabled
+setpoint : 0.000
+speed    : 0.0 rpm (output)
+current  : ref 0.000 A, est 0.000 A, bus 0.001 A
+supply   : 9.76 V, duty 0.000
+position : 0.000 rev
+faults   : 0x00 (NONE), trips 0
+loop     : 6800 ticks, 0 overruns
+eol:~$ 
+sync 52
+eol:~$ 
+ok
+eol:~$ 
+sync 53
+eol:~$ 
+truth t=0.700000 i=0.00000 rpm=0.0000 ibus=0.00000 vterm=0.00000 vm=9.6500 load=0.000000 itrip=0
+eol:~$ 
+sync 54
+eol:~$ 
+truth t=0.710000 i=0.00000 rpm=0.0000 ibus=0.00000 vterm=0.00000 vm=9.6500 load=0.000000 itrip=0
+eol:~$ 
+sync 55
+eol:~$ 
+truth t=0.730000 i=0.00000 rpm=0.0000 ibus=0.00000 vterm=0.00000 vm=9.6500 load=0.000000 itrip=0
+eol:~$ 
+sync 56
+eol:~$ 
+state    : ready
+mode     : disabled
+setpoint : 0.000
+speed    : 0.0 rpm (output)
+current  : ref 0.000 A, est 0.000 A, bus 0.000 A
+supply   : 9.71 V, duty 0.000
+position : 0.000 rev
+faults   : 0x00 (NONE), trips 0
+loop     : 7400 ticks, 0 overruns
+eol:~$ 
+sync 57
+eol:~$ 
+ok
+eol:~$ 
+sync 58
+eol:~$ 
+truth t=0.760000 i=0.00000 rpm=0.0000 ibus=0.00000 vterm=0.00000 vm=9.6000 load=0.000000 itrip=0
+eol:~$ 
+sync 59
+eol:~$ 
+truth t=0.770000 i=0.00000 rpm=0.0000 ibus=0.00000 vterm=0.00000 vm=9.6000 load=0.000000 itrip=0
+eol:~$ 
+sync 60
+eol:~$ 
+truth t=0.790000 i=0.00000 rpm=0.0000 ibus=0.00000 vterm=0.00000 vm=9.6000 load=0.000000 itrip=0
+eol:~$ 
+sync 61
+eol:~$ 
+state    : ready
+mode     : disabled
+setpoint : 0.000
+speed    : 0.0 rpm (output)
+current  : ref 0.000 A, est 0.000 A, bus 0.000 A
+supply   : 9.66 V, duty 0.000
+position : 0.000 rev
+faults   : 0x00 (NONE), trips 0
+loop     : 8000 ticks, 0 overruns
+eol:~$ 
+sync 62
+eol:~$ 
+ok
+eol:~$ 
+sync 63
+eol:~$ 
+truth t=0.820000 i=0.00000 rpm=0.0000 ibus=0.00000 vterm=0.00000 vm=9.5500 load=0.000000 itrip=0
+eol:~$ 
+sync 64
+eol:~$ 
+truth t=0.830000 i=0.00000 rpm=0.0000 ibus=0.00000 vterm=0.00000 vm=9.5500 load=0.000000 itrip=0
+eol:~$ 
+sync 65
+eol:~$ 
+truth t=0.850000 i=0.00000 rpm=0.0000 ibus=0.00000 vterm=0.00000 vm=9.5500 load=0.000000 itrip=0
+eol:~$ 
+sync 66
+eol:~$ 
+state    : ready
+mode     : disabled
+setpoint : 0.000
+speed    : 0.0 rpm (output)
+current  : ref 0.000 A, est 0.000 A, bus 0.000 A
+supply   : 9.61 V, duty 0.000
+position : 0.000 rev
+faults   : 0x00 (NONE), trips 0
+loop     : 8600 ticks, 0 overruns
+eol:~$ 
+sync 67
+eol:~$ 
+ok
+eol:~$ 
+sync 68
+eol:~$ 
+truth t=0.880000 i=0.00000 rpm=0.0000 ibus=0.00000 vterm=0.00000 vm=9.5000 load=0.000000 itrip=0
+eol:~$ 
+sync 69
+eol:~$ 
+truth t=0.890000 i=0.00000 rpm=0.0000 ibus=0.00000 vterm=0.00000 vm=9.5000 load=0.000000 itrip=0
+eol:~$ 
+sync 70
+eol:~$ 
+truth t=0.910000 i=0.00000 rpm=0.0000 ibus=0.00000 vterm=0.00000 vm=9.5000 load=0.000000 itrip=0
+eol:~$ 
+sync 71
+eol:~$ 
+state    : ready
+mode     : disabled
+setpoint : 0.000
+speed    : 0.0 rpm (output)
+current  : ref 0.000 A, est 0.000 A, bus 0.001 A
+supply   : 9.56 V, duty 0.000
+position : 0.000 rev
+faults   : 0x00 (NONE), trips 0
+loop     : 9200 ticks, 0 overruns
+eol:~$ 
+sync 72
+eol:~$ 
+ok
+eol:~$ 
+sync 73
+eol:~$ 
+truth t=0.940000 i=0.00000 rpm=0.0000 ibus=0.00000 vterm=0.00000 vm=9.4500 load=0.000000 itrip=0
+eol:~$ 
+sync 74
+eol:~$ 
+truth t=0.950000 i=0.00000 rpm=0.0000 ibus=0.00000 vterm=0.00000 vm=9.4500 load=0.000000 itrip=0
+eol:~$ 
+sync 75
+eol:~$ 
+truth t=1.000000 i=0.00000 rpm=0.0000 ibus=0.00000 vterm=0.00000 vm=9.4500 load=0.000000 itrip=0
+eol:~$ 
+sync 76
+eol:~$ 
+state    : ready
+mode     : disabled
+setpoint : 0.000
+speed    : 0.0 rpm (output)
+current  : ref 0.000 A, est 0.000 A, bus -0.001 A
+supply   : 9.51 V, duty 0.000
+position : 0.000 rev
+faults   : 0x00 (NONE), trips 0
+loop     : 10100 ticks, 0 overruns
+eol:~$ 
+sync 77
+eol:~$ 
+ok
+eol:~$ 
+sync 78
+eol:~$ 
+truth t=1.030000 i=0.00000 rpm=0.0000 ibus=0.00000 vterm=0.00000 vm=9.4000 load=0.000000 itrip=0
+eol:~$ 
+sync 79
+eol:~$ 
+truth t=1.040000 i=0.00000 rpm=0.0000 ibus=0.00000 vterm=0.00000 vm=9.4000 load=0.000000 itrip=0
+eol:~$ 
+sync 80
+eol:~$ 
+truth t=1.080000 i=0.00000 rpm=0.0000 ibus=0.00000 vterm=0.00000 vm=9.4000 load=0.000000 itrip=0
+eol:~$ 
+sync 81
+eol:~$ 
+state    : ready
+mode     : disabled
+setpoint : 0.000
+speed    : 0.0 rpm (output)
+current  : ref 0.000 A, est 0.000 A, bus -0.002 A
+supply   : 9.46 V, duty 0.000
+position : 0.000 rev
+faults   : 0x00 (NONE), trips 0
+loop     : 10900 ticks, 0 overruns
+eol:~$ 
+sync 82
+eol:~$ 
+ok
+eol:~$ 
+sync 83
+eol:~$ 
+truth t=1.110000 i=0.00000 rpm=0.0000 ibus=0.00000 vterm=0.00000 vm=9.3500 load=0.000000 itrip=0
+eol:~$ 
+sync 84
+eol:~$ 
+truth t=1.120000 i=0.00000 rpm=0.0000 ibus=0.00000 vterm=0.00000 vm=9.3500 load=0.000000 itrip=0
+eol:~$ 
+sync 85
+eol:~$ 
+truth t=1.140000 i=0.00000 rpm=0.0000 ibus=0.00000 vterm=0.00000 vm=9.3500 load=0.000000 itrip=0
+eol:~$ 
+sync 86
+eol:~$ 
+state    : ready
+mode     : disabled
+setpoint : 0.000
+speed    : 0.0 rpm (output)
+current  : ref 0.000 A, est 0.000 A, bus 0.001 A
+supply   : 9.41 V, duty 0.000
+position : 0.000 rev
+faults   : 0x00 (NONE), trips 0
+loop     : 11500 ticks, 0 overruns
+eol:~$ 
+sync 87
+eol:~$ 
+ok
+eol:~$ 
+sync 88
+eol:~$ 
+truth t=1.170000 i=0.00000 rpm=0.0000 ibus=0.00000 vterm=0.00000 vm=9.3000 load=0.000000 itrip=0
+eol:~$ 
+sync 89
+eol:~$ 
+truth t=1.180000 i=0.00000 rpm=0.0000 ibus=0.00000 vterm=0.00000 vm=9.3000 load=0.000000 itrip=0
+eol:~$ 
+sync 90
+eol:~$ 
+truth t=1.220000 i=0.00000 rpm=0.0000 ibus=0.00000 vterm=0.00000 vm=9.3000 load=0.000000 itrip=0
+eol:~$ 
+sync 91
+eol:~$ 
+state    : ready
+mode     : disabled
+setpoint : 0.000
+speed    : 0.0 rpm (output)
+current  : ref 0.000 A, est 0.000 A, bus 0.000 A
+supply   : 9.36 V, duty 0.000
+position : 0.000 rev
+faults   : 0x00 (NONE), trips 0
+loop     : 12300 ticks, 0 overruns
+eol:~$ 
+sync 92
+eol:~$ 
+ok
+eol:~$ 
+sync 93
+eol:~$ 
+truth t=1.250000 i=0.00000 rpm=0.0000 ibus=0.00000 vterm=0.00000 vm=9.2500 load=0.000000 itrip=0
+eol:~$ 
+sync 94
+eol:~$ 
+truth t=1.260000 i=0.00000 rpm=0.0000 ibus=0.00000 vterm=0.00000 vm=9.2500 load=0.000000 itrip=0
+eol:~$ 
+sync 95
+eol:~$ 
+truth t=1.290000 i=0.00000 rpm=0.0000 ibus=0.00000 vterm=0.00000 vm=9.2500 load=0.000000 itrip=0
+eol:~$ 
+sync 96
+eol:~$ 
+state    : ready
+mode     : disabled
+setpoint : 0.000
+speed    : 0.0 rpm (output)
+current  : ref 0.000 A, est 0.000 A, bus 0.001 A
+supply   : 9.31 V, duty 0.000
+position : 0.000 rev
+faults   : 0x00 (NONE), trips 0
+loop     : 13000 ticks, 0 overruns
+eol:~$ 
+sync 97
+eol:~$ 
+ok
+eol:~$ 
+sync 98
+eol:~$ 
+truth t=1.320000 i=0.00000 rpm=0.0000 ibus=0.00000 vterm=0.00000 vm=9.2000 load=0.000000 itrip=0
+eol:~$ 
+sync 99
+eol:~$ 
+truth t=1.330000 i=0.00000 rpm=0.0000 ibus=0.00000 vterm=0.00000 vm=9.2000 load=0.000000 itrip=0
+eol:~$ 
+sync 100
+eol:~$ 
+truth t=1.350000 i=0.00000 rpm=0.0000 ibus=0.00000 vterm=0.00000 vm=9.2000 load=0.000000 itrip=0
+eol:~$ 
+sync 101
+eol:~$ 
+state    : ready
+mode     : disabled
+setpoint : 0.000
+speed    : 0.0 rpm (output)
+current  : ref 0.000 A, est 0.000 A, bus -0.002 A
+supply   : 9.26 V, duty 0.000
+position : 0.000 rev
+faults   : 0x00 (NONE), trips 0
+loop     : 13600 ticks, 0 overruns
+eol:~$ 
+sync 102
+eol:~$ 
+ok
+eol:~$ 
+sync 103
+eol:~$ 
+truth t=1.380000 i=0.00000 rpm=0.0000 ibus=0.00000 vterm=0.00000 vm=9.1500 load=0.000000 itrip=0
+eol:~$ 
+sync 104
+eol:~$ 
+truth t=1.390000 i=0.00000 rpm=0.0000 ibus=0.00000 vterm=0.00000 vm=9.1500 load=0.000000 itrip=0
+eol:~$ 
+sync 105
+eol:~$ 
+truth t=1.480000 i=0.00000 rpm=0.0000 ibus=0.00000 vterm=0.00000 vm=9.1500 load=0.000000 itrip=0
+eol:~$ 
+sync 106
+eol:~$ 
+state    : ready
+mode     : disabled
+setpoint : 0.000
+speed    : 0.0 rpm (output)
+current  : ref 0.000 A, est 0.000 A, bus 0.001 A
+supply   : 9.21 V, duty 0.000
+position : 0.000 rev
+faults   : 0x00 (NONE), trips 0
+loop     : 14900 ticks, 0 overruns
+eol:~$ 
+sync 107
+eol:~$ 
+ok
+eol:~$ 
+sync 108
+eol:~$ 
+truth t=1.510000 i=0.00000 rpm=0.0000 ibus=0.00000 vterm=0.00000 vm=9.1000 load=0.000000 itrip=0
+eol:~$ 
+sync 109
+eol:~$ 
+truth t=1.520000 i=0.00000 rpm=0.0000 ibus=0.00000 vterm=0.00000 vm=9.1000 load=0.000000 itrip=0
+eol:~$ 
+sync 110
+eol:~$ 
+truth t=1.600000 i=0.00000 rpm=0.0000 ibus=0.00000 vterm=0.00000 vm=9.1000 load=0.000000 itrip=0
+eol:~$ 
+sync 111
+eol:~$ 
+state    : ready
+mode     : disabled
+setpoint : 0.000
+speed    : 0.0 rpm (output)
+current  : ref 0.000 A, est 0.000 A, bus -0.001 A
+supply   : 9.16 V, duty 0.000
+position : 0.000 rev
+faults   : 0x00 (NONE), trips 0
+loop     : 16100 ticks, 0 overruns
+eol:~$ 
+sync 112
+eol:~$ 
+ok
+eol:~$ 
+sync 113
+eol:~$ 
+truth t=1.630000 i=0.00000 rpm=0.0000 ibus=0.00000 vterm=0.00000 vm=9.0500 load=0.000000 itrip=0
+eol:~$ 
+sync 114
+eol:~$ 
+truth t=1.640000 i=0.00000 rpm=0.0000 ibus=0.00000 vterm=0.00000 vm=9.0500 load=0.000000 itrip=0
+eol:~$ 
+sync 115
+eol:~$ 
+truth t=1.730000 i=0.00000 rpm=0.0000 ibus=0.00000 vterm=0.00000 vm=9.0500 load=0.000000 itrip=0
+eol:~$ 
+sync 116
+eol:~$ 
+state    : ready
+mode     : disabled
+setpoint : 0.000
+speed    : 0.0 rpm (output)
+current  : ref 0.000 A, est 0.000 A, bus -0.001 A
+supply   : 9.11 V, duty 0.000
+position : 0.000 rev
+faults   : 0x00 (NONE), trips 0
+loop     : 17400 ticks, 0 overruns
+eol:~$ 
+sync 117
+eol:~$ 
+ok
+eol:~$ 
+sync 118
+eol:~$ 
+truth t=1.760000 i=0.00000 rpm=0.0000 ibus=0.00000 vterm=0.00000 vm=9.0000 load=0.000000 itrip=0
+eol:~$ 
+sync 119
+eol:~$ 
+truth t=1.770000 i=0.00000 rpm=0.0000 ibus=0.00000 vterm=0.00000 vm=9.0000 load=0.000000 itrip=0
+eol:~$ 
+sync 120
+eol:~$ 
+truth t=1.800000 i=0.00000 rpm=0.0000 ibus=0.00000 vterm=0.00000 vm=9.0000 load=0.000000 itrip=0
+eol:~$ 
+sync 121
+eol:~$ 
+state    : ready
+mode     : disabled
+setpoint : 0.000
+speed    : 0.0 rpm (output)
+current  : ref 0.000 A, est 0.000 A, bus 0.001 A
+supply   : 9.06 V, duty 0.000
+position : 0.000 rev
+faults   : 0x00 (NONE), trips 0
+loop     : 18100 ticks, 0 overruns
+eol:~$ 
+sync 122
+eol:~$ 
+ok
+eol:~$ 
+sync 123
+eol:~$ 
+truth t=1.830000 i=0.00000 rpm=0.0000 ibus=0.00000 vterm=0.00000 vm=8.9500 load=0.000000 itrip=0
+eol:~$ 
+sync 124
+eol:~$ 
+truth t=1.840000 i=0.00000 rpm=0.0000 ibus=0.00000 vterm=0.00000 vm=8.9500 load=0.000000 itrip=0
+eol:~$ 
+sync 125
+eol:~$ 
+truth t=1.870000 i=0.00000 rpm=0.0000 ibus=0.00000 vterm=0.00000 vm=8.9500 load=0.000000 itrip=0
+eol:~$ 
+sync 126
+eol:~$ 
+state    : ready
+mode     : disabled
+setpoint : 0.000
+speed    : 0.0 rpm (output)
+current  : ref 0.000 A, est 0.000 A, bus 0.000 A
+supply   : 9.01 V, duty 0.000
+position : 0.000 rev
+faults   : 0x00 (NONE), trips 0
+loop     : 18800 ticks, 0 overruns
+eol:~$ 
+sync 127
+eol:~$ 
+ok
+eol:~$ 
+sync 128
+eol:~$ 
+truth t=1.900000 i=0.00000 rpm=0.0000 ibus=0.00000 vterm=0.00000 vm=8.9000 load=0.000000 itrip=0
+eol:~$ 
+sync 129
+eol:~$ 
+truth t=1.910000 i=0.00000 rpm=0.0000 ibus=0.00000 vterm=0.00000 vm=8.9000 load=0.000000 itrip=0
+eol:~$ 
+sync 130
+eol:~$ 
+truth t=1.940000 i=0.00000 rpm=0.0000 ibus=0.00000 vterm=0.00000 vm=8.9000 load=0.000000 itrip=0
+eol:~$ 
+sync 131
+eol:~$ 
+state    : fault
+mode     : disabled
+setpoint : 0.000
+speed    : 0.0 rpm (output)
+current  : ref 0.000 A, est 0.000 A, bus -0.001 A
+supply   : 8.95 V, duty 0.000
+position : 0.000 rev
+faults   : 0x04 (UNDERVOLTAGE), trips 1
+loop     : 19500 ticks, 0 overruns
+eol:~$ 
+sync 132
+eol:~$ 
+truth t=1.960000 i=0.00000 rpm=0.0000 ibus=0.00000 vterm=0.00000 vm=8.9000 load=0.000000 itrip=0
+eol:~$ 
+sync 133
+eol:~$ 
+ok
+eol:~$ 
+sync 134
+eol:~$ 
+truth t=1.980000 i=0.00000 rpm=0.0000 ibus=0.00000 vterm=0.00000 vm=12.0000 load=0.000000 itrip=0
+eol:~$ 
+sync 135
+eol:~$ 
+truth t=1.990000 i=0.00000 rpm=0.0000 ibus=0.00000 vterm=0.00000 vm=12.0000 load=0.000000 itrip=0
+eol:~$ 
+sync 136
+eol:~$ 
+truth t=2.010000 i=0.00000 rpm=0.0000 ibus=0.00000 vterm=0.00000 vm=12.0000 load=0.000000 itrip=0
+eol:~$ 
+sync 137
+eol:~$ 
+faults cleared
+eol:~$ 
+sync 138
+eol:~$ 
+ok
+eol:~$ 
+sync 139
+eol:~$ 
+ok
+eol:~$ 
+sync 140
+eol:~$ 
+truth t=2.050000 i=0.80525 rpm=0.0000 ibus=0.14227 vterm=2.12027 vm=12.0000 load=0.000000 itrip=0
+eol:~$ 
+sync 141
+eol:~$ 
+truth t=2.060000 i=0.80592 rpm=0.0000 ibus=0.14157 vterm=2.10785 vm=12.0000 load=0.000000 itrip=0
+eol:~$ 
+sync 142
+eol:~$ 
+truth t=2.080000 i=0.80304 rpm=0.0000 ibus=0.14093 vterm=2.10600 vm=12.0000 load=0.000000 itrip=0
+eol:~$ 
+sync 143
+eol:~$ 
+truth t=2.110000 i=0.80567 rpm=0.0000 ibus=0.14163 vterm=2.10955 vm=12.0000 load=0.000000 itrip=0
+eol:~$ 
+sync 144
+eol:~$ 
+truth t=2.120000 i=0.80508 rpm=0.0000 ibus=0.14171 vterm=2.11233 vm=12.0000 load=0.000000 itrip=0
+eol:~$ 
+sync 145
+eol:~$ 
+truth t=2.130000 i=0.80283 rpm=0.0000 ibus=0.14059 vterm=2.10135 vm=12.0000 load=0.000000 itrip=0
+eol:~$ 
+sync 146
+eol:~$ 
+truth t=2.140000 i=0.80325 rpm=0.0000 ibus=0.14061 vterm=2.10066 vm=12.0000 load=0.000000 itrip=0
+eol:~$ 
+sync 147
+eol:~$ 
+truth t=2.150000 i=0.80430 rpm=0.0000 ibus=0.14092 vterm=2.10249 vm=12.0000 load=0.000000 itrip=0
+eol:~$ 
+sync 148
+eol:~$ 
+truth t=2.160000 i=0.80380 rpm=0.0000 ibus=0.14065 vterm=2.09969 vm=12.0000 load=0.000000 itrip=0
+eol:~$ 
+sync 149
+eol:~$ 
+truth t=2.170000 i=0.80228 rpm=0.0000 ibus=0.14066 vterm=2.10394 vm=12.0000 load=0.000000 itrip=0
+eol:~$ 
+sync 150
+eol:~$ 
+truth t=2.180000 i=0.80355 rpm=0.0000 ibus=0.14034 vterm=2.09579 vm=12.0000 load=0.000000 itrip=0
+eol:~$ 
+sync 151
+eol:~$ 
+truth t=2.190000 i=0.80412 rpm=0.0000 ibus=0.14143 vterm=2.11066 vm=12.0000 load=0.000000 itrip=0
+eol:~$ 
+sync 152
+eol:~$ 
+truth t=2.200000 i=0.80375 rpm=0.0000 ibus=0.14188 vterm=2.11845 vm=12.0000 load=0.000000 itrip=0
+eol:~$ 
+sync 153
+eol:~$ 
+truth t=2.210000 i=0.80244 rpm=0.0000 ibus=0.14082 vterm=2.10594 vm=12.0000 load=0.000000 itrip=0
+eol:~$ 
+sync 154
+eol:~$ 
+state    : running
+mode     : current
+setpoint : 0.800
+speed    : 0.0 rpm (output)
+current  : ref 0.800 A, est 0.799 A, bus 0.139 A
+supply   : 12.07 V, duty 0.176
+position : 0.000 rev
+faults   : 0x00 (NONE), trips 1
+loop     : 22200 ticks, 0 overruns
+eol:~$ 
+sync 155
+eol:~$ 
+state    : running
+mode     : current
+setpoint : 0.800
+speed    : 0.0 rpm (output)
+current  : ref 0.800 A, est 0.799 A, bus 0.140 A
+supply   : 12.08 V, duty 0.176
+position : 0.000 rev
+faults   : 0x00 (NONE), trips 1
+loop     : 22300 ticks, 0 overruns
+eol:~$ 
+sync 156
+eol:~$ 
+state    : running
+mode     : current
+setpoint : 0.800
+speed    : 0.0 rpm (output)
+current  : ref 0.800 A, est 0.800 A, bus 0.141 A
+supply   : 12.07 V, duty 0.175
+position : 0.000 rev
+faults   : 0x00 (NONE), trips 1
+loop     : 22400 ticks, 0 overruns
+eol:~$ 
+sync 157
+eol:~$ 
+state    : running
+mode     : current
+setpoint : 0.800
+speed    : 0.0 rpm (output)
+current  : ref 0.800 A, est 0.801 A, bus 0.141 A
+supply   : 12.07 V, duty 0.175
+position : 0.000 rev
+faults   : 0x00 (NONE), trips 1
+loop     : 22500 ticks, 0 overruns
+eol:~$ 
+sync 158
+eol:~$ 
+state    : running
+mode     : current
+setpoint : 0.800
+speed    : 0.0 rpm (output)
+current  : ref 0.800 A, est 0.799 A, bus 0.139 A
+supply   : 12.08 V, duty 0.176
+position : 0.000 rev
+faults   : 0x00 (NONE), trips 1
+loop     : 22600 ticks, 0 overruns
+eol:~$ 
+sync 159
+eol:~$ 
+ok (coast)
+eol:~$ 
+sync 160
+eol:~$ 
+ok
+eol:~$ 
+sync 161
+eol:~$ 
+ok
+eol:~$ 
+sync 162
+eol:~$ 
+truth t=2.300000 i=0.00000 rpm=0.0000 ibus=0.00000 vterm=0.00000 vm=12.0000 load=0.000000 itrip=0
+eol:~$ 
+sync 163
+eol:~$ 
+truth t=2.310000 i=0.00000 rpm=0.0000 ibus=0.00000 vterm=0.00000 vm=12.0000 load=0.000000 itrip=0
+eol:~$ 
+sync 164
+eol:~$ 
+truth t=2.330000 i=0.00000 rpm=0.0000 ibus=0.00000 vterm=0.00000 vm=12.0000 load=0.000000 itrip=0
+eol:~$ 
+sync 165
+eol:~$ 
+truth t=2.350000 i=0.00000 rpm=0.0000 ibus=0.00000 vterm=0.00000 vm=12.0000 load=0.000000 itrip=0
+eol:~$ 
+sync 166
+eol:~$ 
+ok (coast)
+eol:~$ 
+sync 167
+eol:~$ 
+truth t=2.370000 i=0.00000 rpm=0.0000 ibus=0.00000 vterm=0.00000 vm=12.0000 load=0.000000 itrip=0
+eol:~$ 
+sync 168
+eol:~$ 
+truth t=2.380000 i=0.00000 rpm=0.0000 ibus=0.00000 vterm=0.00000 vm=12.0000 load=0.000000 itrip=0
+eol:~$ 
+sync 169
+eol:~$ 
+truth t=2.400000 i=0.00000 rpm=0.0000 ibus=0.00000 vterm=0.00000 vm=12.0000 load=0.000000 itrip=0
+eol:~$ 
+sync 170
+eol:~$ 
+truth t=2.420000 i=0.00000 rpm=0.0000 ibus=0.00000 vterm=0.00000 vm=12.0000 load=0.000000 itrip=0
+eol:~$ 
+sync 171
+eol:~$ 
+truth t=2.440000 i=0.00000 rpm=0.0000 ibus=0.00000 vterm=0.00000 vm=12.0000 load=0.000000 itrip=0
+eol:~$ 
+sync 172
+eol:~$ 
+truth t=2.460000 i=0.00000 rpm=0.0000 ibus=0.00000 vterm=0.00000 vm=12.0000 load=0.000000 itrip=0
+eol:~$ 
+sync 173
+eol:~$ 
+truth t=2.480000 i=0.00000 rpm=0.0000 ibus=0.00000 vterm=0.00000 vm=12.0000 load=0.000000 itrip=0
+eol:~$ 
+sync 174
+eol:~$ 
+truth t=2.500000 i=0.00000 rpm=0.0000 ibus=0.00000 vterm=0.00000 vm=12.0000 load=0.000000 itrip=0
+eol:~$ 
+sync 175
+eol:~$ 
+truth t=2.520000 i=0.00000 rpm=0.0000 ibus=0.00000 vterm=0.00000 vm=12.0000 load=0.000000 itrip=0
+eol:~$ 
+sync 176
+eol:~$ 
+truth t=2.540000 i=0.00000 rpm=0.0000 ibus=0.00000 vterm=0.00000 vm=12.0000 load=0.000000 itrip=0
+eol:~$ 
+sync 177
+eol:~$ 
+truth t=2.560000 i=0.00000 rpm=0.0000 ibus=0.00000 vterm=0.00000 vm=12.0000 load=0.000000 itrip=0
+eol:~$ 
+sync 178
+eol:~$ 
+truth t=2.580000 i=0.00000 rpm=0.0000 ibus=0.00000 vterm=0.00000 vm=12.0000 load=0.000000 itrip=0
+eol:~$ 
+sync 179
+eol:~$ 
+truth t=2.600000 i=0.00000 rpm=0.0000 ibus=0.00000 vterm=0.00000 vm=12.0000 load=0.000000 itrip=0
+eol:~$ 
+sync 180
+eol:~$ 
+truth t=2.620000 i=0.00000 rpm=0.0000 ibus=0.00000 vterm=0.00000 vm=12.0000 load=0.000000 itrip=0
+eol:~$ 
+sync 181
+eol:~$ 
+truth t=2.640000 i=0.00000 rpm=0.0000 ibus=0.00000 vterm=0.00000 vm=12.0000 load=0.000000 itrip=0
+eol:~$ 
+sync 182
+eol:~$ 
+truth t=2.660000 i=0.00000 rpm=0.0000 ibus=0.00000 vterm=0.00000 vm=12.0000 load=0.000000 itrip=0
+eol:~$ 
+sync 183
+eol:~$ 
+truth t=2.680000 i=0.00000 rpm=0.0000 ibus=0.00000 vterm=0.00000 vm=12.0000 load=0.000000 itrip=0
+eol:~$ 
+sync 184
+eol:~$ 
+truth t=2.700000 i=0.00000 rpm=0.0000 ibus=0.00000 vterm=0.00000 vm=12.0000 load=0.000000 itrip=0
+eol:~$ 
+sync 185
+eol:~$ 
+truth t=2.720000 i=0.00000 rpm=0.0000 ibus=0.00000 vterm=0.00000 vm=12.0000 load=0.000000 itrip=0
+eol:~$ 
+sync 186
+eol:~$ 
+truth t=2.740000 i=0.00000 rpm=0.0000 ibus=0.00000 vterm=0.00000 vm=12.0000 load=0.000000 itrip=0
+eol:~$ 
+sync 187
+eol:~$ 
+truth t=2.760000 i=0.00000 rpm=0.0000 ibus=0.00000 vterm=0.00000 vm=12.0000 load=0.000000 itrip=0
+eol:~$ 
+sync 188
+eol:~$ 
+truth t=2.780000 i=0.00000 rpm=0.0000 ibus=0.00000 vterm=0.00000 vm=12.0000 load=0.000000 itrip=0
+eol:~$ 
+sync 189
+eol:~$ 
+armed 800 x 10
+eol:~$ 
+sync 190
+eol:~$ 
+ok
+eol:~$ 
+sync 191
+eol:~$ 
+busy 20/800
+eol:~$ 
+sync 192
+eol:~$ 
+busy 60/800
+eol:~$ 
+sync 193
+eol:~$ 
+busy 100/800
+eol:~$ 
+sync 194
+eol:~$ 
+busy 140/800
+eol:~$ 
+sync 195
+eol:~$ 
+busy 180/800
+eol:~$ 
+sync 196
+eol:~$ 
+busy 220/800
+eol:~$ 
+sync 197
+eol:~$ 
+busy 260/800
+eol:~$ 
+sync 198
+eol:~$ 
+busy 300/800
+eol:~$ 
+sync 199
+eol:~$ 
+busy 340/800
+eol:~$ 
+sync 200
+eol:~$ 
+busy 380/800
+eol:~$ 
+sync 201
+eol:~$ 
+busy 420/800
+eol:~$ 
+sync 202
+eol:~$ 
+busy 460/800
+eol:~$ 
+sync 203
+eol:~$ 
+busy 500/800
+eol:~$ 
+sync 204
+eol:~$ 
+busy 540/800
+eol:~$ 
+sync 205
+eol:~$ 
+busy 580/800
+eol:~$ 
+sync 206
+eol:~$ 
+busy 620/800
+eol:~$ 
+sync 207
+eol:~$ 
+busy 660/800
+eol:~$ 
+sync 208
+eol:~$ 
+busy 700/800
+eol:~$ 
+sync 209
+eol:~$ 
+busy 740/800
+eol:~$ 
+sync 210
+eol:~$ 
+busy 780/800
+eol:~$ 
+sync 211
+eol:~$ 
+cap_begin n=800 dec=10
+cap,27900,0,0,0.0000,0.0000,0.0000,0.0000,0.000,0.000,12.073,0.000,0.0000
+cap,27910,0,0,0.0000,0.0000,0.0016,0.0000,0.000,0.000,12.073,0.000,0.0000
+cap,27920,0,0,0.0000,0.0000,0.0000,0.0000,0.000,0.000,12.074,0.000,0.0000
+cap,27930,0,0,0.0000,0.0000,0.0000,0.0000,0.000,0.000,12.074,0.000,0.0000
+cap,27940,0,0,0.0000,0.0000,0.0016,0.0000,0.000,0.000,12.074,0.000,0.0000
+cap,27950,0,0,0.0000,0.0000,-0.0008,0.0000,0.000,0.000,12.074,0.000,0.0000
+cap,27960,0,0,0.0000,0.0000,0.0008,0.0000,0.000,0.000,12.074,0.000,0.0000
+cap,27970,0,0,0.0000,0.0000,0.0000,0.0000,0.000,0.000,12.075,0.000,0.0000
+cap,27980,0,0,0.0000,0.0000,0.0000,0.0000,0.000,0.000,12.075,0.000,0.0000
+cap,27990,0,0,0.0000,0.0000,-0.0008,0.0000,0.000,0.000,12.074,0.000,0.0000
+cap,28000,1,0,0.0000,0.0000,-0.0008,0.0000,590.619,0.000,12.074,0.000,0.0000
+cap,28010,1,0,1.5000,0.0103,0.0000,0.4521,590.619,-13.090,12.073,-0.002,-0.0036
+cap,28020,1,0,1.5000,1.4316,0.5029,0.3625,590.619,0.000,12.074,1.284,1.4421
+cap,28030,1,0,1.5000,1.5154,0.5093,0.3373,590.619,0.000,12.076,3.320,1.5063
+cap,28040,1,0,1.5000,1.4936,0.4997,0.3422,590.619,0.000,12.075,5.318,1.4678
+cap,28050,1,0,1.5000,1.4889,0.5013,0.3487,590.619,0.000,12.074,7.278,1.4505
+cap,28060,1,0,1.5000,1.4903,0.5077,0.3542,590.619,0.000,12.073,9.216,1.4370
+cap,28070,1,0,1.5000,1.4807,0.5101,0.3756,590.619,13.090,12.073,11.133,1.4253
+cap,28080,1,0,1.5000,1.5012,0.5399,0.3727,590.619,13.090,12.074,13.071,1.4489
+cap,28090,1,0,1.5000,1.4823,0.5359,0.3931,590.619,26.180,12.074,14.994,1.4268
+cap,28100,1,0,1.5000,1.4999,0.5625,0.3905,590.619,26.180,12.073,16.929,1.4485
+cap,28110,1,0,1.5000,1.4753,0.5617,0.4250,590.619,52.360,12.073,18.849,1.4273
+cap,28120,1,0,1.5000,1.5109,0.6125,0.4141,590.619,52.360,12.072,20.819,1.4835
+cap,28130,1,0,1.5000,1.4946,0.6028,0.4178,590.619,52.360,12.072,22.778,1.4514
+cap,28140,1,0,1.5000,1.4820,0.6044,0.4386,590.619,65.450,12.072,24.699,1.4340
+cap,28150,1,0,1.5000,1.4927,0.6326,0.4507,590.619,78.540,12.073,26.637,1.4566
+cap,28160,1,0,1.5000,1.4952,0.6544,0.4614,590.619,91.630,12.074,28.597,1.4681
+cap,28170,1,0,1.5000,1.5028,0.6745,0.4581,590.619,91.630,12.074,30.570,1.4782
+cap,28180,1,0,1.5000,1.4757,0.6689,0.4924,590.619,117.810,12.074,32.517,1.4523
+cap,28190,1,0,1.5000,1.5115,0.7213,0.4807,590.619,117.810,12.074,34.509,1.5051
+cap,28200,1,0,1.5000,1.4866,0.7084,0.4989,590.619,130.900,12.074,36.485,1.4710
+cap,28210,1,0,1.5000,1.4938,0.7358,0.5105,590.619,143.990,12.073,38.460,1.4865
+cap,28220,1,0,1.5000,1.5036,0.7543,0.5064,590.619,143.990,12.073,40.451,1.4956
+cap,28230,1,0,1.5000,1.4765,0.7462,0.5405,590.619,170.170,12.074,42.413,1.4684
+cap,28240,1,0,1.5000,1.5123,0.8027,0.5287,590.619,170.170,12.074,44.419,1.5202
+cap,28250,1,0,1.5000,1.4871,0.7849,0.5466,590.619,183.260,12.074,46.407,1.4841
+cap,28260,1,0,1.5000,1.4932,0.8099,0.5584,590.619,196.350,12.074,48.391,1.4983
+cap,28270,1,0,1.5000,1.4955,0.8309,0.5686,590.619,209.439,12.074,50.390,1.5064
+cap,28280,1,0,1.5000,1.5119,0.8510,0.5495,590.619,196.350,12.074,52.397,1.5122
+cap,28290,1,0,1.5000,1.4736,0.8091,0.5776,590.619,209.439,12.074,54.334,1.4495
+cap,28300,1,0,1.5000,1.4830,0.8454,0.6047,590.619,235.619,12.075,56.272,1.4765
+cap,28310,1,0,1.5000,1.5144,0.9010,0.5917,590.619,235.619,12.075,58.275,1.5231
+cap,28320,1,0,1.5000,1.4871,0.8792,0.6098,590.619,248.709,12.075,60.253,1.4852
+cap,28330,1,0,1.5000,1.5017,0.9074,0.6067,590.619,248.709,12.075,62.227,1.4995
+cap,28340,1,0,1.5000,1.4771,0.8969,0.6403,590.619,274.889,12.074,64.179,1.4735
+cap,28350,1,0,1.5000,1.5124,0.9566,0.6285,590.619,274.889,12.073,66.173,1.5245
+cap,28360,1,0,1.5000,1.4873,0.9364,0.6464,590.619,287.979,12.074,68.148,1.4889
+cap,28370,1,0,1.5000,1.5015,0.9630,0.6434,590.619,287.979,12.073,70.121,1.5028
+cap,28380,1,0,1.5000,1.4765,0.9509,0.6770,590.619,314.159,12.073,72.070,1.4766
+cap,28390,1,0,1.5000,1.5046,1.0138,0.6796,590.619,327.249,12.073,74.062,1.5279
+cap,28400,1,0,1.5000,1.5142,1.0251,0.6593,590.619,314.159,12.073,76.073,1.5253
+cap,28410,1,0,1.5000,1.4746,0.9743,0.6870,590.619,327.249,12.074,78.007,1.4597
+cap,28420,1,0,1.5000,1.4909,1.0130,0.6995,590.619,340.339,12.074,79.939,1.4854
+cap,28430,1,0,1.4465,1.4956,1.0388,0.6931,590.619,353.429,12.074,81.896,1.4973
+cap,28440,1,0,1.4779,1.4517,1.0017,0.7027,590.619,353.429,12.075,83.814,1.4513
+cap,28450,1,0,1.2889,1.4542,1.0210,0.6755,590.619,379.609,12.075,85.704,1.4545
+cap,28460,1,0,1.3168,1.3069,0.8921,0.6861,590.619,379.609,12.075,87.478,1.3182
+cap,28470,1,0,1.2345,1.3028,0.8977,0.6782,590.619,392.699,12.074,89.163,1.3092
+cap,28480,1,0,1.2607,1.2398,0.8446,0.6882,590.619,392.699,12.075,90.789,1.2458
+cap,28490,1,0,1.1767,1.2461,0.8566,0.6790,590.619,405.789,12.074,92.378,1.2472
+cap,28500,1,0,1.0910,1.1751,0.8051,0.6685,590.619,418.879,12.074,93.913,1.1842
+cap,28510,1,0,1.0035,1.0906,0.7422,0.6580,590.619,431.969,12.073,95.345,1.1092
+cap,28520,1,0,0.9144,1.0042,0.6794,0.6464,590.619,445.059,12.074,96.666,1.0316
+cap,28530,1,0,0.9336,0.9243,0.6181,0.6536,590.619,445.059,12.074,97.874,0.9524
+cap,28540,1,0,0.8427,0.9223,0.6197,0.6416,590.619,458.149,12.074,99.031,0.9481
+cap,28550,1,0,0.8602,0.8510,0.5633,0.6481,590.619,458.149,12.073,100.127,0.8790
+cap,28560,1,0,0.8777,0.8571,0.5665,0.6548,590.619,458.149,12.073,101.178,0.8748
+cap,28570,1,0,0.7851,0.8654,0.5762,0.6413,590.619,471.239,12.073,102.232,0.8802
+cap,28580,1,0,0.6907,0.7865,0.5230,0.6273,590.619,484.329,12.073,103.229,0.8130
+cap,28590,1,0,0.7047,0.7010,0.4586,0.6329,590.619,484.329,12.073,104.117,0.7321
+cap,28600,1,0,0.6086,0.6949,0.4577,0.6183,590.619,497.419,12.074,104.952,0.7246
+cap,28610,1,0,0.6210,0.6193,0.4038,0.6226,590.619,497.419,12.074,105.722,0.6537
+cap,28620,1,0,0.6333,0.6194,0.4005,0.6272,590.619,497.419,12.074,106.442,0.6456
+cap,28630,1,0,0.5354,0.6226,0.4054,0.6118,590.619,510.509,12.073,107.161,0.6488
+cap,28640,1,0,0.5460,0.5468,0.3546,0.6151,590.619,510.509,12.073,107.821,0.5782
+cap,28650,1,0,0.5566,0.5453,0.3498,0.6191,590.619,510.509,12.074,108.431,0.5693
+cap,28660,1,0,0.4571,0.5460,0.3514,0.6032,590.619,523.599,12.074,109.038,0.5720
+cap,28670,1,0,0.4659,0.4689,0.3030,0.6057,590.619,523.599,12.074,109.586,0.5005
+cap,28680,1,0,0.4748,0.4656,0.2966,0.6091,590.619,523.599,12.074,110.083,0.4912
+cap,28690,1,0,0.4836,0.4729,0.2982,0.6121,590.619,523.599,12.074,110.576,0.4928
+cap,28700,1,0,0.3823,0.4742,0.3030,0.5951,590.619,536.689,12.074,111.073,0.4957
+cap,28710,1,0,0.3895,0.3942,0.2523,0.5975,590.619,536.689,12.074,111.509,0.4242
+cap,28720,1,0,0.3966,0.3897,0.2474,0.5999,590.619,536.689,12.073,111.894,0.4136
+cap,28730,1,0,0.4037,0.3961,0.2490,0.6021,590.619,536.689,12.074,112.275,0.4149
+cap,28740,1,0,0.4109,0.4024,0.2506,0.6046,590.619,536.689,12.074,112.658,0.4170
+cap,28750,1,0,0.3078,0.4012,0.2523,0.5873,590.619,549.779,12.075,113.044,0.4197
+cap,28760,1,0,0.3132,0.3207,0.2055,0.5887,590.619,549.779,12.074,113.369,0.3476
+cap,28770,1,0,0.3186,0.3135,0.1975,0.5909,590.619,549.779,12.074,113.643,0.3374
+cap,28780,1,0,0.3240,0.3179,0.1975,0.5923,590.619,549.779,12.075,113.912,0.3373
+cap,28790,1,0,0.2193,0.3151,0.1999,0.5741,590.619,562.869,12.075,114.181,0.3381
+cap,28800,1,0,0.3331,0.2405,0.1531,0.5946,590.619,549.779,12.075,114.388,0.2650
+cap,28810,1,0,0.3385,0.3193,0.1918,0.5970,590.619,549.779,12.074,114.606,0.3284
+cap,28820,1,0,0.2337,0.3281,0.2015,0.5784,590.619,562.869,12.075,114.873,0.3415
+cap,28830,1,0,0.2374,0.2470,0.1572,0.5792,590.619,562.869,12.074,115.086,0.2704
+cap,28840,1,0,0.2411,0.2387,0.1507,0.5805,590.619,562.869,12.074,115.247,0.2592
+cap,28850,1,0,0.2447,0.2403,0.1483,0.5818,590.619,562.869,12.073,115.402,0.2590
+cap,28860,1,0,0.2484,0.2443,0.1499,0.5826,590.619,562.869,12.073,115.558,0.2599
+cap,28870,1,0,0.2521,0.2480,0.1507,0.5834,590.619,562.869,12.074,115.715,0.2607
+cap,28880,1,0,0.1456,0.2436,0.1523,0.5647,590.619,575.959,12.074,115.873,0.2618
+cap,28890,1,0,0.2577,0.1662,0.1048,0.5848,590.619,562.869,12.075,115.969,0.1878
+cap,28900,1,0,0.2614,0.2448,0.1435,0.5863,590.619,562.869,12.075,116.076,0.2514
+cap,28910,1,0,0.1549,0.2521,0.1539,0.5670,590.619,575.959,12.074,116.231,0.2638
+cap,28920,1,0,0.2670,0.1766,0.1096,0.5869,590.619,562.869,12.074,116.331,0.1914
+cap,28930,1,0,0.1605,0.2460,0.1467,0.5689,590.619,575.959,12.074,116.441,0.2546
+cap,28940,1,0,0.1624,0.1729,0.1096,0.5687,590.619,575.959,12.075,116.537,0.1925
+cap,28950,1,0,0.2745,0.1720,0.1032,0.5891,590.619,562.869,12.075,116.586,0.1820
+cap,28960,1,0,0.1680,0.2527,0.1483,0.5707,590.619,575.959,12.075,116.693,0.2563
+cap,28970,1,0,0.1700,0.1801,0.1120,0.5705,590.619,575.959,12.075,116.792,0.1952
+cap,28980,1,0,0.2820,0.1785,0.1040,0.5912,590.619,562.869,12.075,116.845,0.1849
+cap,28990,1,0,0.1756,0.2601,0.1507,0.5726,590.619,575.959,12.075,116.957,0.2594
+cap,29000,1,0,0.1775,0.1877,0.1145,0.5726,590.619,575.959,12.073,117.061,0.1988
+cap,29010,1,0,0.1794,0.1782,0.1072,0.5735,590.619,575.959,12.073,117.118,0.1885
+cap,29020,1,0,0.1814,0.1790,0.1072,0.5741,590.619,575.959,12.073,117.171,0.1888
+cap,29030,1,0,0.2935,0.1890,0.1080,0.5943,590.619,562.869,12.074,117.225,0.1898
+cap,29040,1,0,0.1870,0.2711,0.1547,0.5757,590.619,575.959,12.074,117.345,0.2655
+cap,29050,1,0,0.1889,0.1989,0.1193,0.5756,590.619,575.959,12.074,117.456,0.2044
+cap,29060,1,0,0.1909,0.1904,0.1136,0.5765,590.619,575.959,12.075,117.522,0.1953
+cap,29070,1,0,0.1928,0.1909,0.1128,0.5773,590.619,575.959,12.075,117.584,0.1955
+cap,29080,1,0,0.0846,0.1849,0.1136,0.5580,590.619,589.049,12.075,117.648,0.1966
+cap,29090,1,0,0.1949,0.1071,0.0709,0.5773,590.619,575.959,12.074,117.648,0.1227
+cap,29100,1,0,0.1969,0.1826,0.1048,0.5784,590.619,575.959,12.074,117.658,0.1847
+cap,29110,1,0,0.1988,0.1956,0.1128,0.5784,590.619,575.959,12.074,117.716,0.1965
+cap,29120,1,0,0.2008,0.1983,0.1145,0.5791,590.619,575.959,12.075,117.782,0.1992
+cap,29130,1,0,0.0925,0.1927,0.1153,0.5598,590.619,589.049,12.075,117.850,0.2004
+cap,29140,1,0,0.2029,0.1145,0.0725,0.5792,590.619,575.959,12.074,117.856,0.1265
+cap,29150,1,0,0.0947,0.1825,0.1080,0.5608,590.619,589.049,12.074,117.872,0.1898
+cap,29160,1,0,0.2050,0.1155,0.0717,0.5796,590.619,575.959,12.074,117.873,0.1263
+cap,29170,1,0,0.2070,0.1924,0.1072,0.5808,590.619,575.959,12.074,117.890,0.1903
+cap,29180,1,0,0.2089,0.2058,0.1177,0.5807,590.619,575.959,12.075,117.956,0.2022
+cap,29190,1,0,0.2109,0.2081,0.1185,0.5814,590.619,575.959,12.074,118.029,0.2042
+cap,29200,1,0,0.1026,0.2028,0.1201,0.5623,590.619,589.049,12.074,118.105,0.2065
+cap,29210,1,0,0.2130,0.1240,0.0750,0.5819,590.619,575.959,12.074,118.119,0.1327
+cap,29220,1,0,0.1048,0.1923,0.1112,0.5634,590.619,589.049,12.074,118.144,0.1959
+cap,29230,1,0,0.2152,0.1249,0.0750,0.5825,590.619,575.959,12.074,118.154,0.1329
+cap,29240,1,0,0.1069,0.1946,0.1128,0.5638,590.619,589.049,12.074,118.180,0.1971
+cap,29250,1,0,0.2173,0.1279,0.0766,0.5828,590.619,575.959,12.074,118.192,0.1345
+cap,29260,1,0,0.2192,0.2043,0.1128,0.5841,590.619,575.959,12.075,118.220,0.1981
+cap,29270,1,0,0.1110,0.2096,0.1217,0.5645,590.619,589.049,12.074,118.297,0.2105
+cap,29280,1,0,0.2214,0.1330,0.0806,0.5839,590.619,575.959,12.075,118.319,0.1386
+cap,29290,1,0,0.1132,0.2008,0.1161,0.5653,590.619,589.049,12.075,118.351,0.2007
+cap,29300,1,0,0.2235,0.1340,0.0806,0.5845,590.619,575.959,12.074,118.368,0.1386
+cap,29310,1,0,0.1153,0.2035,0.1177,0.5658,590.619,589.049,12.073,118.402,0.2024
+cap,29320,1,0,0.2257,0.1358,0.0806,0.5852,590.619,575.959,12.073,118.421,0.1401
+cap,29330,1,0,0.1175,0.2048,0.1169,0.5667,590.619,589.049,12.073,118.457,0.2044
+cap,29340,1,0,0.2278,0.1377,0.0814,0.5859,590.619,575.959,12.073,118.479,0.1417
+cap,29350,1,0,0.2298,0.2140,0.1153,0.5873,590.619,575.959,12.074,118.517,0.2058
+cap,29360,1,0,0.1215,0.2208,0.1290,0.5674,590.619,589.049,12.073,118.606,0.2184
+cap,29370,1,0,0.2319,0.1432,0.0846,0.5870,590.619,575.959,12.074,118.638,0.1459
+cap,29380,1,0,0.1237,0.2109,0.1201,0.5687,590.619,589.049,12.073,118.680,0.2087
+cap,29390,1,0,0.2340,0.1438,0.0846,0.5880,590.619,575.959,12.074,118.708,0.1463
+cap,29400,1,0,0.1258,0.2127,0.1209,0.5695,590.619,589.049,12.075,118.753,0.2105
+cap,29410,1,0,0.2362,0.1467,0.0862,0.5884,590.619,575.959,12.074,118.784,0.1480
+cap,29420,1,0,0.1280,0.2153,0.1225,0.5702,590.619,589.049,12.073,118.831,0.2123
+cap,29430,1,0,0.2383,0.1488,0.0879,0.5893,590.619,575.959,12.074,118.864,0.1502
+cap,29440,1,0,0.1301,0.2172,0.1233,0.5710,590.619,589.049,12.073,118.914,0.2139
+cap,29450,1,0,0.1303,0.1430,0.0887,0.5703,590.619,589.049,12.074,118.949,0.1520
+cap,29460,1,0,0.1305,0.1315,0.0790,0.5706,590.619,589.049,12.075,118.937,0.1401
+cap,29470,1,0,0.1307,0.1308,0.0790,0.5706,590.619,589.049,12.074,118.918,0.1393
+cap,29480,1,0,0.1310,0.1313,0.0798,0.5704,590.619,589.049,12.073,118.899,0.1391
+cap,29490,1,0,0.1312,0.1312,0.0782,0.5703,590.619,589.049,12.074,118.879,0.1387
+cap,29500,1,0,0.2415,0.1396,0.0790,0.5899,590.619,575.959,12.074,118.858,0.1386
+cap,29510,1,0,0.1333,0.2197,0.1241,0.5711,590.619,589.049,12.074,118.903,0.2141
+cap,29520,1,0,0.2437,0.1539,0.0887,0.5901,590.619,575.959,12.073,118.939,0.1521
+cap,29530,1,0,0.1355,0.2225,0.1257,0.5719,590.619,589.049,12.074,118.991,0.2166
+cap,29540,1,0,0.2458,0.1550,0.0887,0.5913,590.619,575.959,12.075,119.030,0.1543
+cap,29550,1,0,0.1376,0.2248,0.1273,0.5728,590.619,589.049,12.075,119.087,0.2189
+cap,29560,1,0,0.2480,0.1579,0.0903,0.5918,590.619,575.959,12.074,119.129,0.1560
+cap,29570,1,0,0.1397,0.2267,0.1282,0.5737,590.619,589.049,12.075,119.187,0.2208
+cap,29580,1,0,0.2501,0.1606,0.0935,0.5927,590.619,575.959,12.074,119.232,0.1585
+cap,29590,1,0,0.1419,0.2293,0.1314,0.5745,590.619,589.049,12.074,119.293,0.2227
+cap,29600,1,0,0.1421,0.1536,0.0919,0.5742,590.619,589.049,12.075,119.341,0.1606
+cap,29610,1,0,0.1423,0.1433,0.0862,0.5746,590.619,589.049,12.076,119.341,0.1500
+cap,29620,1,0,0.1425,0.1431,0.0854,0.5744,590.619,589.049,12.076,119.336,0.1488
+cap,29630,1,0,0.1427,0.1430,0.0862,0.5744,590.619,589.049,12.075,119.330,0.1484
+cap,29640,1,0,0.1429,0.1427,0.0846,0.5746,590.619,589.049,12.074,119.323,0.1486
+cap,29650,1,0,0.1431,0.1430,0.0838,0.5744,590.619,589.049,12.074,119.316,0.1483
+cap,29660,1,0,0.1433,0.1435,0.0854,0.5743,590.619,589.049,12.074,119.310,0.1482
+cap,29670,1,0,0.1436,0.1434,0.0854,0.5743,590.619,589.049,12.074,119.303,0.1480
+cap,29680,1,0,0.1438,0.1440,0.0846,0.5741,590.619,589.049,12.074,119.296,0.1480
+cap,29690,1,0,0.1440,0.1439,0.0838,0.5742,590.619,589.049,12.076,119.289,0.1481
+cap,29700,1,0,0.1442,0.1436,0.0830,0.5742,590.619,589.049,12.076,119.281,0.1477
+cap,29710,1,0,0.1444,0.1442,0.0838,0.5742,590.619,589.049,12.075,119.274,0.1481
+cap,29720,1,0,0.1446,0.1442,0.0838,0.5742,590.619,589.049,12.075,119.267,0.1478
+cap,29730,1,0,0.1448,0.1449,0.0846,0.5741,590.619,589.049,12.075,119.260,0.1483
+cap,29740,1,0,0.1450,0.1446,0.0838,0.5742,590.619,589.049,12.075,119.253,0.1483
+cap,29750,1,0,0.1452,0.1451,0.0838,0.5741,590.619,589.049,12.074,119.246,0.1482
+cap,29760,1,0,0.1454,0.1458,0.0862,0.5739,590.619,589.049,12.073,119.239,0.1481
+cap,29770,1,0,0.2558,0.1531,0.0846,0.5940,590.619,575.959,12.074,119.233,0.1486
+cap,29780,1,0,0.1476,0.2336,0.1306,0.5751,590.619,589.049,12.074,119.291,0.2239
+cap,29790,1,0,0.2579,0.1676,0.0935,0.5943,590.619,575.959,12.074,119.341,0.1625
+cap,29800,1,0,0.1497,0.2356,0.1306,0.5763,590.619,589.049,12.074,119.408,0.2268
+cap,29810,1,0,0.2601,0.1698,0.0959,0.5954,590.619,575.959,12.073,119.462,0.1653
+cap,29820,1,0,0.1519,0.2390,0.1346,0.5771,590.619,589.049,12.074,119.533,0.2296
+cap,29830,1,0,0.2622,0.1721,0.0983,0.5965,590.619,575.959,12.074,119.591,0.1678
+cap,29840,1,0,0.1540,0.2411,0.1362,0.5782,590.619,589.049,12.073,119.665,0.2318
+cap,29850,1,0,0.2644,0.1745,0.1008,0.5975,590.619,575.959,12.072,119.726,0.1699
+cap,29860,1,0,0.1561,0.2430,0.1370,0.5794,590.619,589.049,12.073,119.803,0.2341
+cap,29870,1,0,0.1564,0.1681,0.1008,0.5791,590.619,589.049,12.072,119.866,0.1720
+cap,29880,1,0,0.1566,0.1579,0.0943,0.5794,590.619,589.049,12.072,119.883,0.1613
+cap,29890,1,0,0.1568,0.1560,0.0903,0.5797,590.619,589.049,12.073,119.893,0.1600
+cap,29900,1,0,0.1570,0.1565,0.0911,0.5798,590.619,589.049,12.073,119.903,0.1603
+cap,29910,1,0,0.1572,0.1568,0.0927,0.5797,590.619,589.049,12.073,119.912,0.1599
+cap,29920,1,0,0.1574,0.1571,0.0919,0.5798,590.619,589.049,12.074,119.922,0.1603
+cap,29930,1,0,0.1576,0.1578,0.0927,0.5797,590.619,589.049,12.074,119.932,0.1605
+cap,29940,1,0,0.1578,0.1583,0.0943,0.5796,590.619,589.049,12.075,119.942,0.1601
+cap,29950,1,0,0.1580,0.1577,0.0919,0.5799,590.619,589.049,12.074,119.951,0.1599
+cap,29960,1,0,0.1582,0.1583,0.0927,0.5798,590.619,589.049,12.074,119.961,0.1600
+cap,29970,1,0,0.0483,0.1501,0.0919,0.5601,590.619,602.139,12.074,119.970,0.1597
+cap,29980,1,0,0.1569,0.0706,0.0500,0.5790,590.619,589.049,12.073,119.915,0.0849
+cap,29990,1,0,0.0470,0.1365,0.0814,0.5599,590.619,602.139,12.073,119.868,0.1460
+cap,30000,1,0,0.1556,0.0680,0.0468,0.5782,590.619,589.049,12.072,119.804,0.0820
+cap,30010,1,0,0.0457,0.1354,0.0806,0.5588,590.619,602.139,12.073,119.754,0.1440
+cap,30020,1,0,0.1543,0.0672,0.0468,0.5770,590.619,589.049,12.073,119.687,0.0796
+cap,30030,1,0,0.0443,0.1339,0.0790,0.5579,590.619,602.139,12.074,119.634,0.1418
+cap,30040,1,0,0.1530,0.0657,0.0451,0.5760,590.619,589.049,12.075,119.563,0.0775
+cap,30050,1,0,0.0430,0.1333,0.0790,0.5567,590.619,602.139,12.074,119.508,0.1402
+cap,30060,1,0,0.1516,0.0643,0.0443,0.5752,590.619,589.049,12.074,119.435,0.0759
+cap,30070,1,0,0.1519,0.1391,0.0766,0.5757,590.619,589.049,12.074,119.377,0.1380
+cap,30080,1,0,0.1521,0.1512,0.0862,0.5750,590.619,589.049,12.073,119.366,0.1492
+cap,30090,1,0,0.2624,0.1601,0.0871,0.5949,590.619,575.959,12.074,119.362,0.1507
+cap,30100,1,0,0.1542,0.2394,0.1306,0.5764,590.619,589.049,12.074,119.423,0.2260
+cap,30110,1,0,0.2646,0.1741,0.0959,0.5956,590.619,575.959,12.073,119.476,0.1653
+cap,30120,1,0,0.1564,0.2437,0.1362,0.5773,590.619,589.049,12.073,119.548,0.2303
+cap,30130,1,0,0.2667,0.1764,0.0991,0.5968,590.619,575.959,12.074,119.606,0.1683
+cap,30140,1,0,0.1585,0.2453,0.1370,0.5787,590.619,589.049,12.074,119.682,0.2333
+cap,30150,1,0,0.2689,0.1789,0.1008,0.5980,590.619,575.959,12.075,119.745,0.1714
+cap,30160,1,0,0.1606,0.2478,0.1394,0.5798,590.619,589.049,12.074,119.825,0.2358
+cap,30170,1,0,0.2710,0.1805,0.1024,0.5993,590.619,575.959,12.075,119.890,0.1737
+cap,30180,1,0,0.1628,0.2496,0.1410,0.5812,590.619,589.049,12.074,119.974,0.2389
+cap,30190,1,0,0.1630,0.1750,0.1040,0.5808,590.619,589.049,12.074,120.044,0.1766
+cap,30200,1,0,0.1632,0.1640,0.0967,0.5813,590.619,589.049,12.075,120.067,0.1658
+cap,30210,1,0,0.0533,0.1548,0.0951,0.5620,590.619,602.139,12.075,120.083,0.1652
+cap,30220,1,0,0.1619,0.0758,0.0524,0.5806,590.619,589.049,12.074,120.036,0.0899
+cap,30230,1,0,0.0519,0.1421,0.0871,0.5613,590.619,602.139,12.074,119.996,0.1510
+cap,30240,1,0,0.1606,0.0733,0.0508,0.5797,590.619,589.049,12.074,119.938,0.0865
+cap,30250,1,0,0.0506,0.1409,0.0846,0.5604,590.619,602.139,12.074,119.895,0.1489
+cap,30260,1,0,0.1593,0.0719,0.0484,0.5788,590.619,589.049,12.074,119.835,0.0844
+cap,30270,1,0,0.0493,0.1388,0.0822,0.5597,590.619,602.139,12.074,119.788,0.1467
+cap,30280,1,0,0.1579,0.0705,0.0476,0.5779,590.619,589.049,12.073,119.725,0.0825
+cap,30290,1,0,0.0480,0.1380,0.0814,0.5586,590.619,602.139,12.073,119.676,0.1447
+cap,30300,1,0,0.1566,0.0691,0.0468,0.5769,590.619,589.049,12.074,119.610,0.0802
+cap,30310,1,0,0.1568,0.1439,0.0798,0.5777,590.619,589.049,12.073,119.558,0.1428
+cap,30320,1,0,0.1570,0.1561,0.0895,0.5770,590.619,589.049,12.074,119.554,0.1544
+cap,30330,1,0,0.1573,0.1571,0.0895,0.5771,590.619,589.049,12.074,119.557,0.1554
+cap,30340,1,0,0.1575,0.1576,0.0903,0.5769,590.619,589.049,12.074,119.560,0.1554
+cap,30350,1,0,0.1577,0.1574,0.0895,0.5773,590.619,589.049,12.074,119.563,0.1562
+cap,30360,1,0,0.1579,0.1575,0.0895,0.5773,590.619,589.049,12.073,119.568,0.1560
+cap,30370,1,0,0.1581,0.1586,0.0919,0.5772,590.619,589.049,12.074,119.572,0.1566
+cap,30380,1,0,0.1583,0.1581,0.0911,0.5775,590.619,589.049,12.074,119.577,0.1569
+cap,30390,1,0,0.1585,0.1582,0.0903,0.5776,590.619,589.049,12.073,119.583,0.1572
+cap,30400,1,0,0.1587,0.1586,0.0911,0.5777,590.619,589.049,12.073,119.589,0.1577
+cap,30410,1,0,0.1589,0.1582,0.0903,0.5780,590.619,589.049,12.073,119.595,0.1580
+cap,30420,1,0,0.1591,0.1588,0.0903,0.5778,590.619,589.049,12.073,119.603,0.1580
+cap,30430,1,0,0.1593,0.1593,0.0919,0.5779,590.619,589.049,12.074,119.610,0.1584
+cap,30440,1,0,0.1595,0.1587,0.0903,0.5783,590.619,589.049,12.074,119.617,0.1588
+cap,30450,1,0,0.1597,0.1600,0.0927,0.5781,590.619,589.049,12.074,119.626,0.1594
+cap,30460,1,0,0.1600,0.1596,0.0911,0.5783,590.619,589.049,12.073,119.634,0.1590
+cap,30470,1,0,0.1602,0.1594,0.0911,0.5785,590.619,589.049,12.074,119.643,0.1595
+cap,30480,1,0,0.1604,0.1602,0.0919,0.5784,590.619,589.049,12.073,119.652,0.1596
+cap,30490,1,0,0.1606,0.1602,0.0927,0.5786,590.619,589.049,12.074,119.661,0.1600
+cap,30500,1,0,0.1608,0.1608,0.0927,0.5785,590.619,589.049,12.074,119.672,0.1602
+cap,30510,1,0,0.1610,0.1608,0.0927,0.5785,590.619,589.049,12.075,119.681,0.1599
+cap,30520,1,0,0.1612,0.1605,0.0919,0.5790,590.619,589.049,12.075,119.691,0.1605
+cap,30530,1,0,0.1614,0.1618,0.0935,0.5787,590.619,589.049,12.075,119.701,0.1608
+cap,30540,1,0,0.1616,0.1608,0.0919,0.5792,590.619,589.049,12.075,119.712,0.1609
+cap,30550,1,0,0.1618,0.1620,0.0935,0.5790,590.619,589.049,12.074,119.723,0.1615
+cap,30560,1,0,0.1620,0.1621,0.0943,0.5791,590.619,589.049,12.075,119.735,0.1616
+cap,30570,1,0,0.1622,0.1621,0.0935,0.5793,590.619,589.049,12.074,119.747,0.1616
+cap,30580,1,0,0.1624,0.1621,0.0935,0.5793,590.619,589.049,12.074,119.759,0.1616
+cap,30590,1,0,0.1627,0.1619,0.0919,0.5796,590.619,589.049,12.073,119.771,0.1616
+cap,30600,1,0,0.1629,0.1629,0.0943,0.5794,590.619,589.049,12.073,119.783,0.1620
+cap,30610,1,0,0.1631,0.1633,0.0959,0.5795,590.619,589.049,12.073,119.795,0.1623
+cap,30620,1,0,0.1633,0.1625,0.0935,0.5798,590.619,589.049,12.074,119.808,0.1620
+cap,30630,1,0,0.1635,0.1639,0.0951,0.5796,590.619,589.049,12.075,119.821,0.1628
+cap,30640,1,0,0.1637,0.1632,0.0935,0.5800,590.619,589.049,12.075,119.834,0.1626
+cap,30650,1,0,0.1639,0.1636,0.0943,0.5801,590.619,589.049,12.074,119.848,0.1633
+cap,30660,1,0,0.1641,0.1647,0.0959,0.5800,590.619,589.049,12.074,119.863,0.1637
+cap,30670,1,0,0.1643,0.1649,0.0959,0.5800,590.619,589.049,12.075,119.877,0.1638
+cap,30680,1,0,0.1645,0.1642,0.0951,0.5804,590.619,589.049,12.074,119.892,0.1634
+cap,30690,1,0,0.1647,0.1642,0.0943,0.5805,590.619,589.049,12.074,119.906,0.1636
+cap,30700,1,0,0.1649,0.1645,0.0951,0.5807,590.619,589.049,12.073,119.921,0.1639
+cap,30710,1,0,0.1651,0.1649,0.0959,0.5808,590.619,589.049,12.073,119.937,0.1648
+cap,30720,1,0,0.1654,0.1653,0.0959,0.5808,590.619,589.049,12.073,119.953,0.1646
+cap,30730,1,0,0.1656,0.1652,0.0951,0.5809,590.619,589.049,12.073,119.969,0.1645
+cap,30740,1,0,0.1658,0.1658,0.0959,0.5810,590.619,589.049,12.073,119.985,0.1649
+cap,30750,1,0,0.1660,0.1657,0.0959,0.5812,590.619,589.049,12.074,120.001,0.1651
+cap,30760,1,0,0.1662,0.1661,0.0959,0.5812,590.619,589.049,12.074,120.018,0.1651
+cap,30770,1,0,0.1664,0.1662,0.0967,0.5815,590.619,589.049,12.073,120.035,0.1657
+cap,30780,1,0,0.1666,0.1664,0.0959,0.5815,590.619,589.049,12.072,120.052,0.1656
+cap,30790,1,0,0.1668,0.1664,0.0959,0.5817,590.619,589.049,12.074,120.070,0.1657
+cap,30800,1,0,0.1670,0.1666,0.0959,0.5818,590.619,589.049,12.074,120.087,0.1657
+cap,30810,1,0,0.1672,0.1668,0.0959,0.5819,590.619,589.049,12.072,120.105,0.1660
+cap,30820,1,0,0.1674,0.1668,0.0959,0.5821,590.619,589.049,12.072,120.123,0.1664
+cap,30830,1,0,0.1676,0.1674,0.0967,0.5821,590.619,589.049,12.074,120.142,0.1666
+cap,30840,1,0,0.1678,0.1678,0.0967,0.5821,590.619,589.049,12.074,120.160,0.1666
+cap,30850,1,0,0.1681,0.1679,0.0975,0.5823,590.619,589.049,12.075,120.179,0.1667
+cap,30860,1,0,0.1683,0.1679,0.0967,0.5826,590.619,589.049,12.074,120.198,0.1671
+cap,30870,1,0,0.1685,0.1680,0.0967,0.5827,590.619,589.049,12.075,120.218,0.1670
+cap,30880,1,0,0.1687,0.1680,0.0967,0.5828,590.619,589.049,12.073,120.237,0.1671
+cap,30890,1,0,0.1689,0.1687,0.0967,0.5830,590.619,589.049,12.073,120.257,0.1681
+cap,30900,1,0,0.1691,0.1687,0.0967,0.5830,590.619,589.049,12.074,120.278,0.1677
+cap,30910,1,0,0.1693,0.1695,0.0999,0.5830,590.619,589.049,12.074,120.298,0.1678
+cap,30920,1,0,0.1695,0.1690,0.0975,0.5834,590.619,589.049,12.073,120.318,0.1682
+cap,30930,1,0,0.1697,0.1692,0.0975,0.5834,590.619,589.049,12.073,120.339,0.1680
+cap,30940,1,0,0.0598,0.1620,0.0991,0.5637,590.619,602.139,12.073,120.360,0.1684
+cap,30950,1,0,0.1684,0.0807,0.0516,0.5830,590.619,589.049,12.073,120.316,0.0932
+cap,30960,1,0,0.0585,0.1482,0.0879,0.5635,590.619,602.139,12.074,120.282,0.1548
+cap,30970,1,0,0.1671,0.0793,0.0516,0.5820,590.619,589.049,12.074,120.230,0.0905
+cap,30980,1,0,0.0571,0.1468,0.0862,0.5628,590.619,602.139,12.074,120.192,0.1532
+cap,30990,1,0,0.1658,0.0787,0.0524,0.5811,590.619,589.049,12.074,120.138,0.0892
+cap,31000,1,0,0.0558,0.1453,0.0854,0.5620,590.619,602.139,12.074,120.097,0.1509
+cap,31010,1,0,0.1645,0.0764,0.0492,0.5805,590.619,589.049,12.074,120.040,0.0871
+cap,31020,1,0,0.0545,0.1442,0.0846,0.5611,590.619,602.139,12.075,119.998,0.1495
+cap,31030,1,0,0.1631,0.0752,0.0484,0.5797,590.619,589.049,12.075,119.938,0.0856
+cap,31040,1,0,0.1633,0.1503,0.0822,0.5803,590.619,589.049,12.075,119.894,0.1480
+cap,31050,1,0,0.1636,0.1628,0.0927,0.5795,590.619,589.049,12.074,119.897,0.1591
+cap,31060,1,0,0.1638,0.1630,0.0919,0.5799,590.619,589.049,12.073,119.905,0.1599
+cap,31070,1,0,0.1640,0.1639,0.0935,0.5798,590.619,589.049,12.073,119.916,0.1607
+cap,31080,1,0,0.1642,0.1638,0.0935,0.5800,590.619,589.049,12.074,119.926,0.1611
+cap,31090,1,0,0.1644,0.1641,0.0935,0.5802,590.619,589.049,12.073,119.938,0.1615
+cap,31100,1,0,0.1646,0.1641,0.0935,0.5803,590.619,589.049,12.072,119.950,0.1618
+cap,31110,1,0,0.1648,0.1646,0.0943,0.5804,590.619,589.049,12.073,119.962,0.1625
+cap,31120,1,0,0.1650,0.1645,0.0943,0.5807,590.619,589.049,12.073,119.975,0.1630
+cap,31130,1,0,0.1652,0.1654,0.0959,0.5806,590.619,589.049,12.075,119.989,0.1632
+cap,31140,1,0,0.1654,0.1653,0.0943,0.5808,590.619,589.049,12.075,120.003,0.1633
+cap,31150,1,0,0.1656,0.1653,0.0943,0.5809,590.619,589.049,12.075,120.018,0.1635
+cap,31160,1,0,0.1658,0.1655,0.0951,0.5812,590.619,589.049,12.075,120.032,0.1642
+cap,31170,1,0,0.1660,0.1654,0.0943,0.5813,590.619,589.049,12.075,120.048,0.1640
+cap,31180,1,0,0.1663,0.1662,0.0959,0.5811,590.619,589.049,12.075,120.063,0.1639
+cap,31190,1,0,0.1665,0.1662,0.0951,0.5814,590.619,589.049,12.075,120.078,0.1646
+cap,31200,1,0,0.1667,0.1660,0.0943,0.5818,590.619,589.049,12.074,120.094,0.1652
+cap,31210,1,0,0.1669,0.1669,0.0959,0.5817,590.619,589.049,12.075,120.112,0.1659
+cap,31220,1,0,0.1671,0.1661,0.0943,0.5821,590.619,589.049,12.073,120.129,0.1654
+cap,31230,1,0,0.1673,0.1666,0.0951,0.5822,590.619,589.049,12.074,120.147,0.1661
+cap,31240,1,0,0.1675,0.1671,0.0959,0.5822,590.619,589.049,12.074,120.165,0.1663
+cap,31250,1,0,0.1677,0.1676,0.0967,0.5822,590.619,589.049,12.074,120.183,0.1663
+cap,31260,1,0,0.1679,0.1680,0.0983,0.5823,590.619,589.049,12.073,120.201,0.1665
+cap,31270,1,0,0.1681,0.1678,0.0975,0.5826,590.619,589.049,12.074,120.220,0.1667
+cap,31280,1,0,0.1683,0.1677,0.0959,0.5828,590.619,589.049,12.073,120.239,0.1670
+cap,31290,1,0,0.0584,0.1601,0.0959,0.5631,590.619,602.139,12.074,120.259,0.1673
+cap,31300,1,0,0.1670,0.0810,0.0548,0.5819,590.619,589.049,12.074,120.214,0.0925
+cap,31310,1,0,0.0571,0.1469,0.0879,0.5629,590.619,602.139,12.074,120.178,0.1541
+cap,31320,1,0,0.1657,0.0782,0.0516,0.5813,590.619,589.049,12.075,120.125,0.0896
+cap,31330,1,0,0.0558,0.1456,0.0862,0.5620,590.619,602.139,12.075,120.085,0.1517
+cap,31340,1,0,0.1644,0.0775,0.0516,0.5801,590.619,589.049,12.076,120.029,0.0873
+cap,31350,1,0,0.0544,0.1449,0.0862,0.5609,590.619,602.139,12.075,119.986,0.1497
+cap,31360,1,0,0.1631,0.0757,0.0500,0.5795,590.619,589.049,12.074,119.927,0.0856
+cap,31370,1,0,0.0531,0.1426,0.0830,0.5605,590.619,602.139,12.074,119.883,0.1485
+cap,31380,1,0,0.1618,0.0751,0.0508,0.5786,590.619,589.049,12.074,119.822,0.0846
+cap,31390,1,0,0.1620,0.1497,0.0838,0.5792,590.619,589.049,12.074,119.776,0.1467
+cap,31400,1,0,0.1622,0.1609,0.0911,0.5788,590.619,589.049,12.074,119.777,0.1575
+cap,31410,1,0,0.1624,0.1618,0.0919,0.5790,590.619,589.049,12.075,119.784,0.1588
+cap,31420,1,0,0.1626,0.1618,0.0919,0.5792,590.619,589.049,12.074,119.792,0.1595
+cap,31430,1,0,0.1628,0.1631,0.0935,0.5791,590.619,589.049,12.074,119.802,0.1603
+cap,31440,1,0,0.1630,0.1629,0.0927,0.5792,590.619,589.049,12.074,119.812,0.1603
+cap,31450,1,0,0.1632,0.1625,0.0919,0.5795,590.619,589.049,12.074,119.822,0.1605
+cap,31460,1,0,0.1634,0.1625,0.0911,0.5798,590.619,589.049,12.075,119.832,0.1611
+cap,31470,1,0,0.1636,0.1630,0.0927,0.5798,590.619,589.049,12.076,119.844,0.1616
+cap,31480,1,0,0.1638,0.1638,0.0943,0.5798,590.619,589.049,12.074,119.856,0.1618
+cap,31490,1,0,0.1640,0.1640,0.0943,0.5799,590.619,589.049,12.075,119.868,0.1623
+cap,31500,1,0,0.1643,0.1639,0.0935,0.5801,590.619,589.049,12.074,119.881,0.1624
+cap,31510,1,0,0.1645,0.1639,0.0935,0.5802,590.619,589.049,12.074,119.894,0.1625
+cap,31520,1,0,0.1647,0.1644,0.0943,0.5805,590.619,589.049,12.074,119.908,0.1636
+cap,31530,1,0,0.1649,0.1647,0.0943,0.5805,590.619,589.049,12.073,119.922,0.1637
+cap,31540,1,0,0.1651,0.1647,0.0943,0.5806,590.619,589.049,12.074,119.937,0.1636
+cap,31550,1,0,0.1653,0.1653,0.0959,0.5807,590.619,589.049,12.073,119.952,0.1641
+cap,31560,1,0,0.1655,0.1648,0.0943,0.5810,590.619,589.049,12.074,119.967,0.1641
+cap,31570,1,0,0.1657,0.1657,0.0959,0.5809,590.619,589.049,12.074,119.983,0.1644
+cap,31580,1,0,0.1659,0.1652,0.0943,0.5813,590.619,589.049,12.075,119.998,0.1647
+cap,31590,1,0,0.1661,0.1663,0.0959,0.5811,590.619,589.049,12.074,120.015,0.1649
+cap,31600,1,0,0.1663,0.1662,0.0959,0.5813,590.619,589.049,12.074,120.031,0.1653
+cap,31610,1,0,0.1665,0.1660,0.0951,0.5815,590.619,589.049,12.073,120.048,0.1650
+cap,31620,1,0,0.1667,0.1660,0.0951,0.5816,590.619,589.049,12.073,120.064,0.1651
+cap,31630,1,0,0.1670,0.1667,0.0959,0.5817,590.619,589.049,12.074,120.082,0.1658
+cap,31640,1,0,0.1672,0.1671,0.0967,0.5818,590.619,589.049,12.073,120.100,0.1661
+cap,31650,1,0,0.1674,0.1666,0.0951,0.5820,590.619,589.049,12.073,120.117,0.1657
+cap,31660,1,0,0.1676,0.1673,0.0959,0.5821,590.619,589.049,12.074,120.136,0.1666
+cap,31670,1,0,0.1678,0.1673,0.0959,0.5822,590.619,589.049,12.074,120.154,0.1664
+cap,31680,1,0,0.1680,0.1675,0.0967,0.5824,590.619,589.049,12.073,120.173,0.1665
+cap,31690,1,0,0.1682,0.1680,0.0967,0.5823,590.619,589.049,12.074,120.192,0.1666
+cap,31700,1,0,0.1684,0.1679,0.0967,0.5827,590.619,589.049,12.073,120.211,0.1671
+cap,31710,1,0,0.1686,0.1681,0.0975,0.5828,590.619,589.049,12.073,120.230,0.1672
+cap,31720,1,0,0.0587,0.1601,0.0967,0.5632,590.619,602.139,12.074,120.250,0.1671
+cap,31730,1,0,0.1673,0.0805,0.0532,0.5822,590.619,589.049,12.073,120.205,0.0931
+cap,31740,1,0,0.0574,0.1469,0.0862,0.5629,590.619,602.139,12.074,120.170,0.1539
+cap,31750,1,0,0.1660,0.0783,0.0508,0.5812,590.619,589.049,12.074,120.117,0.0894
+cap,31760,1,0,0.0560,0.1460,0.0871,0.5621,590.619,602.139,12.075,120.078,0.1524
+cap,31770,1,0,0.1647,0.0771,0.0500,0.5803,590.619,589.049,12.076,120.022,0.0874
+cap,31780,1,0,0.0547,0.1449,0.0862,0.5611,590.619,602.139,12.075,119.980,0.1501
+cap,31790,1,0,0.1634,0.0758,0.0492,0.5795,590.619,589.049,12.075,119.921,0.0858
+cap,31800,1,0,0.0534,0.1431,0.0838,0.5603,590.619,602.139,12.074,119.876,0.1480
+cap,31810,1,0,0.1620,0.0743,0.0484,0.5790,590.619,589.049,12.073,119.815,0.0847
+cap,31820,1,0,0.1622,0.1491,0.0814,0.5795,590.619,589.049,12.074,119.769,0.1467
+cap,31830,1,0,0.1625,0.1606,0.0903,0.5791,590.619,589.049,12.073,119.771,0.1579
+cap,31840,1,0,0.1627,0.1628,0.0919,0.5788,590.619,589.049,12.074,119.779,0.1593
+cap,31850,1,0,0.1629,0.1625,0.0927,0.5790,590.619,589.049,12.074,119.787,0.1591
+cap,31860,1,0,0.1631,0.1628,0.0927,0.5792,590.619,589.049,12.074,119.796,0.1601
+cap,31870,1,0,0.1633,0.1624,0.0903,0.5794,590.619,589.049,12.074,119.806,0.1602
+cap,31880,1,0,0.1635,0.1627,0.0919,0.5795,590.619,589.049,12.075,119.816,0.1605
+cap,31890,1,0,0.1637,0.1631,0.0935,0.5797,590.619,589.049,12.075,119.826,0.1610
+cap,31900,1,0,0.1639,0.1628,0.0911,0.5799,590.619,589.049,12.075,119.838,0.1612
+cap,31910,1,0,0.1641,0.1639,0.0935,0.5798,590.619,589.049,12.075,119.850,0.1620
+cap,31920,1,0,0.1643,0.1635,0.0919,0.5801,590.619,589.049,12.075,119.862,0.1621
+cap,31930,1,0,0.1645,0.1648,0.0943,0.5798,590.619,589.049,12.076,119.875,0.1625
+cap,31940,1,0,0.1647,0.1642,0.0935,0.5803,590.619,589.049,12.074,119.888,0.1626
+cap,31950,1,0,0.1649,0.1649,0.0951,0.5804,590.619,589.049,12.074,119.902,0.1638
+cap,31960,1,0,0.1652,0.1651,0.0951,0.5805,590.619,589.049,12.073,119.917,0.1637
+cap,31970,1,0,0.1654,0.1650,0.0951,0.5806,590.619,589.049,12.074,119.932,0.1638
+cap,31980,1,0,0.1656,0.1646,0.0935,0.5810,590.619,589.049,12.074,119.947,0.1643
+cap,31990,1,0,0.1658,0.1651,0.0935,0.5810,590.619,589.049,12.075,119.963,0.1643
+cap,32000,1,0,0.1660,0.1660,0.0951,0.5808,590.619,589.049,12.075,119.979,0.1645
+cap,32010,1,0,0.1662,0.1658,0.0951,0.5809,590.619,589.049,12.075,119.994,0.1638
+cap,32020,1,0,0.1664,0.1655,0.0943,0.5814,590.619,589.049,12.075,120.009,0.1649
+cap,32030,1,0,0.1666,0.1661,0.0951,0.5814,590.619,589.049,12.075,120.026,0.1654
+cap,32040,1,0,0.1668,0.1663,0.0951,0.5815,590.619,589.049,12.076,120.043,0.1655
+cap,32050,1,0,0.1670,0.1667,0.0959,0.5818,590.619,589.049,12.074,120.061,0.1661
+cap,32060,1,0,0.1672,0.1665,0.0943,0.5819,590.619,589.049,12.075,120.079,0.1661
+cap,32070,1,0,0.1674,0.1668,0.0959,0.5820,590.619,589.049,12.074,120.097,0.1662
+cap,32080,1,0,0.1676,0.1679,0.0975,0.5819,590.619,589.049,12.074,120.116,0.1665
+cap,32090,1,0,0.1679,0.1677,0.0967,0.5822,590.619,589.049,12.074,120.135,0.1670
+cap,32100,1,0,0.1681,0.1676,0.0959,0.5823,590.619,589.049,12.074,120.154,0.1669
+cap,32110,1,0,0.1683,0.1677,0.0959,0.5825,590.619,589.049,12.074,120.173,0.1672
+cap,32120,1,0,0.1685,0.1677,0.0959,0.5826,590.619,589.049,12.074,120.193,0.1670
+cap,32130,1,0,0.1687,0.1683,0.0975,0.5826,590.619,589.049,12.074,120.212,0.1671
+cap,32140,1,0,0.1689,0.1685,0.0975,0.5827,590.619,589.049,12.074,120.231,0.1669
+cap,32150,1,0,0.0589,0.1605,0.0967,0.5632,590.619,602.139,12.073,120.251,0.1677
+cap,32160,1,0,0.1676,0.0805,0.0516,0.5823,590.619,589.049,12.073,120.207,0.0930
+cap,32170,1,0,0.0576,0.1472,0.0871,0.5630,590.619,602.139,12.074,120.172,0.1545
+cap,32180,1,0,0.1663,0.0789,0.0524,0.5813,590.619,589.049,12.074,120.120,0.0902
+cap,32190,1,0,0.0563,0.1457,0.0854,0.5621,590.619,602.139,12.074,120.081,0.1519
+cap,32200,1,0,0.1649,0.0778,0.0516,0.5803,590.619,589.049,12.074,120.026,0.0878
+cap,32210,1,0,0.0550,0.1447,0.0854,0.5612,590.619,602.139,12.075,119.984,0.1502
+cap,32220,1,0,0.1636,0.0761,0.0500,0.5796,590.619,589.049,12.074,119.926,0.0861
+cap,32230,1,0,0.0537,0.1442,0.0854,0.5603,590.619,602.139,12.074,119.882,0.1493
+cap,32240,1,0,0.1623,0.0752,0.0500,0.5788,590.619,589.049,12.074,119.822,0.0851
+cap,32250,1,0,0.1625,0.1501,0.0838,0.5794,590.619,589.049,12.073,119.776,0.1470
+cap,32260,1,0,0.1627,0.1619,0.0919,0.5789,590.619,589.049,12.073,119.778,0.1583
+cap,32270,1,0,0.1629,0.1626,0.0927,0.5791,590.619,589.049,12.073,119.786,0.1598
+cap,32280,1,0,0.1631,0.1636,0.0943,0.5791,590.619,589.049,12.073,119.796,0.1606
+cap,32290,1,0,0.1634,0.1627,0.0927,0.5793,590.619,589.049,12.074,119.806,0.1601
+cap,32300,1,0,0.1636,0.1641,0.0943,0.5793,590.619,589.049,12.074,119.817,0.1613
+cap,32310,1,0,0.1638,0.1631,0.0927,0.5796,590.619,589.049,12.073,119.828,0.1609
+cap,32320,1,0,0.1640,0.1633,0.0919,0.5797,590.619,589.049,12.074,119.839,0.1611
+cap,32330,1,0,0.1642,0.1636,0.0927,0.5799,590.619,589.049,12.074,119.851,0.1617
+cap,32340,1,0,0.1644,0.1634,0.0919,0.5801,590.619,589.049,12.073,119.863,0.1621
+cap,32350,1,0,0.1646,0.1635,0.0919,0.5805,590.619,589.049,12.072,119.876,0.1630
+cap,32360,1,0,0.1648,0.1645,0.0943,0.5803,590.619,589.049,12.072,119.890,0.1633
+cap,32370,1,0,0.1650,0.1646,0.0943,0.5803,590.619,589.049,12.073,119.904,0.1628
+cap,32380,1,0,0.1652,0.1647,0.0935,0.5805,590.619,589.049,12.073,119.918,0.1635
+cap,32390,1,0,0.1654,0.1649,0.0943,0.5808,590.619,589.049,12.072,119.933,0.1642
+cap,32400,1,0,0.1656,0.1652,0.0943,0.5807,590.619,589.049,12.073,119.949,0.1640
+cap,32410,1,0,0.1658,0.1658,0.0959,0.5808,590.619,589.049,12.074,119.964,0.1644
+cap,32420,1,0,0.1661,0.1656,0.0951,0.5809,590.619,589.049,12.075,119.980,0.1642
+cap,32430,1,0,0.1663,0.1654,0.0943,0.5811,590.619,589.049,12.074,119.995,0.1642
+cap,32440,1,0,0.1665,0.1665,0.0959,0.5811,590.619,589.049,12.075,120.011,0.1652
+cap,32450,1,0,0.1667,0.1665,0.0959,0.5814,590.619,589.049,12.075,120.028,0.1654
+cap,32460,1,0,0.1669,0.1667,0.0959,0.5814,590.619,589.049,12.075,120.045,0.1653
+cap,32470,1,0,0.1671,0.1672,0.0967,0.5814,590.619,589.049,12.075,120.062,0.1656
+cap,32480,1,0,0.1673,0.1668,0.0959,0.5818,590.619,589.049,12.074,120.079,0.1656
+cap,32490,1,0,0.1675,0.1671,0.0959,0.5819,590.619,589.049,12.075,120.097,0.1662
+cap,32500,1,0,0.1677,0.1675,0.0967,0.5821,590.619,589.049,12.074,120.116,0.1669
+cap,32510,1,0,0.1679,0.1679,0.0975,0.5822,590.619,589.049,12.072,120.135,0.1670
+cap,32520,1,0,0.1681,0.1679,0.0967,0.5822,590.619,589.049,12.075,120.154,0.1670
+cap,32530,1,0,0.1683,0.1673,0.0951,0.5826,590.619,589.049,12.074,120.173,0.1666
+cap,32540,1,0,0.1685,0.1681,0.0967,0.5825,590.619,589.049,12.075,120.192,0.1667
+cap,32550,1,0,0.1688,0.1692,0.0983,0.5826,590.619,589.049,12.074,120.212,0.1680
+cap,32560,1,0,0.1690,0.1687,0.0975,0.5828,590.619,589.049,12.074,120.232,0.1676
+cap,32570,1,0,0.1692,0.1682,0.0959,0.5830,590.619,589.049,12.074,120.252,0.1673
+cap,32580,1,0,0.0592,0.1618,0.0983,0.5629,590.619,602.139,12.074,120.272,0.1675
+cap,32590,1,0,0.1679,0.0810,0.0532,0.5822,590.619,589.049,12.074,120.227,0.0925
+cap,32600,1,0,0.0579,0.1478,0.0879,0.5630,590.619,602.139,12.075,120.192,0.1543
+cap,32610,1,0,0.1665,0.0793,0.0532,0.5815,590.619,589.049,12.074,120.139,0.0906
+cap,32620,1,0,0.0566,0.1465,0.0862,0.5622,590.619,602.139,12.075,120.101,0.1527
+cap,32630,1,0,0.1652,0.0779,0.0508,0.5806,590.619,589.049,12.074,120.046,0.0882
+cap,32640,1,0,0.0553,0.1453,0.0854,0.5613,590.619,602.139,12.074,120.005,0.1506
+cap,32650,1,0,0.1639,0.0765,0.0500,0.5797,590.619,589.049,12.075,119.947,0.0861
+cap,32660,1,0,0.0540,0.1438,0.0846,0.5606,590.619,602.139,12.075,119.903,0.1491
+cap,32670,1,0,0.1626,0.0747,0.0484,0.5792,590.619,589.049,12.074,119.843,0.0849
+cap,32680,1,0,0.1628,0.1503,0.0830,0.5795,590.619,589.049,12.075,119.798,0.1472
+cap,32690,1,0,0.1630,0.1622,0.0919,0.5790,590.619,589.049,12.075,119.800,0.1584
+cap,32700,1,0,0.1632,0.1627,0.0927,0.5793,590.619,589.049,12.075,119.808,0.1597
+cap,32710,1,0,0.1634,0.1627,0.0911,0.5794,590.619,589.049,12.075,119.817,0.1600
+cap,32720,1,0,0.1636,0.1636,0.0935,0.5793,590.619,589.049,12.075,119.827,0.1604
+cap,32730,1,0,0.1638,0.1636,0.0935,0.5796,590.619,589.049,12.073,119.838,0.1607
+cap,32740,1,0,0.1640,0.1637,0.0935,0.5798,590.619,589.049,12.073,119.849,0.1616
+cap,32750,1,0,0.1643,0.1638,0.0927,0.5799,590.619,589.049,12.073,119.861,0.1619
+cap,32760,1,0,0.1645,0.1640,0.0935,0.5800,590.619,589.049,12.074,119.873,0.1619
+cap,32770,1,0,0.1647,0.1642,0.0935,0.5801,590.619,589.049,12.074,119.886,0.1623
+cap,32780,1,0,0.1649,0.1643,0.0935,0.5803,590.619,589.049,12.074,119.899,0.1628
+cap,32790,1,0,0.1651,0.1647,0.0935,0.5804,590.619,589.049,12.074,119.913,0.1634
+cap,32800,1,0,0.1653,0.1645,0.0935,0.5806,590.619,589.049,12.075,119.927,0.1631
+cap,32810,1,0,0.1655,0.1647,0.0935,0.5808,590.619,589.049,12.074,119.942,0.1638
+cap,32820,1,0,0.1657,0.1654,0.0943,0.5806,590.619,589.049,12.074,119.957,0.1635
+cap,32830,1,0,0.1659,0.1653,0.0943,0.5810,590.619,589.049,12.073,119.972,0.1640
+cap,32840,1,0,0.1661,0.1658,0.0951,0.5811,590.619,589.049,12.074,119.988,0.1648
+cap,32850,1,0,0.1663,0.1666,0.0967,0.5810,590.619,589.049,12.073,120.004,0.1650
+cap,32860,1,0,0.1665,0.1659,0.0951,0.5813,590.619,589.049,12.074,120.020,0.1649
+cap,32870,1,0,0.1667,0.1662,0.0951,0.5815,590.619,589.049,12.073,120.037,0.1652
+cap,32880,1,0,0.1670,0.1662,0.0951,0.5817,590.619,589.049,12.074,120.054,0.1657
+cap,32890,1,0,0.1672,0.1672,0.0967,0.5815,590.619,589.049,12.074,120.072,0.1655
+cap,32900,1,0,0.1674,0.1670,0.0959,0.5817,590.619,589.049,12.074,120.089,0.1654
+cap,32910,1,0,0.1676,0.1671,0.0959,0.5821,590.619,589.049,12.074,120.106,0.1666
+cap,32920,1,0,0.1678,0.1670,0.0951,0.5821,590.619,589.049,12.075,120.125,0.1661
+cap,32930,1,0,0.1680,0.1683,0.0975,0.5821,590.619,589.049,12.075,120.144,0.1673
+cap,32940,1,0,0.1682,0.1674,0.0959,0.5825,590.619,589.049,12.074,120.163,0.1667
+cap,32950,1,0,0.1684,0.1673,0.0951,0.5827,590.619,589.049,12.074,120.182,0.1671
+cap,32960,1,0,0.1686,0.1681,0.0959,0.5825,590.619,589.049,12.073,120.202,0.1669
+cap,32970,1,0,0.1688,0.1688,0.0975,0.5827,590.619,589.049,12.073,120.221,0.1676
+cap,32980,1,0,0.1690,0.1685,0.0967,0.5830,590.619,589.049,12.073,120.241,0.1681
+cap,32990,1,0,0.0591,0.1616,0.0983,0.5630,590.619,602.139,12.074,120.262,0.1677
+cap,33000,1,0,0.1677,0.0815,0.0548,0.5821,590.619,589.049,12.074,120.218,0.0930
+cap,33010,1,0,0.0578,0.1472,0.0871,0.5630,590.619,602.139,12.075,120.182,0.1540
+cap,33020,1,0,0.1664,0.0791,0.0524,0.5814,590.619,589.049,12.074,120.129,0.0901
+cap,33030,1,0,0.0565,0.1465,0.0871,0.5621,590.619,602.139,12.075,120.091,0.1525
+cap,33040,1,0,0.1651,0.0772,0.0500,0.5807,590.619,589.049,12.074,120.035,0.0882
+cap,33050,1,0,0.0551,0.1448,0.0846,0.5614,590.619,602.139,12.075,119.995,0.1509
+cap,33060,1,0,0.1638,0.0765,0.0500,0.5796,590.619,589.049,12.074,119.937,0.0863
+cap,33070,1,0,0.0538,0.1441,0.0854,0.5603,590.619,602.139,12.074,119.893,0.1484
+cap,33080,1,0,0.1625,0.0745,0.0484,0.5790,590.619,589.049,12.074,119.832,0.0843
+cap,33090,1,0,0.1627,0.1502,0.0838,0.5794,590.619,589.049,12.074,119.786,0.1472
+cap,33100,1,0,0.1629,0.1614,0.0911,0.5792,590.619,589.049,12.074,119.789,0.1585
+cap,33110,1,0,0.1631,0.1631,0.0927,0.5789,590.619,589.049,12.074,119.797,0.1594
+cap,33120,1,0,0.1633,0.1628,0.0919,0.5794,590.619,589.049,12.074,119.806,0.1602
+cap,33130,1,0,0.1635,0.1626,0.0919,0.5796,590.619,589.049,12.073,119.816,0.1605
+cap,33140,1,0,0.1637,0.1638,0.0935,0.5794,590.619,589.049,12.073,119.827,0.1613
+cap,33150,1,0,0.1639,0.1632,0.0919,0.5798,590.619,589.049,12.074,119.839,0.1615
+cap,33160,1,0,0.1641,0.1637,0.0927,0.5800,590.619,589.049,12.074,119.851,0.1625
+cap,33170,1,0,0.1643,0.1641,0.0943,0.5800,590.619,589.049,12.074,119.864,0.1623
+cap,33180,1,0,0.1645,0.1642,0.0935,0.5801,590.619,589.049,12.074,119.877,0.1628
+cap,33190,1,0,0.1647,0.1648,0.0943,0.5801,590.619,589.049,12.074,119.891,0.1630
+cap,33200,1,0,0.1649,0.1647,0.0943,0.5803,590.619,589.049,12.074,119.904,0.1629
+cap,33210,1,0,0.1652,0.1647,0.0943,0.5804,590.619,589.049,12.075,119.918,0.1630
+cap,33220,1,0,0.1654,0.1650,0.0951,0.5807,590.619,589.049,12.074,119.932,0.1639
+cap,33230,1,0,0.1656,0.1651,0.0943,0.5808,590.619,589.049,12.073,119.948,0.1641
+cap,33240,1,0,0.1658,0.1658,0.0951,0.5806,590.619,589.049,12.074,119.963,0.1638
+cap,33250,1,0,0.1660,0.1651,0.0951,0.5811,590.619,589.049,12.074,119.978,0.1641
+cap,33260,1,0,0.1662,0.1659,0.0951,0.5811,590.619,589.049,12.074,119.994,0.1649
+cap,33270,1,0,0.1664,0.1665,0.0967,0.5811,590.619,589.049,12.074,120.010,0.1652
+cap,33280,1,0,0.1666,0.1662,0.0951,0.5814,590.619,589.049,12.074,120.027,0.1652
+cap,33290,1,0,0.1668,0.1668,0.0967,0.5814,590.619,589.049,12.073,120.044,0.1655
+cap,33300,1,0,0.1670,0.1662,0.0951,0.5817,590.619,589.049,12.074,120.061,0.1654
+cap,33310,1,0,0.1672,0.1671,0.0959,0.5817,590.619,589.049,12.074,120.079,0.1659
+cap,33320,1,0,0.1674,0.1675,0.0975,0.5818,590.619,589.049,12.073,120.096,0.1664
+cap,33330,1,0,0.1676,0.1672,0.0959,0.5821,590.619,589.049,12.074,120.115,0.1667
+cap,33340,1,0,0.1679,0.1680,0.0975,0.5820,590.619,589.049,12.073,120.134,0.1666
+cap,33350,1,0,0.1681,0.1680,0.0967,0.5822,590.619,589.049,12.073,120.153,0.1668
+cap,33360,1,0,0.1683,0.1677,0.0967,0.5824,590.619,589.049,12.074,120.172,0.1667
+cap,33370,1,0,0.1685,0.1681,0.0967,0.5825,590.619,589.049,12.074,120.191,0.1672
+cap,33380,1,0,0.1687,0.1685,0.0975,0.5825,590.619,589.049,12.074,120.210,0.1671
+cap,33390,1,0,0.1689,0.1684,0.0967,0.5828,590.619,589.049,12.074,120.230,0.1677
+cap,33400,1,0,0.0590,0.1608,0.0975,0.5631,590.619,602.139,12.074,120.250,0.1676
+cap,33410,1,0,0.1676,0.0812,0.0540,0.5821,590.619,589.049,12.075,120.206,0.0931
+cap,33420,1,0,0.0576,0.1472,0.0879,0.5631,590.619,602.139,12.075,120.171,0.1545
+cap,33430,1,0,0.1663,0.0790,0.0524,0.5812,590.619,589.049,12.075,120.118,0.0897
+cap,33440,1,0,0.0563,0.1465,0.0871,0.5619,590.619,602.139,12.075,120.079,0.1520
+cap,33450,1,0,0.1650,0.0779,0.0524,0.5803,590.619,589.049,12.075,120.023,0.0879
+cap,33460,1,0,0.0550,0.1443,0.0830,0.5613,590.619,602.139,12.075,119.981,0.1500
+cap,33470,1,0,0.1636,0.0760,0.0492,0.5797,590.619,589.049,12.075,119.923,0.0862
+cap,33480,1,0,0.0537,0.1437,0.0846,0.5604,590.619,602.139,12.074,119.880,0.1490
+cap,33490,1,0,0.1623,0.0747,0.0476,0.5789,590.619,589.049,12.074,119.820,0.0848
+cap,33500,1,0,0.1625,0.1497,0.0822,0.5796,590.619,589.049,12.074,119.774,0.1474
+cap,33510,1,0,0.1627,0.1611,0.0903,0.5790,590.619,589.049,12.074,119.776,0.1581
+cap,33520,1,0,0.1629,0.1626,0.0919,0.5790,590.619,589.049,12.074,119.784,0.1596
+cap,33530,1,0,0.1632,0.1619,0.0903,0.5794,590.619,589.049,12.075,119.794,0.1600
+cap,33540,1,0,0.1634,0.1631,0.0919,0.5794,590.619,589.049,12.076,119.804,0.1609
+cap,33550,1,0,0.1636,0.1638,0.0943,0.5793,590.619,589.049,12.075,119.815,0.1611
+cap,33560,1,0,0.1638,0.1637,0.0935,0.5795,590.619,589.049,12.075,119.826,0.1612
+cap,33570,1,0,0.1640,0.1639,0.0935,0.5797,590.619,589.049,12.075,119.838,0.1618
+cap,33580,1,0,0.1642,0.1639,0.0935,0.5798,590.619,589.049,12.074,119.850,0.1619
+cap,33590,1,0,0.1644,0.1636,0.0927,0.5802,590.619,589.049,12.073,119.862,0.1624
+cap,33600,1,0,0.1646,0.1638,0.0927,0.5803,590.619,589.049,12.072,119.876,0.1626
+cap,33610,1,0,0.1648,0.1645,0.0943,0.5802,590.619,589.049,12.073,119.889,0.1630
+cap,33620,1,0,0.1650,0.1645,0.0943,0.5804,590.619,589.049,12.074,119.903,0.1634
+cap,33630,1,0,0.1652,0.1651,0.0951,0.5805,590.619,589.049,12.074,119.918,0.1640
+cap,33640,1,0,0.1654,0.1645,0.0943,0.5808,590.619,589.049,12.074,119.933,0.1637
+cap,33650,1,0,0.1656,0.1653,0.0943,0.5807,590.619,589.049,12.074,119.948,0.1639
+cap,33660,1,0,0.1659,0.1655,0.0951,0.5809,590.619,589.049,12.074,119.963,0.1644
+cap,33670,1,0,0.1661,0.1661,0.0959,0.5809,590.619,589.049,12.074,119.979,0.1647
+cap,33680,1,0,0.1663,0.1657,0.0951,0.5812,590.619,589.049,12.074,119.995,0.1649
+cap,33690,1,0,0.1665,0.1660,0.0951,0.5813,590.619,589.049,12.074,120.012,0.1653
+cap,33700,1,0,0.1667,0.1662,0.0959,0.5814,590.619,589.049,12.074,120.029,0.1651
+cap,33710,1,0,0.1669,0.1665,0.0959,0.5815,590.619,589.049,12.075,120.046,0.1654
+cap,33720,1,0,0.1671,0.1661,0.0943,0.5818,590.619,589.049,12.074,120.063,0.1655
+cap,33730,1,0,0.1673,0.1672,0.0975,0.5818,590.619,589.049,12.074,120.081,0.1661
+cap,33740,1,0,0.1675,0.1669,0.0959,0.5820,590.619,589.049,12.074,120.099,0.1664
+cap,33750,1,0,0.1677,0.1676,0.0975,0.5820,590.619,589.049,12.074,120.118,0.1665
+cap,33760,1,0,0.1679,0.1677,0.0967,0.5821,590.619,589.049,12.075,120.136,0.1666
+cap,33770,1,0,0.1681,0.1677,0.0967,0.5824,590.619,589.049,12.074,120.155,0.1671
+cap,33780,1,0,0.1683,0.1685,0.0983,0.5823,590.619,589.049,12.073,120.175,0.1671
+cap,33790,1,0,0.1686,0.1680,0.0967,0.5827,590.619,589.049,12.073,120.195,0.1676
+cap,33800,1,0,0.1688,0.1684,0.0975,0.5828,590.619,589.049,12.074,120.215,0.1677
+cap,33810,1,0,0.1690,0.1687,0.0975,0.5828,590.619,589.049,12.074,120.235,0.1675
+cap,33820,1,0,0.1692,0.1693,0.0983,0.5828,590.619,589.049,12.073,120.256,0.1677
+cap,33830,1,0,0.0592,0.1613,0.0983,0.5632,590.619,602.139,12.073,120.276,0.1679
+cap,33840,1,0,0.1679,0.0815,0.0548,0.5823,590.619,589.049,12.072,120.233,0.0935
+cap,33850,1,0,0.0579,0.1472,0.0862,0.5631,590.619,602.139,12.074,120.198,0.1541
+cap,33860,1,0,0.1665,0.0788,0.0524,0.5814,590.619,589.049,12.074,120.145,0.0895
+cap,33870,1,0,0.0566,0.1465,0.0871,0.5621,590.619,602.139,12.074,120.106,0.1522
+cap,33880,1,0,0.1652,0.0778,0.0516,0.5806,590.619,589.049,12.075,120.050,0.0882
+cap,33890,1,0,0.0553,0.1450,0.0854,0.5615,590.619,602.139,12.075,120.009,0.1510
+cap,33900,1,0,0.1639,0.0767,0.0500,0.5798,590.619,589.049,12.075,119.952,0.0867
+cap,33910,1,0,0.0540,0.1440,0.0846,0.5604,590.619,602.139,12.076,119.908,0.1486
+cap,33920,1,0,0.1626,0.0752,0.0484,0.5790,590.619,589.049,12.076,119.848,0.0848
+cap,33930,1,0,0.1628,0.1509,0.0838,0.5795,590.619,589.049,12.075,119.803,0.1476
+cap,33940,1,0,0.1630,0.1617,0.0911,0.5792,590.619,589.049,12.074,119.805,0.1583
+cap,33950,1,0,0.1632,0.1631,0.0927,0.5791,590.619,589.049,12.074,119.813,0.1598
+cap,33960,1,0,0.1634,0.1628,0.0919,0.5794,590.619,589.049,12.074,119.823,0.1602
+cap,33970,1,0,0.1636,0.1625,0.0903,0.5796,590.619,589.049,12.074,119.832,0.1599
+cap,33980,1,0,0.1638,0.1641,0.0943,0.5794,590.619,589.049,12.074,119.843,0.1608
+cap,33990,1,0,0.1641,0.1638,0.0943,0.5797,590.619,589.049,12.075,119.853,0.1612
+cap,34000,1,0,0.1643,0.1637,0.0927,0.5799,590.619,589.049,12.075,119.865,0.1615
+cap,34010,1,0,0.1645,0.1648,0.0951,0.5799,590.619,589.049,12.074,119.877,0.1623
+cap,34020,1,0,0.1647,0.1640,0.0927,0.5802,590.619,589.049,12.075,119.890,0.1623
+cap,34030,1,0,0.1649,0.1647,0.0943,0.5802,590.619,589.049,12.074,119.903,0.1628
+cap,34040,1,0,0.1651,0.1651,0.0951,0.5803,590.619,589.049,12.074,119.916,0.1631
+cap,34050,1,0,0.1653,0.1652,0.0951,0.5804,590.619,589.049,12.074,119.931,0.1634
+cap,34060,1,0,0.1655,0.1649,0.0943,0.5806,590.619,589.049,12.074,119.945,0.1632
+cap,34070,1,0,0.1657,0.1655,0.0959,0.5807,590.619,589.049,12.074,119.959,0.1635
+cap,34080,1,0,0.1659,0.1664,0.0959,0.5807,590.619,589.049,12.074,119.974,0.1645
+cap,34090,1,0,0.1661,0.1653,0.0943,0.5811,590.619,589.049,12.074,119.990,0.1641
+cap,34100,1,0,0.1663,0.1663,0.0951,0.5811,590.619,589.049,12.075,120.006,0.1651
+cap,34110,1,0,0.1665,0.1667,0.0967,0.5812,590.619,589.049,12.074,120.023,0.1652
+cap,34120,1,0,0.1668,0.1660,0.0951,0.5815,590.619,589.049,12.073,120.039,0.1652
+cap,34130,1,0,0.1670,0.1662,0.0943,0.5817,590.619,589.049,12.074,120.056,0.1655
+cap,34140,1,0,0.1672,0.1665,0.0951,0.5817,590.619,589.049,12.074,120.073,0.1653
+cap,34150,1,0,0.1674,0.1670,0.0959,0.5818,590.619,589.049,12.073,120.091,0.1658
+cap,34160,1,0,0.1676,0.1674,0.0967,0.5819,590.619,589.049,12.073,120.109,0.1661
+cap,34170,1,0,0.1678,0.1668,0.0951,0.5823,590.619,589.049,12.074,120.127,0.1665
+cap,34180,1,0,0.1680,0.1684,0.0975,0.5819,590.619,589.049,12.073,120.146,0.1665
+cap,34190,1,0,0.1682,0.1677,0.0959,0.5823,590.619,589.049,12.074,120.165,0.1665
+cap,34200,1,0,0.1684,0.1681,0.0975,0.5824,590.619,589.049,12.074,120.183,0.1668
+cap,34210,1,0,0.1686,0.1683,0.0975,0.5826,590.619,589.049,12.074,120.203,0.1671
+cap,34220,1,0,0.1688,0.1679,0.0959,0.5829,590.619,589.049,12.074,120.222,0.1672
+cap,34230,1,0,0.1690,0.1691,0.0983,0.5829,590.619,589.049,12.072,120.242,0.1681
+cap,34240,1,0,0.0591,0.1605,0.0959,0.5634,590.619,602.139,12.073,120.263,0.1680
+cap,34250,1,0,0.1677,0.0813,0.0548,0.5822,590.619,589.049,12.073,120.219,0.0934
+cap,34260,1,0,0.0578,0.1473,0.0871,0.5631,590.619,602.139,12.073,120.184,0.1543
+cap,34270,1,0,0.1664,0.0797,0.0532,0.5811,590.619,589.049,12.074,120.132,0.0897
+cap,34280,1,0,0.0565,0.1459,0.0862,0.5622,590.619,602.139,12.074,120.092,0.1518
+cap,34290,1,0,0.1651,0.0776,0.0508,0.5806,590.619,589.049,12.074,120.036,0.0882
+cap,34300,1,0,0.0551,0.1455,0.0862,0.5611,590.619,602.139,12.074,119.995,0.1502
+cap,34310,1,0,0.1638,0.0763,0.0500,0.5797,590.619,589.049,12.073,119.936,0.0862
+cap,34320,1,0,0.0538,0.1430,0.0830,0.5607,590.619,602.139,12.074,119.893,0.1490
+cap,34330,1,0,0.1625,0.0750,0.0484,0.5788,590.619,589.049,12.075,119.833,0.0845
+cap,34340,1,0,0.1627,0.1502,0.0830,0.5793,590.619,589.049,12.075,119.787,0.1466
+cap,34350,1,0,0.1629,0.1609,0.0895,0.5792,590.619,589.049,12.075,119.787,0.1577
+cap,34360,1,0,0.1631,0.1625,0.0911,0.5792,590.619,589.049,12.073,119.796,0.1598
+cap,34370,1,0,0.1633,0.1635,0.0935,0.5791,590.619,589.049,12.073,119.806,0.1603
+cap,34380,1,0,0.1635,0.1633,0.0927,0.5794,590.619,589.049,12.073,119.816,0.1609
+cap,34390,1,0,0.1637,0.1627,0.0903,0.5796,590.619,589.049,12.074,119.827,0.1605
+cap,34400,1,0,0.1639,0.1640,0.0935,0.5796,590.619,589.049,12.074,119.838,0.1616
+cap,34410,1,0,0.1641,0.1638,0.0935,0.5797,590.619,589.049,12.073,119.850,0.1615
+cap,34420,1,0,0.1643,0.1637,0.0927,0.5800,590.619,589.049,12.073,119.862,0.1620
+cap,34430,1,0,0.1645,0.1647,0.0943,0.5798,590.619,589.049,12.074,119.874,0.1622
+cap,34440,1,0,0.1647,0.1637,0.0927,0.5804,590.619,589.049,12.074,119.887,0.1623
+cap,34450,1,0,0.1650,0.1643,0.0935,0.5804,590.619,589.049,12.075,119.901,0.1632
+cap,34460,1,0,0.1652,0.1652,0.0951,0.5804,590.619,589.049,12.074,119.915,0.1637
+cap,34470,1,0,0.1654,0.1646,0.0935,0.5807,590.619,589.049,12.074,119.930,0.1637
+cap,34480,1,0,0.1656,0.1651,0.0943,0.5807,590.619,589.049,12.074,119.944,0.1637
+cap,34490,1,0,0.1658,0.1651,0.0935,0.5810,590.619,589.049,12.073,119.960,0.1645
+cap,34500,1,0,0.1660,0.1661,0.0959,0.5808,590.619,589.049,12.074,119.976,0.1647
+cap,34510,1,0,0.1662,0.1659,0.0951,0.5810,590.619,589.049,12.074,119.992,0.1643
+cap,34520,1,0,0.1664,0.1660,0.0951,0.5811,590.619,589.049,12.075,120.008,0.1645
+cap,34530,1,0,0.1666,0.1663,0.0959,0.5813,590.619,589.049,12.074,120.024,0.1651
+cap,34540,1,0,0.1668,0.1665,0.0951,0.5814,590.619,589.049,12.074,120.041,0.1652
+cap,34550,1,0,0.1670,0.1666,0.0959,0.5816,590.619,589.049,12.074,120.058,0.1654
+cap,34560,1,0,0.1672,0.1664,0.0951,0.5818,590.619,589.049,12.074,120.075,0.1655
+cap,34570,1,0,0.1674,0.1677,0.0975,0.5817,590.619,589.049,12.075,120.093,0.1664
+cap,34580,1,0,0.1677,0.1675,0.0967,0.5820,590.619,589.049,12.074,120.111,0.1664
+cap,34590,1,0,0.1679,0.1678,0.0975,0.5820,590.619,589.049,12.075,120.130,0.1666
+cap,34600,1,0,0.1681,0.1682,0.0975,0.5823,590.619,589.049,12.075,120.149,0.1675
+cap,34610,1,0,0.1683,0.1681,0.0967,0.5824,590.619,589.049,12.074,120.169,0.1671
+cap,34620,1,0,0.1685,0.1682,0.0967,0.5826,590.619,589.049,12.073,120.188,0.1675
+cap,34630,1,0,0.1687,0.1678,0.0959,0.5829,590.619,589.049,12.074,120.208,0.1677
+cap,34640,1,0,0.1689,0.1691,0.0983,0.5826,590.619,589.049,12.074,120.229,0.1678
+cap,34650,1,0,0.0590,0.1608,0.0967,0.5632,590.619,602.139,12.073,120.249,0.1680
+cap,34660,1,0,0.1676,0.0811,0.0532,0.5820,590.619,589.049,12.074,120.205,0.0927
+cap,34670,1,0,0.0576,0.1474,0.0871,0.5630,590.619,602.139,12.074,120.170,0.1548
+cap,34680,1,0,0.1663,0.0787,0.0516,0.5813,590.619,589.049,12.073,120.118,0.0899
+cap,34690,1,0,0.0563,0.1455,0.0846,0.5623,590.619,602.139,12.073,120.079,0.1521
+cap,34700,1,0,0.1650,0.0778,0.0508,0.5803,590.619,589.049,12.073,120.023,0.0879
+cap,34710,1,0,0.0550,0.1448,0.0854,0.5613,590.619,602.139,12.073,119.982,0.1506
+cap,34720,1,0,0.1636,0.0765,0.0500,0.5795,590.619,589.049,12.074,119.924,0.0863
+cap,34730,1,0,0.0537,0.1437,0.0838,0.5603,590.619,602.139,12.074,119.880,0.1486
+cap,34740,1,0,0.1623,0.0753,0.0500,0.5786,590.619,589.049,12.074,119.820,0.0844
+cap,34750,1,0,0.1625,0.1496,0.0830,0.5795,590.619,589.049,12.075,119.773,0.1470
+cap,34760,1,0,0.1627,0.1613,0.0903,0.5790,590.619,589.049,12.075,119.775,0.1582
+cap,34770,1,0,0.1629,0.1630,0.0927,0.5789,590.619,589.049,12.074,119.783,0.1595
+cap,34780,1,0,0.1632,0.1624,0.0911,0.5793,590.619,589.049,12.074,119.793,0.1601
+cap,34790,1,0,0.1634,0.1627,0.0919,0.5794,590.619,589.049,12.074,119.803,0.1604
+cap,34800,1,0,0.1636,0.1633,0.0927,0.5794,590.619,589.049,12.073,119.813,0.1608
+cap,34810,1,0,0.1638,0.1632,0.0927,0.5797,590.619,589.049,12.073,119.824,0.1612
+cap,34820,1,0,0.1640,0.1636,0.0927,0.5797,590.619,589.049,12.074,119.836,0.1616
+cap,34830,1,0,0.1642,0.1633,0.0919,0.5800,590.619,589.049,12.073,119.848,0.1620
+cap,34840,1,0,0.1644,0.1648,0.0951,0.5798,590.619,589.049,12.073,119.861,0.1627
+cap,34850,1,0,0.1646,0.1641,0.0935,0.5801,590.619,589.049,12.074,119.874,0.1625
+cap,34860,1,0,0.1648,0.1649,0.0951,0.5801,590.619,589.049,12.074,119.887,0.1627
+cap,34870,1,0,0.1650,0.1642,0.0935,0.5805,590.619,589.049,12.074,119.901,0.1630
+cap,34880,1,0,0.1652,0.1651,0.0951,0.5804,590.619,589.049,12.075,119.915,0.1636
+cap,34890,1,0,0.1654,0.1654,0.0951,0.5806,590.619,589.049,12.073,119.930,0.1640
+cap,34900,1,0,0.1656,0.1656,0.0959,0.5806,590.619,589.049,12.073,119.945,0.1639
+cap,34910,1,0,0.1659,0.1659,0.0951,0.5808,590.619,589.049,12.074,119.961,0.1646
+cap,34920,1,0,0.1661,0.1652,0.0943,0.5811,590.619,589.049,12.075,119.976,0.1645
+cap,34930,1,0,0.1663,0.1662,0.0959,0.5809,590.619,589.049,12.075,119.992,0.1644
+cap,34940,1,0,0.1665,0.1664,0.0959,0.5811,590.619,589.049,12.075,120.008,0.1648
+cap,34950,1,0,0.1667,0.1656,0.0935,0.5814,590.619,589.049,12.074,120.024,0.1646
+cap,34960,1,0,0.1669,0.1664,0.0951,0.5814,590.619,589.049,12.075,120.041,0.1653
+cap,34970,1,0,0.1671,0.1668,0.0959,0.5816,590.619,589.049,12.074,120.058,0.1656
+cap,34980,1,0,0.1673,0.1658,0.0927,0.5820,590.619,589.049,12.074,120.075,0.1654
+cap,34990,1,0,0.1675,0.1674,0.0967,0.5818,590.619,589.049,12.074,120.093,0.1662
+cap,35000,1,0,0.1677,0.1669,0.0959,0.5821,590.619,589.049,12.075,120.111,0.1661
+cap,35010,1,0,0.1679,0.1675,0.0967,0.5822,590.619,589.049,12.075,120.130,0.1669
+cap,35020,1,0,0.1681,0.1682,0.0967,0.5820,590.619,589.049,12.075,120.149,0.1665
+cap,35030,1,0,0.1683,0.1677,0.0959,0.5824,590.619,589.049,12.075,120.167,0.1666
+cap,35040,1,0,0.1686,0.1675,0.0959,0.5827,590.619,589.049,12.075,120.186,0.1669
+cap,35050,1,0,0.1688,0.1686,0.0975,0.5826,590.619,589.049,12.074,120.205,0.1674
+cap,35060,1,0,0.1690,0.1685,0.0967,0.5829,590.619,589.049,12.073,120.226,0.1679
+cap,35070,1,0,0.1692,0.1683,0.0959,0.5830,590.619,589.049,12.073,120.246,0.1674
+cap,35080,1,0,0.0592,0.1612,0.0975,0.5632,590.619,602.139,12.074,120.266,0.1678
+cap,35090,1,0,0.1679,0.0815,0.0540,0.5820,590.619,589.049,12.074,120.222,0.0928
+cap,35100,1,0,0.0579,0.1477,0.0879,0.5630,590.619,602.139,12.075,120.186,0.1544
+cap,35110,1,0,0.1665,0.0791,0.0524,0.5814,590.619,589.049,12.075,120.133,0.0900
+cap,35120,1,0,0.0566,0.1462,0.0862,0.5623,590.619,602.139,12.075,120.095,0.1526
+cap,35130,1,0,0.1652,0.0776,0.0508,0.5806,590.619,589.049,12.074,120.040,0.0882
+cap,35140,1,0,0.0553,0.1448,0.0846,0.5615,590.619,602.139,12.073,119.999,0.1508
+cap,35150,1,0,0.1639,0.0761,0.0492,0.5798,590.619,589.049,12.075,119.941,0.0862
+cap,35160,1,0,0.0540,0.1436,0.0838,0.5607,590.619,602.139,12.074,119.898,0.1491
+cap,35170,1,0,0.1626,0.0753,0.0492,0.5788,590.619,589.049,12.074,119.837,0.0846
+cap,35180,1,0,0.1628,0.1497,0.0822,0.5796,590.619,589.049,12.074,119.791,0.1468
+cap,35190,1,0,0.1630,0.1618,0.0919,0.5791,590.619,589.049,12.074,119.793,0.1585
+cap,35200,1,0,0.1632,0.1630,0.0927,0.5790,590.619,589.049,12.074,119.801,0.1594
+cap,35210,1,0,0.1634,0.1626,0.0911,0.5795,590.619,589.049,12.075,119.811,0.1604
+cap,35220,1,0,0.1636,0.1632,0.0919,0.5795,590.619,589.049,12.075,119.821,0.1607
+cap,35230,1,0,0.1638,0.1637,0.0935,0.5795,590.619,589.049,12.074,119.832,0.1611
+cap,35240,1,0,0.1641,0.1637,0.0919,0.5796,590.619,589.049,12.075,119.843,0.1611
+cap,35250,1,0,0.1643,0.1636,0.0927,0.5799,590.619,589.049,12.075,119.855,0.1617
+cap,35260,1,0,0.1645,0.1639,0.0935,0.5800,590.619,589.049,12.075,119.867,0.1620
+cap,35270,1,0,0.1647,0.1649,0.0951,0.5801,590.619,589.049,12.074,119.881,0.1634
+cap,35280,1,0,0.1649,0.1644,0.0935,0.5802,590.619,589.049,12.076,119.894,0.1625
+cap,35290,1,0,0.1651,0.1643,0.0935,0.5805,590.619,589.049,12.075,119.908,0.1632
+cap,35300,1,0,0.1653,0.1649,0.0951,0.5805,590.619,589.049,12.075,119.922,0.1633
+cap,35310,1,0,0.1655,0.1647,0.0935,0.5807,590.619,589.049,12.074,119.936,0.1634
+cap,35320,1,0,0.1657,0.1654,0.0951,0.5808,590.619,589.049,12.073,119.951,0.1642
+cap,35330,1,0,0.1659,0.1651,0.0943,0.5810,590.619,589.049,12.074,119.967,0.1642
+cap,35340,1,0,0.1661,0.1665,0.0967,0.5809,590.619,589.049,12.075,119.983,0.1651
+cap,35350,1,0,0.1663,0.1654,0.0943,0.5814,590.619,589.049,12.073,119.999,0.1648
+cap,35360,1,0,0.1665,0.1657,0.0943,0.5813,590.619,589.049,12.074,120.015,0.1646
+cap,35370,1,0,0.1668,0.1663,0.0959,0.5815,590.619,589.049,12.074,120.032,0.1657
+cap,35380,1,0,0.1670,0.1666,0.0959,0.5815,590.619,589.049,12.075,120.049,0.1652
+cap,35390,1,0,0.1672,0.1671,0.0967,0.5816,590.619,589.049,12.075,120.066,0.1658
+cap,35400,1,0,0.1674,0.1665,0.0951,0.5819,590.619,589.049,12.075,120.084,0.1658
+cap,35410,1,0,0.1676,0.1671,0.0967,0.5820,590.619,589.049,12.074,120.102,0.1663
+cap,35420,1,0,0.1678,0.1675,0.0959,0.5819,590.619,589.049,12.074,120.120,0.1661
+cap,35430,1,0,0.1680,0.1677,0.0967,0.5822,590.619,589.049,12.075,120.138,0.1668
+cap,35440,1,0,0.1682,0.1676,0.0959,0.5824,590.619,589.049,12.074,120.157,0.1668
+cap,35450,1,0,0.1684,0.1676,0.0959,0.5826,590.619,589.049,12.074,120.176,0.1668
+cap,35460,1,0,0.1686,0.1680,0.0959,0.5826,590.619,589.049,12.074,120.195,0.1670
+cap,35470,1,0,0.1688,0.1684,0.0967,0.5826,590.619,589.049,12.073,120.215,0.1670
+cap,35480,1,0,0.1690,0.1684,0.0975,0.5829,590.619,589.049,12.074,120.234,0.1674
+cap,35490,1,0,0.0591,0.1609,0.0975,0.5632,590.619,602.139,12.074,120.254,0.1678
+cap,35500,1,0,0.1677,0.0818,0.0548,0.5819,590.619,589.049,12.073,120.210,0.0929
+cap,35510,1,0,0.0578,0.1478,0.0887,0.5629,590.619,602.139,12.074,120.175,0.1545
+cap,35520,1,0,0.1664,0.0790,0.0516,0.5813,590.619,589.049,12.074,120.122,0.0898
+cap,35530,1,0,0.0565,0.1458,0.0854,0.5622,590.619,602.139,12.074,120.083,0.1521
+cap,35540,1,0,0.1651,0.0771,0.0500,0.5806,590.619,589.049,12.075,120.027,0.0878
+cap,35550,1,0,0.0552,0.1444,0.0846,0.5615,590.619,602.139,12.074,119.986,0.1504
+cap,35560,1,0,0.1638,0.0766,0.0508,0.5797,590.619,589.049,12.074,119.928,0.0868
+cap,35570,1,0,0.0538,0.1436,0.0838,0.5604,590.619,602.139,12.074,119.885,0.1487
+cap,35580,1,0,0.1625,0.0755,0.0500,0.5788,590.619,589.049,12.074,119.825,0.0851
+cap,35590,1,0,0.1627,0.1503,0.0830,0.5794,590.619,589.049,12.073,119.779,0.1471
+cap,35600,1,0,0.1629,0.1619,0.0919,0.5788,590.619,589.049,12.073,119.781,0.1579
+cap,35610,1,0,0.1631,0.1625,0.0919,0.5791,590.619,589.049,12.074,119.789,0.1596
+cap,35620,1,0,0.1633,0.1626,0.0919,0.5794,590.619,589.049,12.074,119.798,0.1603
+cap,35630,1,0,0.1635,0.1629,0.0919,0.5795,590.619,589.049,12.074,119.809,0.1607
+cap,35640,1,0,0.1637,0.1630,0.0927,0.5796,590.619,589.049,12.074,119.819,0.1609
+cap,35650,1,0,0.1639,0.1636,0.0927,0.5797,590.619,589.049,12.074,119.831,0.1616
+cap,35660,1,0,0.1641,0.1630,0.0919,0.5800,590.619,589.049,12.073,119.843,0.1615
+cap,35670,1,0,0.1643,0.1638,0.0935,0.5800,590.619,589.049,12.073,119.855,0.1623
+cap,35680,1,0,0.1645,0.1642,0.0935,0.5800,590.619,589.049,12.074,119.868,0.1624
+cap,35690,1,0,0.1648,0.1643,0.0935,0.5801,590.619,589.049,12.075,119.881,0.1626
+cap,35700,1,0,0.1650,0.1647,0.0935,0.5801,590.619,589.049,12.076,119.894,0.1628
+cap,35710,1,0,0.1652,0.1647,0.0935,0.5805,590.619,589.049,12.074,119.908,0.1633
+cap,35720,1,0,0.1654,0.1653,0.0951,0.5805,590.619,589.049,12.074,119.923,0.1638
+cap,35730,1,0,0.1656,0.1649,0.0935,0.5808,590.619,589.049,12.074,119.938,0.1642
+cap,35740,1,0,0.1658,0.1649,0.0935,0.5809,590.619,589.049,12.075,119.953,0.1638
+cap,35750,1,0,0.1660,0.1660,0.0959,0.5810,590.619,589.049,12.075,119.969,0.1650
+cap,35760,1,0,0.1662,0.1659,0.0951,0.5811,590.619,589.049,12.073,119.985,0.1649
+cap,35770,1,0,0.1664,0.1659,0.0951,0.5814,590.619,589.049,12.073,120.002,0.1653
+cap,35780,1,0,0.1666,0.1666,0.0959,0.5811,590.619,589.049,12.074,120.019,0.1650
+cap,35790,1,0,0.1668,0.1667,0.0967,0.5814,590.619,589.049,12.074,120.036,0.1653
+cap,35800,1,0,0.1670,0.1663,0.0951,0.5817,590.619,589.049,12.073,120.052,0.1655
+cap,35810,1,0,0.1672,0.1669,0.0959,0.5817,590.619,589.049,12.073,120.070,0.1661
+cap,35820,1,0,0.1675,0.1667,0.0951,0.5819,590.619,589.049,12.073,120.088,0.1658
+cap,35830,1,0,0.1677,0.1669,0.0959,0.5820,590.619,589.049,12.074,120.106,0.1660
+cap,35840,1,0,0.1679,0.1678,0.0975,0.5819,590.619,589.049,12.074,120.124,0.1660
+cap,35850,1,0,0.1681,0.1680,0.0975,0.5823,590.619,589.049,12.073,120.142,0.1671
+cap,35860,1,0,0.1683,0.1684,0.0975,0.5822,590.619,589.049,12.073,120.162,0.1671
+cap,35870,1,0,0.1685,0.1681,0.0967,0.5825,590.619,589.049,12.073,120.181,0.1674
+cap,35880,1,0,0.1687,0.1679,0.0959,0.5828,590.619,589.049,12.073,120.201,0.1674
+cap,35890,1,0,0.1689,0.1686,0.0975,0.5826,590.619,589.049,12.074,120.221,0.1671
+cap_end
+eol:~$ 
+sync 212
+eol:~$ 
+truth t=3.630000 i=0.16765 rpm=120.2171 ibus=0.09765 vterm=6.98877 vm=12.0000 load=0.000000 itrip=0
+eol:~$ 
+sync 213
+eol:~$ 
+truth t=3.640000 i=0.08703 rpm=119.8154 ibus=0.04876 vterm=6.71024 vm=12.0000 load=0.000000 itrip=0
+eol:~$ 
+sync 214
+eol:~$ 
+truth t=3.650000 i=0.16207 rpm=119.8437 ibus=0.09398 vterm=6.95878 vm=12.0000 load=0.000000 itrip=0
+eol:~$ 
+sync 215
+eol:~$ 
+truth t=3.660000 i=0.16444 rpm=119.9868 ibus=0.09553 vterm=6.97103 vm=12.0000 load=0.000000 itrip=0
+eol:~$ 
+sync 216
+eol:~$ 
+truth t=3.680000 i=0.15022 rpm=120.1226 ibus=0.08739 vterm=6.98855 vm=12.0000 load=0.000000 itrip=0
+eol:~$ 
+sync 217
+eol:~$ 
+truth t=3.700000 i=0.16433 rpm=119.9846 ibus=0.09548 vterm=6.97253 vm=12.0000 load=0.000000 itrip=0
+eol:~$ 
+sync 218
+eol:~$ 
+truth t=3.720000 i=0.09091 rpm=120.0386 ibus=0.05110 vterm=6.73344 vm=12.0000 load=0.000000 itrip=0
+eol:~$ 
+sync 219
+eol:~$ 
+truth t=3.740000 i=0.16418 rpm=119.9470 ibus=0.09533 vterm=6.96733 vm=12.0000 load=0.000000 itrip=0
+eol:~$ 
+sync 220
+eol:~$ 
+truth t=3.760000 i=0.15139 rpm=120.1931 ibus=0.08818 vterm=6.99733 vm=12.0000 load=0.000000 itrip=0
+eol:~$ 
+sync 221
+eol:~$ 
+truth t=3.780000 i=0.16413 rpm=119.9323 ibus=0.09532 vterm=6.96906 vm=12.0000 load=0.000000 itrip=0
+eol:~$ 
+sync 222
+eol:~$ 
+truth t=3.800000 i=0.09276 rpm=120.1104 ibus=0.05219 vterm=6.74016 vm=12.0000 load=0.000000 itrip=0
+eol:~$ 
+sync 223
+eol:~$ 
+truth t=3.820000 i=0.16372 rpm=119.8936 ibus=0.09502 vterm=6.96441 vm=12.0000 load=0.000000 itrip=0
+eol:~$ 
+sync 224
+eol:~$ 
+truth t=3.840000 i=0.16748 rpm=120.2453 ibus=0.09762 vterm=6.99501 vm=12.0000 load=0.000000 itrip=0
+eol:~$ 
+sync 225
+eol:~$ 
+truth t=3.850000 i=0.14622 rpm=119.9288 ibus=0.08480 vterm=6.96690 vm=12.0000 load=0.000000 itrip=0
+eol:~$ 
+sync 226
+eol:~$ 
+truth t=3.860000 i=0.16252 rpm=119.8974 ibus=0.09430 vterm=6.96321 vm=12.0000 load=0.000000 itrip=0
+eol:~$ 
+sync 227
+eol:~$ 
+truth t=3.870000 i=0.16518 rpm=120.0463 ibus=0.09604 vterm=6.97717 vm=12.0000 load=0.000000 itrip=0
+eol:~$ 
+sync 228
+eol:~$ 
+truth t=3.880000 i=0.16705 rpm=120.2288 ibus=0.09732 vterm=6.99111 vm=12.0000 load=0.000000 itrip=0
+eol:~$ 
+sync 229
+eol:~$ 
+truth t=3.890000 i=0.08726 rpm=119.8276 ibus=0.04891 vterm=6.71432 vm=12.0000 load=0.000000 itrip=0
+eol:~$ 
+sync 230
+eol:~$ 
+state    : running
+mode     : speed
+setpoint : 120.000
+speed    : 119.7 rpm (output)
+current  : ref 0.164 A, est 0.164 A, bus 0.094 A
+supply   : 12.07 V, duty 0.580
+position : 2.128 rev
+faults   : 0x00 (NONE), trips 1
+loop     : 39000 ticks, 0 overruns
+eol:~$ 
+sync 231
+eol:~$ 
+state    : running
+mode     : speed
+setpoint : 120.000
+speed    : 119.7 rpm (output)
+current  : ref 0.166 A, est 0.166 A, bus 0.096 A
+supply   : 12.07 V, duty 0.581
+position : 2.148 rev
+faults   : 0x00 (NONE), trips 1
+loop     : 39100 ticks, 0 overruns
+eol:~$ 
+sync 232
+eol:~$ 
+state    : running
+mode     : speed
+setpoint : 120.000
+speed    : 119.7 rpm (output)
+current  : ref 0.168 A, est 0.168 A, bus 0.097 A
+supply   : 12.07 V, duty 0.582
+position : 2.168 rev
+faults   : 0x00 (NONE), trips 1
+loop     : 39200 ticks, 0 overruns
+eol:~$ 
+sync 233
+eol:~$ 
+state    : running
+mode     : speed
+setpoint : 120.000
+speed    : 122.3 rpm (output)
+current  : ref 0.055 A, est 0.149 A, bus 0.082 A
+supply   : 12.08 V, duty 0.581
+position : 2.188 rev
+faults   : 0x00 (NONE), trips 1
+loop     : 39300 ticks, 0 overruns
+eol:~$ 
+sync 234
+eol:~$ 
+state    : running
+mode     : speed
+setpoint : 120.000
+speed    : 119.7 rpm (output)
+current  : ref 0.164 A, est 0.163 A, bus 0.092 A
+supply   : 12.07 V, duty 0.580
+position : 2.208 rev
+faults   : 0x00 (NONE), trips 1
+loop     : 39400 ticks, 0 overruns
+eol:~$ 
+sync 235
+eol:~$ 
+truth t=3.950000 i=0.16437 rpm=119.9695 ibus=0.09544 vterm=6.96727 vm=12.0000 load=0.000000 itrip=0
+eol:~$ 
+sync 236
+eol:~$ 
+truth t=3.960000 i=0.16679 rpm=120.1420 ibus=0.09711 vterm=6.98704 vm=12.0000 load=0.000000 itrip=0
+eol:~$ 
+sync 237
+eol:~$ 
+truth t=3.970000 i=0.09319 rpm=120.1598 ibus=0.05247 vterm=6.74520 vm=12.0000 load=0.000000 itrip=0
+eol:~$ 
+sync 238
+eol:~$ 
+truth t=3.980000 i=0.16035 rpm=119.8293 ibus=0.09287 vterm=6.94980 vm=12.0000 load=0.000000 itrip=0
+eol:~$ 
+sync 239
+eol:~$ 
+truth t=3.990000 i=0.16361 rpm=119.9550 ibus=0.09500 vterm=6.96757 vm=12.0000 load=0.000000 itrip=0
+eol:~$ 
+sync 240
+eol:~$ 
+truth t=4.010000 i=0.14884 rpm=120.0660 ibus=0.08651 vterm=6.98189 vm=12.0000 load=0.000000 itrip=0
+eol:~$ 
+sync 241
+eol:~$ 
+truth t=4.020000 i=0.15993 rpm=119.7846 ibus=0.09261 vterm=6.94931 vm=12.0000 load=0.000000 itrip=0
+eol:~$ 
+sync 242
+eol:~$ 
+truth t=4.030000 i=0.16335 rpm=119.9125 ibus=0.09482 vterm=6.96612 vm=12.0000 load=0.000000 itrip=0
+eol:~$ 
+sync 243
+eol:~$ 
+truth t=4.040000 i=0.16598 rpm=120.0768 ibus=0.09654 vterm=6.97967 vm=12.0000 load=0.000000 itrip=0
+eol:~$ 
+sync 244
+eol:~$ 
+truth t=4.050000 i=0.09640 rpm=120.2151 ibus=0.05434 vterm=6.75162 vm=12.0000 load=0.000000 itrip=0
+eol:~$ 
+sync 245
+eol:~$ 
+ok
+eol:~$ 
+sync 246
+eol:~$ 
+truth t=4.360000 i=0.28542 rpm=115.3221 ibus=0.16751 vterm=7.04356 vm=12.0000 load=0.004000 itrip=0
+eol:~$ 
+sync 247
+eol:~$ 
+truth t=4.370000 i=0.41908 rpm=113.1023 ibus=0.25373 vterm=7.26552 vm=12.0000 load=0.004000 itrip=0
+eol:~$ 
+sync 248
+eol:~$ 
+truth t=4.390000 i=0.60263 rpm=113.0654 ibus=0.38912 vterm=7.74875 vm=12.0000 load=0.004000 itrip=0
+eol:~$ 
+sync 249
+eol:~$ 
+truth t=4.410000 i=0.58927 rpm=115.2049 ibus=0.38409 vterm=7.82162 vm=12.0000 load=0.004000 itrip=0
+eol:~$ 
+sync 250
+eol:~$ 
+truth t=4.430000 i=0.54707 rpm=116.9068 ibus=0.35564 vterm=7.80079 vm=12.0000 load=0.004000 itrip=0
+eol:~$ 
+sync 251
+eol:~$ 
+truth t=4.440000 i=0.56059 rpm=117.6118 ibus=0.36807 vterm=7.87890 vm=12.0000 load=0.004000 itrip=0
+eol:~$ 
+sync 252
+eol:~$ 
+truth t=4.450000 i=0.49776 rpm=118.0669 ibus=0.31923 vterm=7.69354 vm=12.0000 load=0.004000 itrip=0
+eol:~$ 
+sync 253
+eol:~$ 
+truth t=4.470000 i=0.51673 rpm=118.9840 ibus=0.33564 vterm=7.79209 vm=12.0000 load=0.004000 itrip=0
+eol:~$ 
+sync 254
+eol:~$ 
+truth t=4.490000 i=0.51026 rpm=119.3450 ibus=0.33350 vterm=7.84309 vm=12.0000 load=0.004000 itrip=0
+eol:~$ 
+sync 255
+eol:~$ 
+truth t=4.510000 i=0.53195 rpm=119.6198 ibus=0.34887 vterm=7.86774 vm=12.0000 load=0.004000 itrip=0
+eol:~$ 
+sync 256
+eol:~$ 
+truth t=4.530000 i=0.49876 rpm=119.5430 ibus=0.32695 vterm=7.86860 vm=12.0000 load=0.004000 itrip=0
+eol:~$ 
+sync 257
+eol:~$ 
+truth t=4.550000 i=0.50803 rpm=119.9158 ibus=0.33490 vterm=7.91310 vm=12.0000 load=0.004000 itrip=0
+eol:~$ 
+sync 258
+eol:~$ 
+truth t=4.570000 i=0.52090 rpm=119.6629 ibus=0.34241 vterm=7.88807 vm=12.0000 load=0.004000 itrip=0
+eol:~$ 
+sync 259
+eol:~$ 
+truth t=4.590000 i=0.52529 rpm=119.8974 ibus=0.34627 vterm=7.91039 vm=12.0000 load=0.004000 itrip=0
+eol:~$ 
+sync 260
+eol:~$ 
+truth t=4.610000 i=0.52868 rpm=120.2447 ibus=0.34974 vterm=7.93828 vm=12.0000 load=0.004000 itrip=0
+eol:~$ 
+sync 261
+eol:~$ 
+truth t=4.630000 i=0.52202 rpm=119.9188 ibus=0.34388 vterm=7.90496 vm=12.0000 load=0.004000 itrip=0
+eol:~$ 
+sync 262
+eol:~$ 
+truth t=4.650000 i=0.52838 rpm=120.2286 ibus=0.34950 vterm=7.93737 vm=12.0000 load=0.004000 itrip=0
+eol:~$ 
+sync 263
+eol:~$ 
+truth t=4.670000 i=0.52322 rpm=119.8275 ibus=0.34463 vterm=7.90408 vm=12.0000 load=0.004000 itrip=0
+eol:~$ 
+sync 264
+eol:~$ 
+truth t=4.700000 i=0.45410 rpm=120.1612 ibus=0.29110 vterm=7.68968 vm=12.0000 load=0.004000 itrip=0
+eol:~$ 
+sync 265
+eol:~$ 
+truth t=4.720000 i=0.52477 rpm=119.9546 ibus=0.34608 vterm=7.91377 vm=12.0000 load=0.004000 itrip=0
+eol:~$ 
+sync 266
+eol:~$ 
+truth t=4.740000 i=0.51304 rpm=120.1945 ibus=0.33947 vterm=7.94255 vm=12.0000 load=0.004000 itrip=0
+eol:~$ 
+sync 267
+eol:~$ 
+truth t=4.760000 i=0.52410 rpm=119.9272 ibus=0.34550 vterm=7.91077 vm=12.0000 load=0.004000 itrip=0
+eol:~$ 
+sync 268
+eol:~$ 
+truth t=4.780000 i=0.45368 rpm=120.0958 ibus=0.29069 vterm=7.68602 vm=12.0000 load=0.004000 itrip=0
+eol:~$ 
+sync 269
+eol:~$ 
+truth t=4.790000 i=0.52048 rpm=119.7528 ibus=0.34233 vterm=7.89273 vm=12.0000 load=0.004000 itrip=0
+eol:~$ 
+sync 270
+eol:~$ 
+truth t=4.800000 i=0.52422 rpm=119.8680 ibus=0.34547 vterm=7.90826 vm=12.0000 load=0.004000 itrip=0
+eol:~$ 
+sync 271
+eol:~$ 
+truth t=4.810000 i=0.52630 rpm=120.0228 ibus=0.34744 vterm=7.92199 vm=12.0000 load=0.004000 itrip=0
+eol:~$ 
+sync 272
+eol:~$ 
+truth t=4.820000 i=0.52837 rpm=120.2088 ibus=0.34942 vterm=7.93565 vm=12.0000 load=0.004000 itrip=0
+eol:~$ 
+sync 273
+eol:~$ 
+truth t=4.830000 i=0.50942 rpm=120.0297 ibus=0.33626 vterm=7.92333 vm=12.0000 load=0.004000 itrip=0
+eol:~$ 
+sync 274
+eol:~$ 
+truth t=4.840000 i=0.52300 rpm=119.8765 ibus=0.34449 vterm=7.90410 vm=12.0000 load=0.004000 itrip=0
+eol:~$ 
+sync 275
+eol:~$ 
+truth t=4.850000 i=0.52577 rpm=120.0179 ibus=0.34700 vterm=7.91982 vm=12.0000 load=0.004000 itrip=0
+eol:~$ 
+sync 276
+eol:~$ 
+truth t=4.860000 i=0.52826 rpm=120.1998 ibus=0.34928 vterm=7.93423 vm=12.0000 load=0.004000 itrip=0
+eol:~$ 
+sync 277
+eol:~$ 
+truth t=4.870000 i=0.45091 rpm=119.9464 ibus=0.28837 vterm=7.67157 vm=12.0000 load=0.004000 itrip=0
+eol:~$ 
+sync 278
+eol:~$ 
+truth t=4.880000 i=0.52313 rpm=119.8471 ibus=0.34450 vterm=7.90234 vm=12.0000 load=0.004000 itrip=0
+eol:~$ 
+sync 279
+eol:~$ 
+ok (coast)
+eol:~$ 
+sync 280
+eol:~$ 
+ok
+eol:~$ 
+sync 281
+eol:~$ 
+ok
+eol:~$ 
+sync 282
+eol:~$ 
+truth t=4.920000 i=0.00000 rpm=108.5640 ibus=0.00000 vterm=5.91785 vm=12.0000 load=0.000000 itrip=0
+eol:~$ 
+sync 283
+eol:~$ 
+truth t=4.930000 i=0.00000 rpm=106.4765 ibus=0.00000 vterm=5.80406 vm=12.0000 load=0.000000 itrip=0
+eol:~$ 
+sync 284
+eol:~$ 
+truth t=4.980000 i=0.00000 rpm=96.2980 ibus=0.00000 vterm=5.24923 vm=12.0000 load=0.000000 itrip=0
+eol:~$ 
+sync 285
+eol:~$ 
+truth t=5.050000 i=0.00000 rpm=82.7476 ibus=0.00000 vterm=4.51060 vm=12.0000 load=0.000000 itrip=0
+eol:~$ 
+sync 286
+eol:~$ 
+truth t=5.120000 i=0.00000 rpm=69.9710 ibus=0.00000 vterm=3.81415 vm=12.0000 load=0.000000 itrip=0
+eol:~$ 
+sync 287
+eol:~$ 
+truth t=5.170000 i=0.00000 rpm=61.2940 ibus=0.00000 vterm=3.34117 vm=12.0000 load=0.000000 itrip=0
+eol:~$ 
+sync 288
+eol:~$ 
+truth t=5.240000 i=0.00000 rpm=49.7425 ibus=0.00000 vterm=2.71149 vm=12.0000 load=0.000000 itrip=0
+eol:~$ 
+sync 289
+eol:~$ 
+ok
+eol:~$ 
+sync 290
+eol:~$ 
+armed 400 x 1
+eol:~$ 
+sync 291
+eol:~$ 
+ok
+eol:~$ 
+sync 292
+eol:~$ 
+busy 200/400
+eol:~$ 
+sync 293
+eol:~$ 
+cap_begin n=400 dec=1
+cap,52700,0,0,0.0000,0.0000,0.0000,0.0000,0.000,0.000,12.073,0.000,0.0000
+cap,52701,0,0,0.0000,0.0000,0.0000,0.0000,0.000,0.000,12.073,0.000,0.0000
+cap,52702,0,0,0.0000,0.0000,0.0008,0.0000,0.000,0.000,12.073,0.000,0.0000
+cap,52703,0,0,0.0000,0.0000,0.0008,0.0000,0.000,0.000,12.073,0.000,0.0000
+cap,52704,0,0,0.0000,0.0000,0.0000,0.0000,0.000,0.000,12.073,0.000,0.0000
+cap,52705,0,0,0.0000,0.0000,-0.0008,0.0000,0.000,0.000,12.073,0.000,0.0000
+cap,52706,0,0,0.0000,0.0000,0.0000,0.0000,0.000,0.000,12.073,0.000,0.0000
+cap,52707,0,0,0.0000,0.0000,0.0000,0.0000,0.000,0.000,12.073,0.000,0.0000
+cap,52708,0,0,0.0000,0.0000,0.0000,0.0000,0.000,0.000,12.073,0.000,0.0000
+cap,52709,0,0,0.0000,0.0000,0.0000,0.0000,0.000,0.000,12.073,0.000,0.0000
+cap,52710,0,0,0.0000,0.0000,-0.0008,0.0000,0.000,0.000,12.073,0.000,0.0000
+cap,52711,0,0,0.0000,0.0000,0.0000,0.0000,0.000,0.000,12.073,0.000,0.0000
+cap,52712,0,0,0.0000,0.0000,0.0008,0.0000,0.000,0.000,12.073,0.000,0.0000
+cap,52713,0,0,0.0000,0.0000,0.0000,0.0000,0.000,0.000,12.073,0.000,0.0000
+cap,52714,0,0,0.0000,0.0000,-0.0016,0.0000,0.000,0.000,12.073,0.000,0.0000
+cap,52715,0,0,0.0000,0.0000,-0.0016,0.0000,0.000,0.000,12.073,0.000,0.0000
+cap,52716,0,0,0.0000,0.0000,0.0000,0.0000,0.000,0.000,12.073,0.000,0.0000
+cap,52717,0,0,0.0000,0.0000,0.0000,0.0000,0.000,0.000,12.073,0.000,0.0000
+cap,52718,0,0,0.0000,0.0000,0.0000,0.0000,0.000,0.000,12.074,0.000,0.0000
+cap,52719,0,0,0.0000,0.0000,0.0008,0.0000,0.000,0.000,12.073,0.000,0.0000
+cap,52720,0,0,0.0000,0.0000,-0.0008,0.0000,0.000,0.000,12.073,0.000,0.0000
+cap,52721,0,0,0.0000,0.0000,0.0008,0.0000,0.000,0.000,12.074,0.000,0.0000
+cap,52722,0,0,0.0000,0.0000,-0.0008,0.0000,0.000,0.000,12.074,0.000,0.0000
+cap,52723,0,0,0.0000,0.0000,0.0008,0.0000,0.000,0.000,12.074,0.000,0.0000
+cap,52724,0,0,0.0000,0.0000,0.0008,0.0000,0.000,0.000,12.074,0.000,0.0000
+cap,52725,0,0,0.0000,0.0000,-0.0016,0.0000,0.000,0.000,12.074,0.000,0.0000
+cap,52726,0,0,0.0000,0.0000,0.0008,0.0000,0.000,0.000,12.074,0.000,0.0000
+cap,52727,0,0,0.0000,0.0000,-0.0008,0.0000,0.000,0.000,12.074,0.000,0.0000
+cap,52728,0,0,0.0000,0.0000,0.0000,0.0000,0.000,0.000,12.074,0.000,0.0000
+cap,52729,0,0,0.0000,0.0000,-0.0008,0.0000,0.000,0.000,12.074,0.000,0.0000
+cap,52730,0,0,0.0000,0.0000,0.0000,0.0000,0.000,0.000,12.073,0.000,0.0000
+cap,52731,0,0,0.0000,0.0000,0.0008,0.0000,0.000,0.000,12.073,0.000,0.0000
+cap,52732,0,0,0.0000,0.0000,0.0008,0.0000,0.000,0.000,12.073,0.000,0.0000
+cap,52733,0,0,0.0000,0.0000,0.0000,0.0000,0.000,0.000,12.073,0.000,0.0000
+cap,52734,0,0,0.0000,0.0000,0.0000,0.0000,0.000,0.000,12.074,0.000,0.0000
+cap,52735,0,0,0.0000,0.0000,0.0008,0.0000,0.000,0.000,12.074,0.000,0.0000
+cap,52736,0,0,0.0000,0.0000,0.0016,0.0000,0.000,0.000,12.073,0.000,0.0000
+cap,52737,0,0,0.0000,0.0000,0.0008,0.0000,0.000,0.000,12.074,0.000,0.0000
+cap,52738,0,0,0.0000,0.0000,0.0000,0.0000,0.000,0.000,12.073,0.000,0.0000
+cap,52739,0,0,0.0000,0.0000,0.0008,0.0000,0.000,0.000,12.073,0.000,0.0000
+cap,52740,0,0,0.0000,0.0000,0.0016,0.0000,0.000,0.000,12.073,0.000,0.0000
+cap,52741,0,0,0.0000,0.0000,0.0000,0.0000,0.000,0.000,12.074,0.000,0.0000
+cap,52742,0,0,0.0000,0.0000,0.0008,0.0000,0.000,0.000,12.073,0.000,0.0000
+cap,52743,0,0,0.0000,0.0000,0.0000,0.0000,0.000,0.000,12.074,0.000,0.0000
+cap,52744,0,0,0.0000,0.0000,0.0000,0.0000,0.000,0.000,12.074,0.000,0.0000
+cap,52745,0,0,0.0000,0.0000,-0.0008,0.0000,0.000,0.000,12.074,0.000,0.0000
+cap,52746,0,0,0.0000,0.0000,0.0008,0.0000,0.000,0.000,12.074,0.000,0.0000
+cap,52747,0,0,0.0000,0.0000,0.0016,0.0000,0.000,0.000,12.074,0.000,0.0000
+cap,52748,0,0,0.0000,0.0000,0.0000,0.0000,0.000,0.000,12.074,0.000,0.0000
+cap,52749,0,0,0.0000,0.0000,0.0000,0.0000,0.000,0.000,12.074,0.000,0.0000
+cap,52750,0,0,0.0000,0.0000,0.0000,0.0000,0.000,0.000,12.074,0.000,0.0000
+cap,52751,0,0,0.0000,0.0000,0.0016,0.0000,0.000,0.000,12.074,0.000,0.0000
+cap,52752,0,0,0.0000,0.0000,0.0000,0.0000,0.000,0.000,12.074,0.000,0.0000
+cap,52753,0,0,0.0000,0.0000,-0.0008,0.0000,0.000,0.000,12.074,0.000,0.0000
+cap,52754,0,0,0.0000,0.0000,0.0008,0.0000,0.000,0.000,12.074,0.000,0.0000
+cap,52755,0,0,0.0000,0.0000,0.0000,0.0000,0.000,0.000,12.074,0.000,0.0000
+cap,52756,0,0,0.0000,0.0000,-0.0016,0.0000,0.000,0.000,12.074,0.000,0.0000
+cap,52757,0,0,0.0000,0.0000,-0.0008,0.0000,0.000,0.000,12.075,0.000,0.0000
+cap,52758,0,0,0.0000,0.0000,-0.0008,0.0000,0.000,0.000,12.075,0.000,0.0000
+cap,52759,0,0,0.0000,0.0000,0.0008,0.0000,0.000,0.000,12.075,0.000,0.0000
+cap,52760,0,0,0.0000,0.0000,0.0008,0.0000,0.000,0.000,12.075,0.000,0.0000
+cap,52761,0,0,0.0000,0.0000,-0.0016,0.0000,0.000,0.000,12.075,0.000,0.0000
+cap,52762,0,0,0.0000,0.0000,-0.0024,0.0000,0.000,0.000,12.075,0.000,0.0000
+cap,52763,0,0,0.0000,0.0000,0.0000,0.0000,0.000,0.000,12.075,0.000,0.0000
+cap,52764,0,0,0.0000,0.0000,0.0000,0.0000,0.000,0.000,12.074,0.000,0.0000
+cap,52765,0,0,0.0000,0.0000,0.0000,0.0000,0.000,0.000,12.074,0.000,0.0000
+cap,52766,0,0,0.0000,0.0000,0.0000,0.0000,0.000,0.000,12.074,0.000,0.0000
+cap,52767,0,0,0.0000,0.0000,-0.0008,0.0000,0.000,0.000,12.074,0.000,0.0000
+cap,52768,0,0,0.0000,0.0000,0.0000,0.0000,0.000,0.000,12.074,0.000,0.0000
+cap,52769,0,0,0.0000,0.0000,-0.0008,0.0000,0.000,0.000,12.074,0.000,0.0000
+cap,52770,0,0,0.0000,0.0000,0.0016,0.0000,0.000,0.000,12.074,0.000,0.0000
+cap,52771,0,0,0.0000,0.0000,-0.0008,0.0000,0.000,0.000,12.074,0.000,0.0000
+cap,52772,0,0,0.0000,0.0000,-0.0008,0.0000,0.000,0.000,12.074,0.000,0.0000
+cap,52773,0,0,0.0000,0.0000,0.0008,0.0000,0.000,0.000,12.074,0.000,0.0000
+cap,52774,0,0,0.0000,0.0000,-0.0016,0.0000,0.000,0.000,12.074,0.000,0.0000
+cap,52775,0,0,0.0000,0.0000,0.0000,0.0000,0.000,0.000,12.074,0.000,0.0000
+cap,52776,0,0,0.0000,0.0000,0.0000,0.0000,0.000,0.000,12.075,0.000,0.0000
+cap,52777,0,0,0.0000,0.0000,0.0008,0.0000,0.000,0.000,12.075,0.000,0.0000
+cap,52778,0,0,0.0000,0.0000,-0.0008,0.0000,0.000,0.000,12.075,0.000,0.0000
+cap,52779,0,0,0.0000,0.0000,-0.0008,0.0000,0.000,0.000,12.074,0.000,0.0000
+cap,52780,0,0,0.0000,0.0000,0.0008,0.0000,0.000,0.000,12.074,0.000,0.0000
+cap,52781,0,0,0.0000,0.0000,0.0008,0.0000,0.000,0.000,12.074,0.000,0.0000
+cap,52782,0,0,0.0000,0.0000,0.0000,0.0000,0.000,0.000,12.074,0.000,0.0000
+cap,52783,0,0,0.0000,0.0000,-0.0008,0.0000,0.000,0.000,12.074,0.000,0.0000
+cap,52784,0,0,0.0000,0.0000,0.0000,0.0000,0.000,0.000,12.074,0.000,0.0000
+cap,52785,0,0,0.0000,0.0000,0.0000,0.0000,0.000,0.000,12.074,0.000,0.0000
+cap,52786,0,0,0.0000,0.0000,0.0000,0.0000,0.000,0.000,12.074,0.000,0.0000
+cap,52787,0,0,0.0000,0.0000,-0.0008,0.0000,0.000,0.000,12.074,0.000,0.0000
+cap,52788,0,0,0.0000,0.0000,0.0008,0.0000,0.000,0.000,12.074,0.000,0.0000
+cap,52789,0,0,0.0000,0.0000,0.0000,0.0000,0.000,0.000,12.074,0.000,0.0000
+cap,52790,0,0,0.0000,0.0000,-0.0024,0.0000,0.000,0.000,12.074,0.000,0.0000
+cap,52791,0,0,0.0000,0.0000,0.0008,0.0000,0.000,0.000,12.074,0.000,0.0000
+cap,52792,0,0,0.0000,0.0000,0.0000,0.0000,0.000,0.000,12.074,0.000,0.0000
+cap,52793,0,0,0.0000,0.0000,-0.0016,0.0000,0.000,0.000,12.073,0.000,0.0000
+cap,52794,0,0,0.0000,0.0000,0.0008,0.0000,0.000,0.000,12.073,0.000,0.0000
+cap,52795,0,0,0.0000,0.0000,-0.0008,0.0000,0.000,0.000,12.073,0.000,0.0000
+cap,52796,0,0,0.0000,0.0000,0.0000,0.0000,0.000,0.000,12.073,0.000,0.0000
+cap,52797,0,0,0.0000,0.0000,0.0000,0.0000,0.000,0.000,12.074,0.000,0.0000
+cap,52798,0,0,0.0000,0.0000,0.0000,0.0000,0.000,0.000,12.073,0.000,0.0000
+cap,52799,0,0,0.0000,0.0000,0.0008,0.0000,0.000,0.000,12.073,0.000,0.0000
+cap,52800,3,0,0.0000,0.0000,0.0000,0.6000,0.000,0.000,12.073,0.000,0.0000
+cap,52801,3,0,0.0000,0.3983,0.0290,0.6000,0.000,0.000,12.073,0.000,0.2325
+cap,52802,3,0,0.0000,0.7256,0.1910,0.6000,0.000,0.000,12.073,0.000,0.6402
+cap,52803,3,0,0.0000,1.0088,0.3892,0.6000,0.000,0.000,12.073,0.000,0.9819
+cap,52804,3,0,0.0000,1.2569,0.5778,0.6000,0.000,0.000,12.072,0.000,1.2682
+cap,52805,3,0,0.0000,1.4740,0.7454,0.6000,0.000,0.000,12.073,0.000,1.5081
+cap,52806,3,0,0.0000,1.5955,0.6874,0.6000,0.000,0.000,12.073,0.000,1.5933
+cap,52807,3,0,0.0000,1.6492,0.6165,0.6000,0.000,0.000,12.073,0.000,1.6024
+cap,52808,3,0,0.0000,1.6599,0.5512,0.6000,0.000,0.000,12.074,0.000,1.5872
+cap,52809,3,0,0.0000,1.6668,0.5593,0.6000,0.000,0.000,12.074,0.000,1.5963
+cap,52810,3,0,0.0000,1.6723,0.5698,0.6000,0.000,0.000,12.074,0.000,1.6053
+cap,52811,3,0,0.0000,1.6629,0.5375,0.6000,0.000,0.000,12.074,0.000,1.5900
+cap,52812,3,0,0.0000,1.6607,0.5569,0.6000,0.000,0.000,12.074,0.000,1.5992
+cap,52813,3,0,0.0000,1.6624,0.5730,0.6000,0.000,0.000,12.074,0.000,1.6081
+cap,52814,3,0,0.0000,1.6525,0.5464,0.6000,0.000,0.000,12.073,0.000,1.5930
+cap,52815,3,0,0.0000,1.6489,0.5617,0.6000,0.000,0.000,12.074,0.000,1.6019
+cap,52816,3,0,0.0000,1.6344,0.5319,0.6000,0.000,0.000,12.074,0.000,1.5868
+cap,52817,3,0,0.0000,1.6287,0.5504,0.6000,0.000,0.000,12.074,0.000,1.5957
+cap,52818,3,0,0.0000,1.6286,0.5673,0.6000,0.000,0.000,12.074,0.000,1.6048
+cap,52819,3,0,0.0000,1.6173,0.5399,0.6000,0.000,0.000,12.074,0.000,1.5896
+cap,52820,3,0,0.0000,1.6128,0.5553,0.6000,0.000,0.000,12.073,0.000,1.5987
+cap,52821,3,0,0.0000,1.6142,0.5746,0.6000,0.000,0.000,12.074,0.000,1.6077
+cap,52822,3,0,0.0000,1.6027,0.5432,0.6000,0.000,0.000,12.073,0.000,1.5924
+cap,52823,3,0,0.0000,1.5992,0.5617,0.6000,0.000,0.000,12.073,0.000,1.6015
+cap,52824,3,0,0.0000,1.5852,0.5327,0.6000,0.000,0.000,12.073,0.000,1.5862
+cap,52825,3,0,0.0000,1.5790,0.5480,0.6000,0.000,0.000,12.073,0.000,1.5953
+cap,52826,3,0,0.0000,1.5794,0.5673,0.6000,0.000,0.000,12.073,0.000,1.6042
+cap,52827,3,0,0.0000,1.5681,0.5383,0.6000,0.000,0.000,12.073,0.000,1.5891
+cap,52828,3,0,0.0000,1.5640,0.5545,0.6000,0.000,0.000,12.073,0.000,1.5981
+cap,52829,3,0,0.0000,1.5656,0.5730,0.6000,0.000,0.000,12.074,0.000,1.6072
+cap,52830,3,0,0.0000,1.5541,0.5408,0.6000,0.000,0.000,12.074,0.000,1.5918
+cap,52831,3,0,0.0000,1.5513,0.5609,0.6000,0.000,0.000,12.074,0.000,1.6009
+cap,52832,3,0,0.0000,1.5532,0.5778,0.6000,0.000,0.000,12.074,0.000,1.6099
+cap,52833,3,0,0.0000,1.5428,0.5480,0.6000,0.000,0.000,12.075,0.000,1.5947
+cap,52834,3,0,0.0000,1.5402,0.5665,0.6000,0.000,0.000,12.075,0.000,1.6037
+cap,52835,3,0,0.0000,1.5267,0.5367,0.6000,0.000,0.000,12.075,0.000,1.5885
+cap,52836,3,0,0.0000,1.5224,0.5561,0.6000,0.000,0.000,12.075,0.000,1.5976
+cap,52837,3,0,0.0000,1.5232,0.5722,0.6000,0.000,0.000,12.075,0.000,1.6066
+cap,52838,3,0,0.0000,1.5118,0.5416,0.6000,0.000,0.000,12.074,0.000,1.5913
+cap,52839,3,0,0.0000,1.5084,0.5593,0.6000,0.000,0.000,12.074,0.000,1.6003
+cap,52840,3,0,0.0000,1.5106,0.5778,0.6000,0.000,0.000,12.074,0.000,1.6094
+cap,52841,3,0,0.0000,1.4996,0.5456,0.6000,0.000,0.000,12.074,0.000,1.5941
+cap,52842,3,0,0.0000,1.4970,0.5649,0.6000,0.000,0.000,12.074,0.000,1.6032
+cap,52843,3,0,0.0000,1.4832,0.5335,0.6000,0.000,0.000,12.074,0.000,1.5879
+cap,52844,3,0,0.0000,1.4790,0.5536,0.6000,0.000,0.000,12.074,0.000,1.5971
+cap,52845,3,0,0.0000,1.4795,0.5682,0.6000,0.000,0.000,12.074,0.000,1.6059
+cap,52846,3,0,0.0000,1.4688,0.5399,0.6000,0.000,0.000,12.074,0.000,1.5907
+cap,52847,3,0,0.0000,1.4660,0.5577,0.6000,0.000,0.000,12.074,0.000,1.5998
+cap,52848,3,0,0.0000,1.4687,0.5762,0.6000,0.000,0.000,12.074,0.000,1.6089
+cap,52849,3,0,0.0000,1.4590,0.5464,0.6000,0.000,0.000,12.074,0.000,1.5936
+cap,52850,3,0,0.0000,1.4566,0.5633,0.6000,0.000,0.000,12.074,0.000,1.6026
+cap,52851,3,0,0.0000,1.4435,0.5335,0.6000,0.000,0.000,12.074,0.000,1.5874
+cap,52852,3,0,0.0000,1.4394,0.5520,0.6000,0.000,0.000,12.074,0.000,1.5965
+cap,52853,3,0,0.0000,1.4403,0.5673,0.6000,0.000,0.000,12.074,0.000,1.6054
+cap,52854,3,0,0.0000,1.4294,0.5375,0.6000,0.000,0.000,12.073,0.000,1.5901
+cap,52855,3,0,0.0000,1.4279,0.5593,0.6000,0.000,0.000,12.074,0.000,1.5993
+cap,52856,3,0,0.0000,1.4303,0.5738,0.6000,0.000,0.000,12.074,0.000,1.6082
+cap,52857,3,0,0.0000,1.4208,0.5448,0.6000,0.000,0.000,12.074,0.000,1.5930
+cap,52858,3,0,0.0000,1.4194,0.5641,0.6000,0.000,0.000,12.074,0.000,1.6020
+cap,52859,3,0,0.0000,1.4069,0.5335,0.6000,0.000,0.000,12.074,0.000,1.5868
+cap,52860,3,0,0.0000,1.4024,0.5496,0.6000,0.000,0.000,12.074,0.000,1.5958
+cap,52861,3,0,0.0000,1.4040,0.5673,0.6000,0.000,0.000,12.074,0.000,1.6049
+cap,52862,3,0,0.0000,1.3937,0.5375,0.6000,0.000,0.000,12.074,0.000,1.5896
+cap,52863,3,0,0.0000,1.3919,0.5569,0.6000,0.000,0.000,12.074,0.000,1.5987
+cap,52864,3,0,0.0000,1.3949,0.5738,0.6000,0.000,0.000,12.074,0.000,1.6077
+cap,52865,3,0,0.0000,1.3860,0.5448,0.6000,0.000,0.000,12.074,0.000,1.5925
+cap,52866,3,0,0.0000,1.3840,0.5609,0.6000,0.000,0.000,12.074,0.000,1.6015
+cap,52867,3,0,0.0000,1.3716,0.5319,0.6000,0.000,0.000,12.074,0.000,1.5862
+cap,52868,3,0,0.0000,1.3687,0.5488,0.6000,0.000,0.000,12.074,0.000,1.5953
+cap,52869,3,0,0.0000,1.3725,0.5657,0.6000,0.000,0.000,12.074,0.000,1.6042
+cap,52870,3,0,0.0000,1.3662,0.5391,0.6000,0.000,0.000,12.075,0.000,1.5891
+cap,52871,3,0,0.0000,1.3671,0.5545,0.6000,0.000,0.000,12.075,0.000,1.5981
+cap,52872,3,0,0.0000,1.3739,0.5730,0.6000,0.000,0.000,12.074,0.000,1.6072
+cap,52873,3,0,0.0000,1.3682,0.5424,0.6000,0.000,0.000,12.074,0.000,1.5918
+cap,52874,3,0,0.0000,1.3703,0.5601,0.6000,0.000,0.000,12.074,0.000,1.6009
+cap,52875,3,0,0.0000,1.3776,0.5778,0.6000,0.000,0.000,12.074,0.000,1.6099
+cap,52876,3,0,0.0000,1.3725,0.5480,0.6000,0.000,0.000,12.074,0.000,1.5947
+cap,52877,3,0,0.0000,1.3755,0.5673,0.6000,0.000,0.000,12.074,0.000,1.6037
+cap,52878,3,0,0.0000,1.3673,0.5367,0.6000,0.000,0.000,12.074,0.000,1.5885
+cap,52879,3,0,0.0000,1.3672,0.5528,0.6000,0.000,0.000,12.074,0.000,1.5976
+cap,52880,3,0,0.0000,1.3734,0.5714,0.6000,0.000,0.000,12.074,0.000,1.6066
+cap,52881,3,0,0.0000,1.3670,0.5399,0.6000,0.000,0.000,12.074,0.000,1.5913
+cap,52882,3,0,0.0000,1.3690,0.5585,0.6000,0.000,0.000,12.074,0.000,1.6003
+cap,52883,3,0,0.0000,1.3762,0.5762,0.6000,0.000,0.000,12.074,0.000,1.6094
+cap,52884,3,0,0.0000,1.3713,0.5472,0.6000,0.000,0.000,12.074,0.000,1.5941
+cap,52885,3,0,0.0000,1.3742,0.5657,0.6000,0.000,0.000,12.074,0.000,1.6032
+cap,52886,3,0,0.0000,1.3654,0.5335,0.6000,0.000,0.000,12.075,0.000,1.5879
+cap,52887,3,0,0.0000,1.3663,0.5536,0.6000,0.000,0.000,12.075,0.000,1.5971
+cap,52888,3,0,0.0000,1.3720,0.5690,0.6000,0.000,0.000,12.075,0.000,1.6059
+cap,52889,3,0,0.0000,1.3662,0.5399,0.6000,0.000,0.000,12.075,0.000,1.5907
+cap,52890,3,0,0.0000,1.3684,0.5585,0.6000,0.000,0.000,12.075,0.000,1.5998
+cap,52891,3,0,0.0000,1.3759,0.5762,0.6000,0.000,0.000,12.075,0.000,1.6089
+cap,52892,3,0,0.0000,1.3708,0.5464,0.6000,0.000,0.000,12.075,0.000,1.5936
+cap,52893,3,0,0.0000,1.3731,0.5633,0.6000,0.000,0.000,12.075,0.000,1.6026
+cap,52894,3,0,0.0000,1.3647,0.5335,0.6000,0.000,0.000,12.075,0.000,1.5874
+cap,52895,3,0,0.0000,1.3656,0.5528,0.6000,0.000,0.000,12.075,0.000,1.5965
+cap,52896,3,0,0.0000,1.3710,0.5673,0.6000,0.000,0.000,12.075,0.000,1.6054
+cap,52897,3,0,0.0000,1.3658,0.5408,0.6000,0.000,0.000,12.075,0.000,1.5901
+cap,52898,3,0,0.0000,1.3679,0.5577,0.6000,0.000,0.000,12.075,0.000,1.5993
+cap,52899,3,0,0.0000,1.3745,0.5730,0.6000,0.000,0.000,12.075,0.000,1.6082
+cap,52900,3,0,0.0000,1.3691,0.5440,0.6000,0.000,0.000,12.075,0.000,1.5930
+cap,52901,3,0,0.0000,1.3712,0.5609,0.6000,0.000,0.000,12.075,0.000,1.6020
+cap,52902,3,0,0.0000,1.3637,0.5343,0.6000,0.000,0.000,12.075,0.000,1.5868
+cap,52903,3,0,0.0000,1.3636,0.5488,0.6000,0.000,0.000,12.075,0.000,1.5958
+cap,52904,3,0,0.0000,1.3706,0.5698,0.6000,0.000,0.000,12.075,0.000,1.6049
+cap,52905,3,0,0.0000,1.3647,0.5383,0.6000,0.000,0.000,12.075,0.000,1.5896
+cap,52906,3,0,0.0000,1.3667,0.5561,0.6000,0.000,0.000,12.075,0.000,1.5987
+cap,52907,3,0,0.0000,1.3742,0.5746,0.6000,0.000,0.000,12.075,0.000,1.6077
+cap,52908,3,0,0.0000,1.3689,0.5440,0.6000,0.000,0.000,12.075,0.000,1.5925
+cap,52909,3,0,0.0000,1.3711,0.5609,0.6000,0.000,0.000,12.075,0.000,1.6015
+cap,52910,3,0,0.0000,1.3625,0.5311,0.6000,0.000,0.000,12.074,0.000,1.5862
+cap,52911,3,0,0.0000,1.3628,0.5488,0.6000,0.000,0.000,12.074,0.000,1.5953
+cap,52912,3,0,0.0000,1.3692,0.5673,0.6000,0.000,0.000,12.074,0.000,1.6042
+cap,52913,3,0,0.0000,1.3635,0.5375,0.6000,0.000,0.000,12.074,0.000,1.5891
+cap,52914,3,0,0.0000,1.3651,0.5536,0.6000,0.000,0.000,12.074,0.000,1.5981
+cap,52915,3,0,0.0000,1.3731,0.5746,0.6000,0.000,0.000,12.074,0.000,1.6072
+cap,52916,3,0,0.0000,1.3674,0.5416,0.6000,0.000,0.000,12.074,0.000,1.5918
+cap,52917,3,0,0.0000,1.3703,0.5617,0.6000,0.000,0.000,12.074,0.000,1.6009
+cap,52918,3,0,0.0000,1.3771,0.5762,0.6000,0.000,0.000,12.074,0.000,1.6099
+cap,52919,3,0,0.0000,1.3718,0.5472,0.6000,0.000,0.000,12.074,0.000,1.5947
+cap,52920,3,0,0.0000,1.3743,0.5649,0.6000,0.000,0.000,12.074,0.000,1.6037
+cap,52921,3,0,0.0000,1.3662,0.5359,0.6000,0.000,0.000,12.074,0.000,1.5885
+cap,52922,3,0,0.0000,1.3673,0.5553,0.6000,0.000,0.000,12.074,0.000,1.5976
+cap,52923,3,0,0.0000,1.3738,0.5722,0.6000,0.000,0.000,12.074,0.000,1.6066
+cap,52924,3,0,0.0000,1.3672,0.5399,0.6000,0.000,0.000,12.074,0.000,1.5913
+cap,52925,3,0,0.0000,1.3691,0.5585,0.6000,0.000,0.000,12.074,0.000,1.6003
+cap,52926,3,0,0.0000,1.3763,0.5762,0.6000,0.000,0.000,12.074,0.000,1.6094
+cap,52927,3,0,0.0000,1.3705,0.5448,0.6000,0.000,0.000,12.074,0.000,1.5941
+cap,52928,3,0,0.0000,1.3731,0.5641,0.6000,0.000,0.000,12.074,0.000,1.6032
+cap,52929,3,0,0.0000,1.3647,0.5335,0.6000,0.000,0.000,12.075,0.000,1.5879
+cap,52930,3,0,0.0000,1.3656,0.5528,0.6000,0.000,0.000,12.075,0.000,1.5971
+cap,52931,3,0,0.0000,1.3716,0.5690,0.6000,0.000,0.000,12.075,0.000,1.6059
+cap,52932,3,0,0.0000,1.3661,0.5408,0.6000,0.000,0.000,12.075,0.000,1.5907
+cap,52933,3,0,0.0000,1.3681,0.5577,0.6000,0.000,0.000,12.074,0.000,1.5998
+cap,52934,3,0,0.0000,1.3757,0.5762,0.6000,0.000,0.000,12.074,0.000,1.6089
+cap,52935,3,0,0.0000,1.3704,0.5456,0.6000,0.000,0.000,12.074,0.000,1.5936
+cap,52936,3,0,0.0000,1.3728,0.5633,0.6000,0.000,0.000,12.075,0.000,1.6026
+cap,52937,3,0,0.0000,1.3645,0.5335,0.6000,0.000,0.000,12.075,0.000,1.5874
+cap,52938,3,0,0.0000,1.3652,0.5520,0.6000,0.000,0.000,12.075,0.000,1.5965
+cap,52939,3,0,0.0000,1.3716,0.5698,0.6000,0.000,0.000,12.074,0.000,1.6054
+cap,52940,3,0,0.0000,1.3650,0.5375,0.6000,0.000,0.000,12.074,0.000,1.5901
+cap,52941,3,0,0.0000,1.3674,0.5577,0.6000,0.000,0.000,12.074,0.000,1.5993
+cap,52942,3,0,0.0000,1.3747,0.5746,0.6000,0.000,0.000,12.075,0.000,1.6082
+cap,52943,3,0,0.0000,1.3692,0.5440,0.6000,0.000,0.000,12.074,0.000,1.5930
+cap,52944,3,0,0.0000,1.3712,0.5609,0.6000,0.000,0.000,12.075,0.000,1.6020
+cap,52945,3,0,0.0000,1.3629,0.5319,0.6000,0.000,0.000,12.075,0.000,1.5868
+cap,52946,3,0,0.0000,1.3639,0.5512,0.6000,0.000,0.000,12.075,0.000,1.5958
+cap,52947,3,0,0.0000,1.3697,0.5665,0.6000,0.000,0.000,12.075,0.000,1.6049
+cap,52948,3,0,0.0000,1.3646,0.5399,0.6000,0.000,0.000,12.075,0.000,1.5896
+cap,52949,3,0,0.0000,1.3664,0.5553,0.6000,0.000,0.000,12.075,0.000,1.5987
+cap,52950,3,0,0.0000,1.3737,0.5738,0.6000,0.000,0.000,12.075,0.000,1.6077
+cap,52951,3,0,0.0000,1.3686,0.5440,0.6000,0.000,0.000,12.075,0.000,1.5925
+cap,52952,3,0,0.0000,1.3714,0.5625,0.6000,0.000,0.000,12.075,0.000,1.6015
+cap,52953,3,0,0.0000,1.3628,0.5311,0.6000,0.000,0.000,12.076,0.000,1.5862
+cap,52954,3,0,0.0000,1.3633,0.5496,0.6000,0.000,0.000,12.075,0.000,1.5953
+cap,52955,3,0,0.0000,1.3693,0.5665,0.6000,0.000,0.000,12.075,0.000,1.6042
+cap,52956,3,0,0.0000,1.3636,0.5375,0.6000,0.000,0.000,12.076,0.000,1.5891
+cap,52957,3,0,0.0000,1.3652,0.5536,0.6000,0.000,0.000,12.075,0.000,1.5981
+cap,52958,3,0,0.0000,1.3730,0.5738,0.6000,0.000,0.000,12.075,0.000,1.6072
+cap,52959,3,0,0.0000,1.3679,0.5432,0.6000,0.000,0.000,12.075,0.000,1.5918
+cap,52960,3,0,0.0000,1.3704,0.5609,0.6000,0.000,0.000,12.075,0.000,1.6009
+cap,52961,3,0,0.0000,1.3774,0.5770,0.6000,0.000,0.000,12.075,0.000,1.6099
+cap,52962,3,0,0.0000,1.3726,0.5488,0.6000,0.000,0.000,12.075,0.000,1.5947
+cap,52963,3,0,0.0000,1.3756,0.5673,0.6000,0.000,0.000,12.075,0.000,1.6037
+cap,52964,3,0,0.0000,1.3671,0.5359,0.6000,0.000,0.000,12.075,0.000,1.5885
+cap,52965,3,0,0.0000,1.3677,0.5545,0.6000,0.000,0.000,12.074,0.000,1.5976
+cap,52966,3,0,0.0000,1.3735,0.5706,0.6000,0.000,0.000,12.074,0.000,1.6066
+cap,52967,3,0,0.0000,1.3676,0.5416,0.6000,0.000,0.000,12.074,0.000,1.5913
+cap,52968,3,0,0.0000,1.3694,0.5585,0.6000,0.000,0.000,12.074,0.000,1.6003
+cap,52969,3,0,0.0000,1.3770,0.5778,0.6000,0.000,0.000,12.074,0.000,1.6094
+cap,52970,3,0,0.0000,1.3721,0.5480,0.6000,0.000,0.000,12.074,0.000,1.5941
+cap,52971,3,0,0.0000,1.3744,0.5649,0.6000,0.000,0.000,12.074,0.000,1.6032
+cap,52972,3,0,0.0000,1.3660,0.5351,0.6000,0.000,0.000,12.073,0.000,1.5879
+cap,52973,3,0,0.0000,1.3664,0.5528,0.6000,0.000,0.000,12.074,0.000,1.5971
+cap,52974,3,0,0.0000,1.3718,0.5682,0.6000,0.000,0.000,12.074,0.000,1.6059
+cap,52975,3,0,0.0000,1.3662,0.5408,0.6000,0.000,0.000,12.074,0.000,1.5907
+cap,52976,3,0,0.0000,1.3682,0.5577,0.6000,0.000,0.000,12.074,0.000,1.5998
+cap,52977,3,0,0.0000,1.3751,0.5746,0.6000,0.000,0.000,12.074,0.000,1.6089
+cap,52978,3,0,0.0000,1.3700,0.5456,0.6000,0.000,0.000,12.074,0.000,1.5936
+cap,52979,3,0,0.0000,1.3720,0.5617,0.6000,0.000,0.000,12.074,0.000,1.6026
+cap,52980,3,0,0.0000,1.3642,0.5343,0.6000,0.000,0.000,12.074,0.000,1.5874
+cap,52981,3,0,0.0000,1.3650,0.5520,0.6000,0.000,0.000,12.074,0.000,1.5965
+cap,52982,3,0,0.0000,1.3712,0.5690,0.6000,0.000,0.000,12.075,0.000,1.6054
+cap,52983,3,0,0.0000,1.3651,0.5383,0.6000,0.000,0.000,12.074,0.000,1.5901
+cap,52984,3,0,0.0000,1.3674,0.5577,0.6000,0.000,0.000,12.074,0.000,1.5993
+cap,52985,3,0,0.0000,1.3744,0.5738,0.6000,0.000,0.000,12.074,0.000,1.6082
+cap,52986,3,0,0.0000,1.3693,0.5448,0.6000,0.000,0.000,12.074,0.000,1.5930
+cap,52987,3,0,0.0000,1.3713,0.5609,0.6000,0.000,0.000,12.074,0.000,1.6020
+cap,52988,3,0,0.0000,1.3635,0.5335,0.6000,0.000,0.000,12.074,0.000,1.5868
+cap,52989,3,0,0.0000,1.3640,0.5504,0.6000,0.000,0.000,12.074,0.000,1.5958
+cap,52990,3,0,0.0000,1.3705,0.5690,0.6000,0.000,0.000,12.074,0.000,1.6049
+cap,52991,3,0,0.0000,1.3643,0.5375,0.6000,0.000,0.000,12.074,0.000,1.5896
+cap,52992,3,0,0.0000,1.3667,0.5569,0.6000,0.000,0.000,12.074,0.000,1.5987
+cap,52993,3,0,0.0000,1.3739,0.5738,0.6000,0.000,0.000,12.074,0.000,1.6077
+cap,52994,3,0,0.0000,1.3687,0.5440,0.6000,0.000,0.000,12.074,0.000,1.5925
+cap,52995,3,0,0.0000,1.3712,0.5617,0.6000,0.000,0.000,12.075,0.000,1.6015
+cap,52996,3,0,0.0000,1.3624,0.5303,0.6000,0.000,0.000,12.074,0.000,1.5862
+cap,52997,3,0,0.0000,1.3627,0.5488,0.6000,0.000,0.000,12.074,0.000,1.5953
+cap,52998,3,0,0.0000,1.3686,0.5657,0.6000,0.000,0.000,12.074,0.000,1.6042
+cap,52999,3,0,0.0000,1.3631,0.5375,0.6000,0.000,0.000,12.074,0.000,1.5891
+cap,53000,3,0,0.0000,1.3648,0.5536,0.6000,0.000,0.000,12.074,0.000,1.5981
+cap,53001,3,0,0.0000,1.3727,0.5738,0.6000,0.000,0.000,12.074,0.000,1.6072
+cap,53002,3,0,0.0000,1.3676,0.5432,0.6000,0.000,0.000,12.074,0.000,1.5918
+cap,53003,3,0,0.0000,1.3697,0.5593,0.6000,0.000,0.000,12.075,0.000,1.6009
+cap,53004,3,0,0.0000,1.3772,0.5778,0.6000,0.000,0.000,12.075,0.000,1.6099
+cap,53005,3,0,0.0000,1.3723,0.5480,0.6000,0.000,0.000,12.075,0.000,1.5947
+cap,53006,3,0,0.0000,1.3749,0.5657,0.6000,0.000,0.000,12.075,0.000,1.6037
+cap,53007,3,0,0.0000,1.3669,0.5367,0.6000,0.000,0.000,12.075,0.000,1.5885
+cap,53008,3,0,0.0000,1.3681,0.5561,0.6000,0.000,0.000,12.075,0.000,1.5976
+cap,53009,3,0,0.0000,1.3740,0.5714,0.6000,0.000,0.000,12.075,0.000,1.6066
+cap,53010,3,0,0.0000,1.3685,0.5432,0.6000,0.000,0.000,12.075,0.000,1.5913
+cap,53011,3,0,0.0000,1.3700,0.5585,0.6000,0.000,0.000,12.075,0.000,1.6003
+cap,53012,3,0,0.0000,1.3774,0.5778,0.6000,0.000,0.000,12.075,0.000,1.6094
+cap,53013,3,0,0.0000,1.3723,0.5480,0.6000,0.000,0.000,12.074,0.000,1.5941
+cap,53014,3,0,0.0000,1.3743,0.5641,0.6000,0.000,0.000,12.074,0.000,1.6032
+cap,53015,3,0,0.0000,1.3660,0.5351,0.6000,0.000,0.000,12.074,0.000,1.5879
+cap,53016,3,0,0.0000,1.3664,0.5528,0.6000,0.000,0.000,12.074,0.000,1.5971
+cap,53017,3,0,0.0000,1.3726,0.5706,0.6000,0.000,0.000,12.074,0.000,1.6059
+cap,53018,3,0,0.0000,1.3668,0.5408,0.6000,0.000,0.000,12.074,0.000,1.5907
+cap,53019,3,0,0.0000,1.3691,0.5593,0.6000,0.000,0.000,12.074,0.000,1.5998
+cap,53020,3,0,0.0000,1.3760,0.5754,0.6000,0.000,0.000,12.074,0.000,1.6089
+cap,53021,3,0,0.0000,1.3709,0.5464,0.6000,0.000,0.000,12.074,0.000,1.5936
+cap,53022,3,0,0.0000,1.3734,0.5641,0.6000,0.000,0.000,12.074,0.000,1.6026
+cap,53023,3,0,0.0000,1.3654,0.5351,0.6000,0.000,0.000,12.074,0.000,1.5874
+cap,53024,3,0,0.0000,1.3660,0.5528,0.6000,0.000,0.000,12.074,0.000,1.5965
+cap,53025,3,0,0.0000,1.3716,0.5682,0.6000,0.000,0.000,12.074,0.000,1.6054
+cap,53026,3,0,0.0000,1.3647,0.5367,0.6000,0.000,0.000,12.074,0.000,1.5901
+cap,53027,3,0,0.0000,1.3672,0.5577,0.6000,0.000,0.000,12.074,0.000,1.5993
+cap,53028,3,0,0.0000,1.3745,0.5746,0.6000,0.000,0.000,12.074,0.000,1.6082
+cap,53029,3,0,0.0000,1.3694,0.5448,0.6000,0.000,0.000,12.075,0.000,1.5930
+cap,53030,3,0,0.0000,1.3716,0.5617,0.6000,0.000,0.000,12.075,0.000,1.6020
+cap,53031,3,0,0.0000,1.3634,0.5327,0.6000,0.000,0.000,12.074,0.000,1.5868
+cap,53032,3,0,0.0000,1.3640,0.5504,0.6000,0.000,0.000,12.074,0.000,1.5958
+cap,53033,3,0,0.0000,1.3702,0.5682,0.6000,0.000,0.000,12.075,0.000,1.6049
+cap,53034,3,0,0.0000,1.3645,0.5383,0.6000,0.000,0.000,12.075,0.000,1.5896
+cap,53035,3,0,0.0000,1.3666,0.5561,0.6000,0.000,0.000,12.075,0.000,1.5987
+cap,53036,3,0,0.0000,1.3741,0.5746,0.6000,0.000,0.000,12.075,0.000,1.6077
+cap,53037,3,0,0.0000,1.3686,0.5432,0.6000,0.000,0.000,12.075,0.000,1.5925
+cap,53038,3,0,0.0000,1.3711,0.5617,0.6000,0.000,0.000,12.075,0.000,1.6015
+cap,53039,3,0,0.0000,1.3631,0.5327,0.6000,0.000,0.000,12.075,0.000,1.5862
+cap,53040,3,0,0.0000,1.3635,0.5496,0.6000,0.000,0.000,12.075,0.000,1.5953
+cap,53041,3,0,0.0000,1.3694,0.5665,0.6000,0.000,0.000,12.075,0.000,1.6042
+cap,53042,3,0,0.0000,1.3637,0.5375,0.6000,0.000,0.000,12.075,0.000,1.5891
+cap,53043,3,0,0.0000,1.3660,0.5561,0.6000,0.000,0.000,12.075,0.000,1.5981
+cap,53044,3,0,0.0000,1.3732,0.5730,0.6000,0.000,0.000,12.075,0.000,1.6072
+cap,53045,3,0,0.0000,1.3675,0.5416,0.6000,0.000,0.000,12.075,0.000,1.5918
+cap,53046,3,0,0.0000,1.3693,0.5585,0.6000,0.000,0.000,12.075,0.000,1.6009
+cap,53047,3,0,0.0000,1.3767,0.5770,0.6000,0.000,0.000,12.074,0.000,1.6099
+cap,53048,3,0,0.0000,1.3724,0.5496,0.6000,0.000,0.000,12.074,0.000,1.5947
+cap,53049,3,0,0.0000,1.3755,0.5673,0.6000,0.000,0.000,12.074,0.000,1.6037
+cap,53050,3,0,0.0000,1.3667,0.5351,0.6000,0.000,0.000,12.074,0.000,1.5885
+cap,53051,3,0,0.0000,1.3674,0.5545,0.6000,0.000,0.000,12.074,0.000,1.5976
+cap,53052,3,0,0.0000,1.3738,0.5722,0.6000,0.000,0.000,12.074,0.000,1.6066
+cap,53053,3,0,0.0000,1.3678,0.5416,0.6000,0.000,0.000,12.074,0.000,1.5913
+cap,53054,3,0,0.0000,1.3700,0.5601,0.6000,0.000,0.000,12.074,0.000,1.6003
+cap,53055,3,0,0.0000,1.3772,0.5770,0.6000,0.000,0.000,12.074,0.000,1.6094
+cap,53056,3,0,0.0000,1.3716,0.5464,0.6000,0.000,0.000,12.074,0.000,1.5941
+cap,53057,3,0,0.0000,1.3739,0.5641,0.6000,0.000,0.000,12.074,0.000,1.6032
+cap,53058,3,0,0.0000,1.3654,0.5343,0.6000,0.000,0.000,12.074,0.000,1.5879
+cap,53059,3,0,0.0000,1.3658,0.5520,0.6000,0.000,0.000,12.074,0.000,1.5971
+cap,53060,3,0,0.0000,1.3717,0.5690,0.6000,0.000,0.000,12.074,0.000,1.6059
+cap,53061,3,0,0.0000,1.3662,0.5408,0.6000,0.000,0.000,12.074,0.000,1.5907
+cap,53062,3,0,0.0000,1.3684,0.5585,0.6000,0.000,0.000,12.074,0.000,1.5998
+cap,53063,3,0,0.0000,1.3761,0.5770,0.6000,0.000,0.000,12.074,0.000,1.6089
+cap,53064,3,0,0.0000,1.3704,0.5448,0.6000,0.000,0.000,12.074,0.000,1.5936
+cap,53065,3,0,0.0000,1.3730,0.5641,0.6000,0.000,0.000,12.074,0.000,1.6026
+cap,53066,3,0,0.0000,1.3646,0.5335,0.6000,0.000,0.000,12.073,0.000,1.5874
+cap,53067,3,0,0.0000,1.3649,0.5512,0.6000,0.000,0.000,12.074,0.000,1.5965
+cap,53068,3,0,0.0000,1.3709,0.5682,0.6000,0.000,0.000,12.074,0.000,1.6054
+cap,53069,3,0,0.0000,1.3646,0.5375,0.6000,0.000,0.000,12.074,0.000,1.5901
+cap,53070,3,0,0.0000,1.3671,0.5577,0.6000,0.000,0.000,12.074,0.000,1.5993
+cap,53071,3,0,0.0000,1.3742,0.5738,0.6000,0.000,0.000,12.074,0.000,1.6082
+cap,53072,3,0,0.0000,1.3694,0.5456,0.6000,0.000,0.000,12.074,0.000,1.5930
+cap,53073,3,0,0.0000,1.3716,0.5617,0.6000,0.000,0.000,12.073,0.000,1.6020
+cap,53074,3,0,0.0000,1.3637,0.5335,0.6000,0.000,0.000,12.073,0.000,1.5868
+cap,53075,3,0,0.0000,1.3643,0.5512,0.6000,0.000,0.000,12.074,0.000,1.5958
+cap,53076,3,0,0.0000,1.3705,0.5682,0.6000,0.000,0.000,12.074,0.000,1.6049
+cap,53077,3,0,0.0000,1.3651,0.5399,0.6000,0.000,0.000,12.073,0.000,1.5896
+cap,53078,3,0,0.0000,1.3672,0.5569,0.6000,0.000,0.000,12.073,0.000,1.5987
+cap,53079,3,0,0.0000,1.3739,0.5730,0.6000,0.000,0.000,12.073,0.000,1.6077
+cap,53080,3,0,0.0000,1.3689,0.5448,0.6000,0.000,0.000,12.073,0.000,1.5925
+cap,53081,3,0,0.0000,1.3713,0.5617,0.6000,0.000,0.000,12.073,0.000,1.6015
+cap,53082,3,0,0.0000,1.3632,0.5327,0.6000,0.000,0.000,12.074,0.000,1.5862
+cap,53083,3,0,0.0000,1.3627,0.5472,0.6000,0.000,0.000,12.073,0.000,1.5953
+cap,53084,3,0,0.0000,1.3688,0.5665,0.6000,0.000,0.000,12.074,0.000,1.6042
+cap,53085,3,0,0.0000,1.3630,0.5367,0.6000,0.000,0.000,12.073,0.000,1.5891
+cap,53086,3,0,0.0000,1.3650,0.5545,0.6000,0.000,0.000,12.074,0.000,1.5981
+cap,53087,3,0,0.0000,1.3728,0.5738,0.6000,0.000,0.000,12.074,0.000,1.6072
+cap,53088,3,0,0.0000,1.3672,0.5416,0.6000,0.000,0.000,12.074,0.000,1.5918
+cap,53089,3,0,0.0000,1.3693,0.5593,0.6000,0.000,0.000,12.074,0.000,1.6009
+cap,53090,3,0,0.0000,1.3767,0.5770,0.6000,0.000,0.000,12.074,0.000,1.6099
+cap,53091,3,0,0.0000,1.3716,0.5472,0.6000,0.000,0.000,12.074,0.000,1.5947
+cap,53092,3,0,0.0000,1.3747,0.5665,0.6000,0.000,0.000,12.074,0.000,1.6037
+cap,53093,3,0,0.0000,1.3665,0.5359,0.6000,0.000,0.000,12.074,0.000,1.5885
+cap,53094,3,0,0.0000,1.3675,0.5553,0.6000,0.000,0.000,12.074,0.000,1.5976
+cap,53095,3,0,0.0000,1.3736,0.5714,0.6000,0.000,0.000,12.074,0.000,1.6066
+cap,53096,3,0,0.0000,1.3672,0.5399,0.6000,0.000,0.000,12.074,0.000,1.5913
+cap,53097,3,0,0.0000,1.3693,0.5593,0.6000,0.000,0.000,12.074,0.000,1.6003
+cap,53098,3,0,0.0000,1.3770,0.5778,0.6000,0.000,0.000,12.074,0.000,1.6094
+cap,53099,3,0,0.0000,1.3718,0.5472,0.6000,0.000,0.000,12.074,0.000,1.5941
+cap_end
+eol:~$ 
+sync 294
+eol:~$ 
+ok (coast)
+eol:~$ 
+sync 295
+eol:~$ 
+ok
+eol:~$ 
+sync 296
+eol:~$ 
+ok
+eol:~$ 
+sync 297
+eol:~$ 
+truth t=5.380000 i=0.00000 rpm=0.0000 ibus=0.00000 vterm=0.00000 vm=12.0000 load=0.000000 itrip=0
+eol:~$ 
+sync 298
+eol:~$ 
+truth t=5.390000 i=0.00000 rpm=0.0000 ibus=0.00000 vterm=0.00000 vm=12.0000 load=0.000000 itrip=0
+eol:~$ 
+sync 299
+eol:~$ 
+truth t=5.410000 i=0.00000 rpm=0.0000 ibus=0.00000 vterm=0.00000 vm=12.0000 load=0.000000 itrip=0
+eol:~$ 
+sync 300
+eol:~$ 
+faults cleared
+eol:~$ 
+sync 301
+eol:~$ 
