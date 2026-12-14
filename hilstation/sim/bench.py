@@ -47,11 +47,12 @@ DEFAULT_NOISE = {
 class SimulatedBench:
     def __init__(self, instruments: dict, dut_exe: str | Path, can_if: str | None,
                  unit_params: dict | None = None, noise: dict | None = None,
-                 seed: int | None = None) -> None:
+                 seed: int | None = None, dut_args: list[str] | None = None) -> None:
         self.inst = instruments
         self.dut_exe = str(dut_exe)
         self.can_if = can_if
         self.unit_params = dict(unit_params or {})
+        self.dut_args = list(dut_args or [])
         self.noise = {**DEFAULT_NOISE, **(noise or {})}
         self.rng = random.Random(seed)
         self.dut: MotorControllerDut | None = None
@@ -62,7 +63,8 @@ class SimulatedBench:
     def on_supply_output(self, on: bool, volts: float) -> MotorControllerDut | None:
         if on and self.dut is None:
             self.dut = MotorControllerDut.launch_native_sim(
-                self.dut_exe, can_if=self.can_if, vm=volts, params=self.unit_params
+                self.dut_exe, can_if=self.can_if, vm=volts, params=self.unit_params,
+                extra_args=self.dut_args,
             )
         elif not on and self.dut is not None:
             self.dut.close()

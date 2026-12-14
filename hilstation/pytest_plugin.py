@@ -311,8 +311,10 @@ def sequence(request) -> SequenceState:
 
 @pytest.fixture(scope="session")
 def station(sequence):
+    # the simulated unit reports the station's serial number in UDS DID 0xF18C
     st = Station(sequence.station_cfg, unit_params=sequence.unit_params,
-                 noise_seed=sequence.noise_seed)
+                 noise_seed=sequence.noise_seed,
+                 dut_args=[f"-uds_serial={sequence.run.serial}"])
     st.open()
     sequence.run.info["instruments"] = dict(st.identities)
     try:

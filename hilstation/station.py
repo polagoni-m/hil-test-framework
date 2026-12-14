@@ -83,8 +83,9 @@ class StationConfig:
 
 class Station:
     def __init__(self, cfg: StationConfig, unit_params: dict | None = None,
-                 noise_seed: int | None = None) -> None:
+                 noise_seed: int | None = None, dut_args: list[str] | None = None) -> None:
         self.cfg = cfg
+        self.dut_args = list(dut_args or [])
         self.unit_params = unit_params or {}
         self.noise_seed = noise_seed
         self.rm = None
@@ -112,7 +113,8 @@ class Station:
                     f"DUT image {self.cfg.dut_exe} not found (run firmware/build_dut.sh)"
                 )
             self.bench = SimulatedBench(insts, self.cfg.dut_exe, self.cfg.can_interface,
-                                        self.unit_params, self.cfg.noise, self.noise_seed)
+                                        self.unit_params, self.cfg.noise, self.noise_seed,
+                                        dut_args=self.dut_args)
         return self
 
     def close(self) -> None:

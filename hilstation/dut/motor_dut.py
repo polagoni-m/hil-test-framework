@@ -115,8 +115,13 @@ class MotorControllerDut:
     @classmethod
     def launch_native_sim(cls, exe: str | Path, can_if: str | None = None,
                           vm: float | None = None, params: dict | None = None,
-                          extra_args: list[str] | None = None) -> "MotorControllerDut":
+                          extra_args: list[str] | None = None,
+                          flash_in_ram: bool = True) -> "MotorControllerDut":
         argv = [str(exe), "-uart_stdinout"]
+        if flash_in_ram:
+            # the firmware's flash simulator (UDS slot 2) otherwise maps
+            # ./flash.bin, which parallel stations would share
+            argv.append("-flash_in_ram")
         if can_if:
             argv.append(f"-can-if={can_if}")
         if vm is not None:
@@ -187,6 +192,24 @@ class MotorControllerDut:
         if len(nums) != len(keys):
             raise DutError(f"unexpected 'motor can' output: {line!r}")
         return dict(zip(keys, nums))
+
+    def uds_status(self) -> dict:
+        """Parse ``motor uds``: diagnostic session and server counters."""
+        text = self.cmd("motor uds").text
+        m = re.search(r"session 0x([0-9a-fA-F]+), (locked|unlocked), slot2 state (\d+) len (\d+) "
+                      r"crc 0x([0-9a-fA-F]+), BS (\d+) STmin 0x([0-9a-fA-F]+)", text)
+        n = re.search(r"req (\d+), pos (\d+), neg (\d+), pending (\d+), s3 timeouts (\d+), "
+                      r"isotp err rx (\d+) tx (\d+)", text)
+        if not m or not n:
+            raise DutError(f"unexpected 'motor uds' output: {text!r}")
+        return {
+            "session": int(m.group(1), 16), "unlocked": m.group(2) == "unlocked",
+            "slot_state": int(m.group(3)), "slot_len": int(m.group(4)),
+            "slot_crc": int(m.group(5), 16), "bs": int(m.group(6)),
+            "stmin": int(m.group(7), 16),
+            **dict(zip(("req", "pos", "neg", "pending", "s3_timeouts", "isotp_rx_err",
+                        "isotp_tx_err"), (int(g) for g in n.groups()))),
+        }
 
     # -- fixture (native_sim only) --------------------------------------
     def _need_fixture(self) -> None:
