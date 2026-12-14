@@ -1,0 +1,26 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/mayank/ws/hil-uds/.venv/bin/python
+station EOL-SIM-01  serial MC-UDS-0001  run EOLSIM01-20261214T040551-9e59405a
+limits /home/mayank/ws/hil-uds/config/limits/motor_controller_uds.yaml (part MC-DRV8871-G474 rev A)
+rootdir: /home/mayank/ws/hil-uds
+configfile: pyproject.toml
+collecting ... collected 14 items
+
+uds_tests/test_uds_sequence.py::test_power_on PASSED                     [  7%]
+uds_tests/test_uds_sequence.py::test_identity PASSED                     [ 14%]
+uds_tests/test_uds_sequence.py::test_response_time PASSED                [ 21%]
+uds_tests/test_uds_sequence.py::test_session_control PASSED              [ 28%]
+uds_tests/test_uds_sequence.py::test_read_all_dids PASSED                [ 35%]
+uds_tests/test_uds_sequence.py::test_s3_session_timeout PASSED           [ 42%]
+uds_tests/test_uds_sequence.py::test_security_access PASSED              [ 50%]
+uds_tests/test_uds_sequence.py::test_calibration_write PASSED            [ 57%]
+uds_tests/test_uds_sequence.py::test_routines PASSED                     [ 64%]
+uds_tests/test_uds_sequence.py::test_programming_session_inhibits_motion PASSED [ 71%]
+uds_tests/test_uds_sequence.py::test_download_sequence_errors PASSED     [ 78%]
+uds_tests/test_uds_sequence.py::test_download_64k_image PASSED           [ 85%]
+uds_tests/test_uds_sequence.py::test_corrupted_image_rejected PASSED     [ 92%]
+uds_tests/test_uds_sequence.py::test_ecu_reset PASSED                    [100%]
+=== UNIT MC-UDS-0001: PASS  (run EOLSIM01-20261214T040551-9e59405a, 45.3 s) ====
+report: out/uds_eval/reports/MC-UDS-0001_EOLSIM01-20261214T040551-9e59405a.html
+
+============================= 14 passed in 45.33s ==============================

@@ -1,0 +1,12 @@
+{
+ "size_bytes": 65536,
+ "blocks": 17,
+ "block_len": 4000,
+ "erase_s": 0.416,
+ "erase_0x78": 1,
+ "transfer_s": 1.7954,
+ "transfer_dut_s": 1.22,
+ "throughput_kib_s": 35.65,
+ "exit_0x78": 1,
+ "crc32": "0x490F3EA2"
+}

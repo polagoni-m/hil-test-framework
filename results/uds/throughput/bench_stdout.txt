@@ -1,0 +1,28 @@
+BS  0 STmin 0 ms   64 KiB  rep 1: 0.174 s (367.0 KiB/s), DUT 0.120 s, erase 0.404 s, CRC ok
+BS  0 STmin 0 ms   64 KiB  rep 2: 0.180 s (355.0 KiB/s), DUT 0.120 s, erase 0.400 s, CRC ok
+BS  0 STmin 0 ms   64 KiB  rep 3: 0.200 s (319.4 KiB/s), DUT 0.140 s, erase 0.430 s, CRC ok
+BS  0 STmin 0 ms  256 KiB  rep 1: FAILED TransferData 34 failed: no response within P2 (server ISO-TP rx errors +1)
+BS  0 STmin 0 ms  256 KiB  rep 2: 0.698 s (366.6 KiB/s), DUT 0.460 s, erase 1.704 s, CRC ok
+BS  0 STmin 0 ms  256 KiB  rep 3: 0.702 s (364.4 KiB/s), DUT 0.460 s, erase 1.677 s, CRC ok
+BS  8 STmin 0 ms   64 KiB  rep 1: 1.777 s (36.0 KiB/s), DUT 1.220 s, erase 0.417 s, CRC ok
+BS  8 STmin 0 ms   64 KiB  rep 2: 1.760 s (36.4 KiB/s), DUT 1.220 s, erase 0.418 s, CRC ok
+BS  8 STmin 0 ms   64 KiB  rep 3: 1.782 s (35.9 KiB/s), DUT 1.220 s, erase 0.425 s, CRC ok
+BS  8 STmin 0 ms  256 KiB  rep 1: 6.564 s (39.0 KiB/s), DUT 4.850 s, erase 1.635 s, CRC ok
+BS  8 STmin 0 ms  256 KiB  rep 2: 6.601 s (38.8 KiB/s), DUT 4.850 s, erase 1.582 s, CRC ok
+BS  8 STmin 0 ms  256 KiB  rep 3: 7.007 s (36.5 KiB/s), DUT 4.850 s, erase 1.635 s, CRC ok
+BS 32 STmin 0 ms   64 KiB  rep 1: 0.497 s (128.8 KiB/s), DUT 0.330 s, erase 0.412 s, CRC ok
+BS 32 STmin 0 ms   64 KiB  rep 2: 0.498 s (128.5 KiB/s), DUT 0.330 s, erase 0.413 s, CRC ok
+BS 32 STmin 0 ms   64 KiB  rep 3: 0.496 s (128.9 KiB/s), DUT 0.330 s, erase 0.435 s, CRC ok
+BS 32 STmin 0 ms  256 KiB  rep 1: 1.898 s (134.9 KiB/s), DUT 1.300 s, erase 1.659 s, CRC ok
+BS 32 STmin 0 ms  256 KiB  rep 2: 1.818 s (140.8 KiB/s), DUT 1.310 s, erase 1.501 s, CRC ok
+BS 32 STmin 0 ms  256 KiB  rep 3: 1.907 s (134.2 KiB/s), DUT 1.310 s, erase 1.613 s, CRC ok
+BS  8 STmin 1 ms   64 KiB  rep 1: 11.269 s (5.7 KiB/s), DUT 8.510 s, erase 0.433 s, CRC ok
+BS  8 STmin 1 ms   64 KiB  rep 2: 11.543 s (5.5 KiB/s), DUT 8.670 s, erase 0.428 s, CRC ok
+BS  8 STmin 1 ms   64 KiB  rep 3: 11.271 s (5.7 KiB/s), DUT 8.980 s, erase 0.391 s, CRC ok
+BS  8 STmin 1 ms  256 KiB  rep 1: 45.339 s (5.7 KiB/s), DUT 34.460 s, erase 1.605 s, CRC ok
+BS  8 STmin 1 ms  256 KiB  rep 2: 44.940 s (5.7 KiB/s), DUT 34.770 s, erase 1.708 s, CRC ok
+BS  8 STmin 1 ms  256 KiB  rep 3: 45.233 s (5.7 KiB/s), DUT 35.700 s, erase 1.605 s, CRC ok
+BS  8 STmin 5 ms   64 KiB  rep 1: 49.019 s (1.3 KiB/s), DUT 39.710 s, erase 0.392 s, CRC ok
+BS  8 STmin 5 ms   64 KiB  rep 2: 50.082 s (1.3 KiB/s), DUT 39.780 s, erase 0.534 s, CRC ok
+BS  8 STmin 5 ms   64 KiB  rep 3: 50.502 s (1.3 KiB/s), DUT 40.550 s, erase 0.384 s, CRC ok
+27 downloads, 1 CRC failures, 397.1 s -> out/uds_eval/bench
