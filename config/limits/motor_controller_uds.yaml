@@ -1,0 +1,407 @@
+# UDS (ISO 14229 over ISO-TP / ISO 15765-2) diagnostic sequence for the motor
+# controller firmware, run against Zephyr native_sim on a virtual CAN (vcan)
+# interface with python-can + can-isotp + udsoncan as the tester.
+#
+# Response codes are judged as strings: "pos" = positive response, "none" =
+# no response (suppressed positive response), "0x22" = negative response
+# 0x7F <sid> 0x22.
+#
+# Where a limit comes from:
+#   [P1]   motor-controller-firmware lib/uds (uds_server.c / uds_server.h) and
+#          app/src/uds_app.c, the documented server behaviour
+#   [ISO]  ISO 14229-1 response code meaning
+#   [ENG]  engineering judgement, stated in the rationale
+# Bounds are inclusive. critical: true aborts the sequence on failure.
+part: MC-DRV8871-G474
+revision: A
+title: UDS diagnostics and slot-2 download
+
+limits:
+  # -- 1 power-on / identity ------------------------------------------------
+  firmware_version:
+    expected: "0.1.0"
+    critical: true
+    rationale: Firmware version from the boot banner. [P1 fw_version.h]
+  uds_sw_version:
+    expected: "0.1.0"
+    critical: true
+    rationale: DID 0xF195 must report the same version as the boot banner. [P1]
+  uds_serial_matches_station:
+    expected: "match"
+    rationale: DID 0xF18C must return the serial number the station gave the unit. [P1]
+  uds_active_session_at_boot:
+    expected: "0x01"
+    rationale: The server starts in the default session. [ISO][P1]
+
+  # -- 2 response time ----------------------------------------------------
+  uds_tester_present_rtt_max_ms:
+    hi: 50
+    units: ms
+    retries: 1
+    rationale: >
+      Worst of 20 TesterPresent round trips, host wall clock (vcan, request
+      to final response). Must be within the server's announced P2 of 50 ms.
+      [P1 p2_ms][ENG]
+
+  # -- 3 session control ---------------------------------------------------
+  dsc_default_to_extended:
+    expected: pos
+    rationale: 10 03 from the default session. [P1]
+  dsc_p2_announced_ms:
+    expected: "50"
+    rationale: P2 server max in the positive response (bytes 2-3). [P1 cfg.p2_ms]
+  dsc_p2star_announced_ms:
+    expected: "5000"
+    rationale: P2* server max in the positive response (bytes 4-5, 10 ms units). [P1]
+  dsc_extended_to_programming:
+    expected: pos
+    rationale: 10 02 from the extended session with the motor idle. [P1]
+  dsc_programming_to_extended:
+    expected: "0x22"
+    rationale: No way back from programming to extended (conditionsNotCorrect). [P1]
+  dsc_programming_to_default:
+    expected: pos
+    rationale: Leaving programming through the default session. [P1]
+  dsc_default_to_programming:
+    expected: "0x22"
+    rationale: Programming only from the extended session (conditionsNotCorrect). [P1]
+  dsc_unknown_session:
+    expected: "0x12"
+    rationale: 10 05 is not a supported session (subFunctionNotSupported). [ISO]
+  dsc_too_long:
+    expected: "0x13"
+    rationale: 10 03 00 (incorrectMessageLengthOrInvalidFormat). [ISO]
+  dsc_too_short:
+    expected: "0x13"
+    rationale: A lone 10 (incorrectMessageLengthOrInvalidFormat). [ISO]
+  dsc_suppress_positive_response:
+    expected: none
+    rationale: 10 83 (SPRMIB set) changes the session without a response. [ISO]
+  dsc_session_after_suppressed:
+    expected: "0x03"
+    rationale: DID 0xF186 after 10 83 shows the extended session. [P1]
+  unsupported_service:
+    expected: "0x11"
+    rationale: SID 0x85 (ControlDTCSetting) is not implemented (serviceNotSupported). [ISO]
+  tester_present_bad_subfunction:
+    expected: "0x12"
+    rationale: 3E 01 (subFunctionNotSupported). [ISO]
+  tester_present_suppressed:
+    expected: none
+    rationale: 3E 80 is answered with nothing. [ISO]
+
+  # -- 4 read data by identifier -------------------------------------------
+  did_motor_speed_rpm:
+    lo: -5
+    hi: 5
+    units: rpm
+    rationale: DID 0x0100 with the motor at rest (0.1 rpm resolution). [P1]
+  did_bus_voltage_v:
+    lo: 11.8
+    hi: 12.2
+    units: V
+    rationale: DID 0x0101 (mV) against the 12.0 V station supply. [P1][ENG]
+  did_bus_current_a:
+    lo: -0.05
+    hi: 0.05
+    units: A
+    rationale: DID 0x0102 (mA) with the bridge in coast. [P1][ENG]
+  did_fault_flags:
+    expected: "0x00"
+    rationale: DID 0x0103 byte 0, no latched fault. [P1]
+  did_cal_i_max_default_ma:
+    expected: "1500"
+    rationale: DID 0x0200 default, mc_ctrl_default_cfg i_max = 1.5 A. [P1 ctrl.c]
+  did_slot2_state_at_boot:
+    expected: unknown
+    rationale: DID 0xF1A0 state before any erase since boot. [P1]
+  did_count_read:
+    expected: "9"
+    rationale: All nine DIDs of the server read back in two requests. [P1]
+  rdbi_unknown_did:
+    expected: "0x31"
+    rationale: 22 F1 FF (requestOutOfRange). [ISO]
+  rdbi_odd_length:
+    expected: "0x13"
+    rationale: 22 01 (incorrectMessageLengthOrInvalidFormat). [ISO]
+  rdbi_too_many_dids:
+    expected: "0x13"
+    rationale: Nine DIDs in one request; the server takes up to eight. [P1 UDS_RDBI_MAX_DIDS]
+
+  # -- 5 S3 ---------------------------------------------------------------
+  s3_kept_alive_by_tester_present:
+    expected: "0x03"
+    rationale: >
+      Extended session held for 8 s of DUT time with 3E 80 every 2 s. [ISO][P1]
+  s3_timeout_s:
+    lo: 5.0
+    hi: 5.2
+    units: s
+    rationale: >
+      DUT time from the last request to the fall-back to the default session,
+      S3 = 5000 ms. Upper bound: the server polls every 20 ms plus the shell
+      polling of the station. Measured on the DUT clock. [P1 s3_ms][ENG]
+
+  # -- 6 security access --------------------------------------------------
+  sa_in_default_session:
+    expected: "0x7F"
+    rationale: 27 01 in the default session (serviceNotSupportedInActiveSession). [P1]
+  sa_key_without_seed:
+    expected: "0x24"
+    rationale: 27 02 before 27 01 (requestSequenceError). [ISO]
+  sa_bad_subfunction:
+    expected: "0x12"
+    rationale: 27 03 (only level 1 exists). [P1]
+  sa_key_wrong_length:
+    expected: "0x13"
+    rationale: 27 02 with a 2-byte key. [ISO]
+  sa_wrong_key_1:
+    expected: "0x35"
+    rationale: First wrong key (invalidKey). [ISO]
+  sa_wrong_key_2:
+    expected: "0x35"
+    rationale: Second wrong key (invalidKey). [ISO]
+  sa_wrong_key_3:
+    expected: "0x36"
+    rationale: Third wrong key starts the lockout (exceededNumberOfAttempts). [P1 3 attempts]
+  sa_seed_during_lockout:
+    expected: "0x37"
+    rationale: 27 01 during the lockout (requiredTimeDelayNotExpired). [ISO]
+  sa_lockout_s:
+    lo: 10.0
+    hi: 10.3
+    units: s
+    rationale: >
+      DUT time from the 0x36 answer to the first seed request that is not
+      refused with 0x37. Lockout 10 s; upper bound for the 20 ms server poll
+      and the station's polling. [P1 sa_delay_ms][ENG]
+  sa_unlock:
+    expected: pos
+    rationale: Seed, then the demo key function; NOT cryptographic. [P1]
+  sa_seed_when_unlocked:
+    expected: "0x00000000"
+    rationale: An unlocked server answers a seed request with a zero seed. [ISO]
+
+  # -- 7 calibration write ------------------------------------------------
+  wdbi_in_default_session:
+    expected: "0x7F"
+    rationale: 2E in the default session. [P1]
+  wdbi_locked:
+    expected: "0x33"
+    rationale: 2E 02 00 in the extended session without security access (securityAccessDenied). [P1]
+  wdbi_read_only_did:
+    expected: "0x31"
+    rationale: 2E 01 00 (motor speed is read-only). [P1]
+  wdbi_wrong_length:
+    expected: "0x13"
+    rationale: 2E 02 00 with three data bytes. [ISO]
+  wdbi_below_range:
+    expected: "0x31"
+    rationale: 100 mA, below the 200 mA minimum. [P1 CAL_I_MAX_MIN_MA]
+  wdbi_above_range:
+    expected: "0x31"
+    rationale: 2000 mA, above the 1500 mA maximum. [P1 CAL_I_MAX_MAX_MA]
+  wdbi_write:
+    expected: pos
+    rationale: 800 mA written (RAM only). [P1]
+  wdbi_read_back_ma:
+    expected: "800"
+    rationale: DID 0x0200 after the write. [P1]
+  wdbi_motor_running:
+    expected: "0x22"
+    rationale: Writing while the motor turns (conditionsNotCorrect). [P1 app_idle]
+
+  # -- 8 routines ----------------------------------------------------------
+  rc_in_default_session:
+    expected: "0x7F"
+    rationale: 31 in the default session. [P1]
+  rc_selftest_results_before_start:
+    expected: "0x24"
+    rationale: 31 03 02 01 before 31 01 02 01 (requestSequenceError). [ISO]
+  rc_selftest_start:
+    expected: pos
+    rationale: Self-test routine started in the extended session. [P1]
+  rc_selftest_flags:
+    expected: "0x00"
+    rationale: >
+      Self-test result byte: bit0 VM outside 10-14 V, bit1 latched faults,
+      bit2 not calibrated, bit3 rotor turning. All clear on a nominal unit. [P1]
+  rc_selftest_vm_v:
+    lo: 11.8
+    hi: 12.2
+    units: V
+    rationale: VM reported in the self-test result (mV). [P1]
+  rc_selftest_results:
+    expected: pos
+    rationale: 31 03 02 01 after the start. [P1]
+  rc_selftest_stop:
+    expected: "0x12"
+    rationale: The self-test has no stop (subFunctionNotSupported). [P1]
+  rc_unknown_routine:
+    expected: "0x31"
+    rationale: RID 0x1234 (requestOutOfRange). [ISO]
+  rc_erase_outside_programming:
+    expected: "0x31"
+    rationale: Erase is only available in the programming session. [P1]
+  rc_bad_type:
+    expected: "0x12"
+    rationale: Routine control type 0x04. [ISO]
+  rc_too_short:
+    expected: "0x13"
+    rationale: 31 01 02 (no complete RID). [ISO]
+
+  # -- 9 programming session and motion -----------------------------------
+  dsc_programming_while_turning:
+    expected: "0x22"
+    rationale: 10 02 refused while the motor turns. [P1 app_idle]
+  dsc_programming_when_idle:
+    expected: pos
+    critical: true
+    rationale: 10 02 accepted once the motor is disabled and below 5 rpm. [P1 app_idle]
+  can_cmd_refused_in_programming:
+    lo: 1
+    units: frames
+    rationale: CAN speed commands sent in the programming session are counted as refused. [P1 can_if.c]
+  speed_in_programming_rpm:
+    lo: -5
+    hi: 5
+    units: rpm
+    rationale: The motor stays at rest despite the CAN speed command. [P1]
+
+  # -- 10 download sequence errors ----------------------------------------
+  rd_outside_programming:
+    expected: "0x7F"
+    rationale: 34 in the extended session. [P1]
+  rd_locked:
+    expected: "0x33"
+    rationale: 34 in the programming session without security access. [P1]
+  erase_locked:
+    expected: "0x33"
+    rationale: Erase routine without security access. [P1]
+  rd_not_erased:
+    expected: "0x70"
+    rationale: RequestDownload before the slot was erased (uploadDownloadNotAccepted). [P1]
+  rd_compressed:
+    expected: "0x31"
+    rationale: dataFormatIdentifier 0x11 (no compression/encryption supported). [P1]
+  rd_wrong_address:
+    expected: "0x31"
+    rationale: Address other than the slot-2 start. [P1]
+  rd_too_large:
+    expected: "0x31"
+    rationale: Size larger than the 430080-byte slot. [P1]
+  rd_bad_alfid:
+    expected: "0x31"
+    rationale: addressAndLengthFormatIdentifier 0x00. [ISO]
+  rd_length_mismatch:
+    expected: "0x13"
+    rationale: ALFID 0x44 with only six address/size bytes. [ISO]
+  td_without_rd:
+    expected: "0x24"
+    rationale: 36 before 34 (requestSequenceError). [ISO]
+  rte_without_rd:
+    expected: "0x24"
+    rationale: 37 before 34 (requestSequenceError). [ISO]
+  erase_small:
+    expected: pos
+    rationale: Erase of 4 KiB of slot 2. [P1]
+  erase_small_pending:
+    lo: 1
+    units: responses
+    rationale: The erase job answers 0x78 (responsePending) before its final response. [P1 rcrrp_first_ms = 0]
+  busy_during_job:
+    expected: "0x21"
+    rationale: A request while the erase job runs (busyRepeatRequest). [P1]
+  rd_small:
+    expected: pos
+    rationale: RequestDownload of 100 bytes. [P1]
+  rd_max_block_len:
+    expected: "4002"
+    rationale: maxNumberOfBlockLength in the RequestDownload response. [P1 max_block_len]
+  rd_while_active:
+    expected: "0x22"
+    rationale: A second RequestDownload during a download. [P1]
+  erase_while_active:
+    expected: "0x22"
+    rationale: Erase during a download. [P1]
+  td_wrong_bsc:
+    expected: "0x73"
+    rationale: First block with counter 2 (wrongBlockSequenceCounter). [ISO]
+  td_too_much_data:
+    expected: "0x71"
+    rationale: 101 bytes after announcing 100 (transferDataSuspended). [P1]
+  td_too_long:
+    expected: "0x13"
+    rationale: TransferData longer than maxNumberOfBlockLength. [P1]
+  td_block_1:
+    expected: pos
+    rationale: 100 bytes with counter 1. [P1]
+  td_repeat_block:
+    expected: pos
+    rationale: Repeating the last block is acknowledged without rewriting. [ISO]
+  rte_wrong_length:
+    expected: "0x13"
+    rationale: 37 with a 2-byte CRC. [P1]
+  rte_good_crc:
+    expected: pos
+    rationale: 37 with the CRC-32 of the 100 bytes. [P1]
+  rte_incomplete:
+    expected: "0x24"
+    rationale: 37 after 60 of 100 announced bytes (requestSequenceError). [P1]
+
+  # -- 11 full download ---------------------------------------------------
+  dl_erase:
+    expected: pos
+    rationale: Erase of 64 KiB of slot 2. [P1]
+  dl_exit:
+    expected: pos
+    rationale: RequestTransferExit with the image CRC-32. [P1]
+  dl_exit_crc_echo:
+    expected: match
+    rationale: The positive response carries the CRC the server read back from flash. [P1]
+  dl_slot_state:
+    expected: valid
+    rationale: DID 0xF1A0 after the download. [P1]
+  dl_slot_len:
+    expected: "65536"
+    rationale: Image length in DID 0xF1A0. [P1]
+  dl_slot_crc:
+    expected: match
+    rationale: CRC in DID 0xF1A0 equals zlib.crc32 of the image. [P1]
+  dl_64k_throughput:
+    lo: 10
+    units: KiB/s
+    retries: 1
+    rationale: >
+      RequestDownload to the RequestTransferExit response, host wall clock,
+      on vcan with the default ISO-TP settings (BS 8, STmin 0). vcan has no
+      bit timing; this is a regression floor for the software path, not a
+      500 kbit/s bus figure. [ENG]
+
+  # -- 12 corrupted image -------------------------------------------------
+  corrupt_exit:
+    expected: "0x72"
+    rationale: Image with one flipped byte against the CRC of the original (generalProgrammingFailure). [P1]
+  corrupt_slot_state:
+    expected: invalid
+    rationale: DID 0xF1A0 after the failed verification. [P1]
+
+  # -- 13 ECU reset -------------------------------------------------------
+  er_bad_subfunction:
+    expected: "0x12"
+    rationale: 11 02 (keyOffOnReset not supported). [P1]
+  er_hard_reset:
+    expected: pos
+    rationale: 11 01, response before the reset. [P1]
+  er_session_after_reset:
+    expected: "0x01"
+    rationale: Default session after the reset. [P1]
+  er_cal_after_reset_ma:
+    expected: "1500"
+    rationale: The RAM-only calibration returns to its default. [P1]
+  er_slot_state_after_reset:
+    expected: unknown
+    rationale: Slot state is not kept across a reset (re-verify after boot). [P1]
+  isotp_errors:
+    expected: "0"
+    rationale: ISO-TP receive + send errors counted by the server over the whole sequence. [P1 motor uds]

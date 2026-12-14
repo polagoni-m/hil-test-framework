@@ -1,9 +1,9 @@
 """Integration tests against the real firmware image on native_sim.
 
 Need build/dut/zephyr/zephyr.exe (firmware/build_dut.sh). The CAN steps
-also need a vcan0 interface (tools/setup_vcan.sh); without it they are
-skipped unless HIL_REQUIRE_CAN=1, which turns a missing interface into a
-failure (used in CI).
+also need a vcan interface (tools/setup_vcan.sh; vcan0, or the name in
+HIL_CAN_IF); without it they are skipped unless HIL_REQUIRE_CAN=1, which
+turns a missing interface into a failure (used in CI).
 """
 
 import json
@@ -21,7 +21,7 @@ from hilstation.station import REPO_ROOT, Station, StationConfig
 EXE = REPO_ROOT / "build" / "dut" / "zephyr" / "zephyr.exe"
 pytestmark = [pytest.mark.dut,
               pytest.mark.skipif(not EXE.exists(), reason="DUT image not built")]
-CAN_IF = "vcan0"
+CAN_IF = os.environ.get("HIL_CAN_IF", "vcan0")
 HAVE_CAN = socketcan_available(CAN_IF)
 
 
@@ -63,14 +63,13 @@ def test_station_measurements_follow_the_plant():
         st.dut.stop()
 
 
-def _run_sequence(tmp_path, serial, unit=None, extra=()):
-    cmd = [sys.executable, "-m", "pytest", str(REPO_ROOT / "eol_tests"), "-q", "-p",
+def _run_sequence(tmp_path, serial, unit=None, extra=(), seq="eol_tests"):
+    cmd = [sys.executable, "-m", "pytest", str(REPO_ROOT / seq), "-q", "-p",
            "no:cacheprovider", "--serial", serial, "--db", str(tmp_path / "r.sqlite"),
            "--report-dir", str(tmp_path / "rep"), "--noise-seed", "7", *extra]
     if unit is not None:
         cmd += ["--unit-params", json.dumps(unit)]
-    if not HAVE_CAN:
-        cmd += ["--can-if", "none0"]
+    cmd += ["--can-if", CAN_IF if HAVE_CAN else "none0"]
     proc = subprocess.run(cmd, cwd=REPO_ROOT, capture_output=True, text=True, timeout=300)
     con = sqlite3.connect(tmp_path / "r.sqlite")
     con.row_factory = sqlite3.Row
@@ -108,3 +107,44 @@ def test_critical_failure_aborts_the_sequence(tmp_path):
     assert "oc_trip_time_ms" in run["abort_reason"]
     steps = {r["step"]: r["outcome"] for r in con.execute("select * from steps")}
     assert steps["test_stall_detection"] == "SKIPPED"
+
+
+# -- UDS over ISO-TP on vcan -------------------------------------------------
+
+needs_can = pytest.mark.skipif(not HAVE_CAN, reason=f"{CAN_IF} is not available")
+
+
+@needs_can
+def test_uds_download_round_trip():
+    from hilstation.dut.uds_tester import (
+        DID_SLOT2_STATUS,
+        DID_SW_VERSION,
+        SLOT2_ADDR,
+        UdsTester,
+        crc32,
+        make_test_image,
+    )
+
+    dut = MotorControllerDut.launch_native_sim(EXE, can_if=CAN_IF, vm=12.0,
+                                               extra_args=["-uds_serial=IT-UDS-0001"])
+    try:
+        dut.wait_boot()
+        with UdsTester(CAN_IF, serial_len=11) as uds:
+            assert uds.read_dids(DID_SW_VERSION)[DID_SW_VERSION] == "0.1.0"
+            assert uds.session(0x03).positive and uds.session(0x02).positive
+            uds.unlock()                      # udsoncan with the demo key function
+            image = make_test_image(10000, seed=11)
+            res = uds.download(SLOT2_ADDR, image)
+            assert res.exit_reply.positive and res.erase_pending >= 1
+            assert uds.read_dids(DID_SLOT2_STATUS)[DID_SLOT2_STATUS] == (3, 10000, crc32(image))
+        assert dut.uds_status()["slot_state"] == 3
+    finally:
+        dut.close()
+
+
+@needs_can
+def test_full_uds_sequence_passes(tmp_path):
+    proc, run, con = _run_sequence(tmp_path, "IT-UDS-0002", seq="uds_tests")
+    assert run["result"] == "PASS", proc.stdout[-3000:]
+    n = con.execute("select count(*) from measurements where final=1").fetchone()[0]
+    assert n >= 100
