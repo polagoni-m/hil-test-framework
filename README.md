@@ -80,9 +80,12 @@ flowchart LR
 | Sequencer | [hilstation/pytest_plugin.py](hilstation/pytest_plugin.py), [hilstation/limits.py](hilstation/limits.py) | Station and DUT fixtures, `measure(name, value)` against the limits file, retries per step, abort on critical failure, run IDs, SQLite + HTML. |
 | Analysis | [hilstation/analysis/](hilstation/analysis/) | Cpk/Ppk, I-MR charts, Pareto, Weibull MLE with interval and right censoring, FMEA. |
 
-The firmware is a git submodule (pinned at the commit that added its UDS
-server; the EOL batch and life-test results below were produced with the
-earlier pin `2da67fc`, before UDS existed) and is not modified; everything station-specific is added at build time
+The firmware is a git submodule (pinned at a commit with its UDS server;
+the UDS results below were produced with firmware commit `77ae5d5`, and the
+only server change since then, an ECUReset no longer ending a running
+security-access lockout, is not exercised by the sequence; the EOL batch
+and life-test results were produced with the earlier pin `2da67fc`, before
+UDS existed) and is not modified; everything station-specific is added at build time
 (`EXTRA_ZEPHYR_MODULES`, `EXTRA_CONF_FILE`, a devicetree overlay that points
 the CAN controller at a host SocketCAN interface).
 
@@ -264,7 +267,7 @@ with the UDS firmware; the files are committed under [results/](results/).
 
 **Test suite.** 104 tests passed (96 unit tests, 8 integration tests against
 the native_sim firmware with CAN, including the full EOL and UDS sequences),
-63.9 s: [results/tests/pytest_output.txt](results/tests/pytest_output.txt).
+71.3 s: [results/tests/pytest_output.txt](results/tests/pytest_output.txt).
 Weibull and Cpk math are checked against reference values (values from the `reliability`
 package and hand-computed cases) in [tests/test_weibull.py](tests/test_weibull.py)
 and [tests/test_spc.py](tests/test_spc.py).

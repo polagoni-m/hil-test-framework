@@ -110,4 +110,4 @@ tests/test_weibull.py::test_inputs_validated PASSED                      [ 98%]
 tests/test_weibull.py::test_median_ranks_bernard_and_johnson PASSED      [ 99%]
 tests/test_weibull.py::test_mrr_on_exact_weibull_quantiles PASSED        [100%]
 
-======================== 104 passed in 63.88s (0:01:03) ========================
+======================== 104 passed in 71.26s (0:01:11) ========================
