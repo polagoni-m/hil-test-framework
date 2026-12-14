@@ -4,6 +4,7 @@ A limits file is YAML::
 
     part: MC-DRV8871-G474
     revision: B
+    title: End-of-line test   # optional report heading
     limits:
       supply_voltage:
         lo: 11.8
@@ -89,6 +90,7 @@ class LimitSet:
     revision: str
     limits: dict[str, Limit] = field(default_factory=dict)
     source: str = ""
+    title: str = ""  # report heading (default: end-of-line test report)
 
     @classmethod
     def from_dict(cls, data: dict, source: str = "") -> "LimitSet":
@@ -113,7 +115,8 @@ class LimitSet:
                 rationale=str(spec.get("rationale", "")).strip(),
                 spc=bool(spec.get("spc", exp is None)),
             )
-        return cls(str(data.get("part", "")), str(data.get("revision", "")), limits, source)
+        return cls(str(data.get("part", "")), str(data.get("revision", "")), limits, source,
+                   str(data.get("title", "")))
 
     @classmethod
     def load(cls, path: str | Path) -> "LimitSet":
