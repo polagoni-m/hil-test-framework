@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "hilstation"
 version = "0.1.0"
-description = "End-of-line / HIL test-station framework: SCPI instrument layer (PyVISA, pyvisa-sim), pytest sequencer, SQLite + HTML reports, SPC/Cpk, Weibull and FMEA tools"
+description = "End-of-line / HIL test-station framework: SCPI instrument layer (PyVISA, pyvisa-sim), pytest sequencer, UDS-over-CAN tester, SQLite + HTML reports, SPC/Cpk, Weibull and FMEA tools"
 readme = "README.md"
 license = {text = "MIT"}
 requires-python = ">=3.10"
@@ -19,6 +19,8 @@ dependencies = [
   "scipy>=1.11",
   "matplotlib>=3.8",
   "python-can>=4.3",
+  "can-isotp>=2.0",
+  "udsoncan>=1.23",
   "pyserial>=3.5",
 ]
 
