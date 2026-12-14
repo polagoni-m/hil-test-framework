@@ -63,7 +63,7 @@ jobs:
             echo "require=1" >> "$GITHUB_OUTPUT"
           else
             echo "require=0" >> "$GITHUB_OUTPUT"
-            echo "::warning::vcan is not available on this runner: the CAN steps (can_telemetry, can_control_crc_and_watchdog) and the CAN parts of the integration tests will be SKIPPED"
+            echo "::warning::vcan is not available on this runner: the CAN steps (can_telemetry, can_control_crc_and_watchdog), the UDS sequence and the CAN parts of the integration tests will be SKIPPED"
           fi
 
       - name: Unit and integration tests
@@ -77,6 +77,17 @@ jobs:
         run: |
           python -m pytest eol_tests -v -p no:cacheprovider --serial CI-NOMINAL-0001 \
             --db out/ci/station.sqlite --report-dir out/ci/reports --noise-seed 1
+
+      # UDS (ISO 14229) over ISO-TP on vcan: the diagnostic sequence (every
+      # service, every NRC path, a 64 KiB download into slot 2 and a corrupted
+      # image), then a short download-timing run. Needs vcan like the CAN steps.
+      - name: UDS diagnostic sequence and download timing on vcan
+        if: steps.vcan.outputs.require == '1'
+        working-directory: hil-test-framework
+        run: |
+          python -m pytest uds_tests -v -p no:cacheprovider --serial CI-UDS-0001 \
+            --can-if vcan0 --db out/ci/uds.sqlite --report-dir out/ci/uds_reports --noise-seed 1
+          python tools/run_uds_bench.py --can-if vcan0 --quick --reps 2 --out out/ci/uds_bench
 
       - name: Small batch and analysis pipeline (smoke test)
         working-directory: hil-test-framework
