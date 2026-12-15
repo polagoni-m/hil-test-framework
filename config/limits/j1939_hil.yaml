@@ -7,7 +7,15 @@
 # Firmware timing is judged on the firmware clock (host receive times mapped
 # through the 10 Hz heartbeat uptime, hilstation/j1939/timing.py); the
 # simulated vehicle runs on the host and is judged on the host clock.
-# Where the 2 ms clock-mapping allowance is used it is stated.
+#
+# Changed 2026-12-15 (independent verification, with firmware 4586ef0): the
+# status-period deviation, the firmware BAM gaps and T3 are judged on the
+# firmware's own timing record ('motor j1939', microseconds) instead of the
+# heartbeat mapping, which was off by more than its former 2 ms allowance on
+# a quiet host (T3 1247 ms mapped while an instrumented build never measured
+# under 1249.3 ms; status deviation up to 12.0 ms mapped vs <= 1.6 ms on the
+# firmware clock). The allowance is dropped (BAM >= 50 ms, T3 >= 1250 ms),
+# and the mapped values are still logged as info.
 #
 #   [J1939] public descriptions of J1939 behaviour   [P1] firmware j1939 branch
 #   [SIM] truck simulation configuration              [ENG] engineering judgement
@@ -71,7 +79,7 @@ limits:
 
   # -- J1939-FW-002 / FW-003 firmware broadcast (firmware clock) ------------------
   fw_status_period_mean_ms: {lo: 99.0, hi: 101.0, units: ms, rationale: "[J1939-FW-002] CONFIG_MOTOR_J1939_STATUS_PERIOD_MS. [P1]"}
-  fw_status_period_max_dev_ms: {hi: 10.0, units: ms, rationale: "[J1939-FW-002] [ENG]"}
+  fw_status_period_max_dev_ms: {hi: 10.0, units: ms, rationale: "[J1939-FW-002] Firmware timing record, all periods since boot. [ENG]"}
   fw_status_supply_error_v: {hi: 0.1, units: V, rationale: "[J1939-FW-002] |decoded VM - PSU setting|. [ENG]"}
   fw_dm1_period_mean_ms: {lo: 990.0, hi: 1010.0, units: ms, rationale: "[J1939-FW-003] [J1939][P1]"}
   fw_dm1_healthy_dtc_count: {lo: 0, hi: 0, rationale: "[J1939-FW-003] [P1]"}
@@ -90,10 +98,10 @@ limits:
 
   # -- J1939-TP-002 BAM spacing -----------------------------------------------------------
   fw_bam_gap_min_ms:
-    lo: 48.0
+    lo: 50.0
     units: ms
-    rationale: "[J1939-TP-002] 50 ms minus the 2 ms clock-mapping allowance (firmware clock). [J1939][ENG]"
-  fw_bam_gap_max_ms: {hi: 200.0, units: ms, rationale: "[J1939-TP-002] [J1939]"}
+    rationale: "[J1939-TP-002] Firmware timing record of every BAM since boot, no allowance. [J1939]"
+  fw_bam_gap_max_ms: {hi: 200.0, units: ms, rationale: "[J1939-TP-002] Firmware timing record. [J1939]"}
   py_bam_gap_min_ms: {lo: 50.0, units: ms, rationale: "[J1939-TP-002] Station BAM, kernel receive timestamps at the engine node (host clock). [J1939]"}
   py_bam_gap_max_ms: {hi: 200.0, units: ms, rationale: "[J1939-TP-002] [J1939]"}
   py_bam_data: {expected: match, rationale: "[J1939-TP-002] 100-byte BAM received intact by the engine node. [ENG]"}
@@ -122,11 +130,19 @@ limits:
   fw_cmdt_aborted_rx_delta: {expected: "1", rationale: "[J1939-FW-008] [P1]"}
   fw_t3_abort_reason: {expected: "3", rationale: "[J1939-FW-008] Abort reason 3 = timeout. [J1939]"}
   fw_t3_abort_ms:
-    lo: 1248.0
+    lo: 1250.0
     hi: 1300.0
     units: ms
-    rationale: "[J1939-FW-008] RTS to Abort, firmware clock: T3 1250 ms, 2 ms clock-mapping allowance, +50 ms for the 10 ms poll. [J1939][ENG]"
+    rationale: "[J1939-FW-008] RTS to Abort, firmware timing record: T3 1250 ms, +50 ms for the poll. [J1939][ENG]"
 
   # -- J1939-TP-001 station transport on vcan ----------------------------------------
   py_cmdt_1785_data: {expected: match, rationale: "[J1939-TP-001] 1785 bytes station -> engine node. [J1939]"}
   py_cmdt_1785_retransmit_requests: {expected: "1", rationale: "[J1939-TP-001] One packet dropped at the receiver. [ENG]"}
+
+  # -- J1939-FW-009 address-claim conflict (added 2026-12-15 with the firmware
+  #    fix it checks, after the first evaluation) ---------------------------------
+  fw_ac_defended: {expected: "yes", rationale: "[J1939-FW-009] A claim for 0x80 with a higher NAME is answered with our own claim. [J1939]"}
+  fw_ac_cannot_claim_sent: {expected: "yes", rationale: "[J1939-FW-009] Lower NAME wins; not arbitrary-address capable, so Cannot Claim from 0xFE. [J1939]"}
+  fw_ac_frames_from_0x80_after_loss: {lo: 0, hi: 0, units: frames, rationale: "[J1939-FW-009] Nothing sent from the lost address in 1.5 s (the status alone would be 15 frames). [J1939]"}
+  fw_ac_request_answered_cannot_claim: {expected: "yes", rationale: "[J1939-FW-009] A request for Address Claimed is answered with Cannot Claim. [J1939]"}
+  fw_ac_lost_flag: {expected: "1", rationale: "[J1939-FW-009] 'motor j1939' shows lost=1. [P1]"}

@@ -8,9 +8,13 @@
 #     the names are listed under `measurements`), and/or
 #   - unit tests marked @pytest.mark.req(<id>) (Python, tests/) or the
 #     firmware's Ztest suite tests/j1939 (method `unit`, listed under `ztest`).
-# Thresholds were written before the first HIL run of this sequence and are
-# not changed to make a result pass; a requirement that is not met is reported
-# as FAIL with an explanation.
+# Thresholds are not changed to make a result pass; a requirement that is not
+# met is reported as FAIL with an explanation. The first 15 requirements and
+# their limits were committed with the sequence after its first evaluation
+# runs, so the history alone cannot show they came first. On 2026-12-15 an
+# independent verification added J1939-FW-009 and moved three firmware timing
+# limits from the heartbeat mapping to the firmware's own timing record (no
+# allowance); see config/limits/j1939_hil.yaml.
 #
 # Where the numbers come from:
 #   [J1939]  public descriptions of SAE J1939 behaviour (transport timeouts,
@@ -27,6 +31,7 @@ meta:
   document: j1939_hil_requirements
   version: 1
   thresholds_frozen_on: '2026-12-14'
+  amended_on: '2026-12-15'
   baseline_commit: c9c06e6
   environment: Ubuntu 24.04 (WSL2), SocketCAN vcan, Zephyr native_sim, Python 3.12
 
@@ -211,3 +216,19 @@ requirements:
                    fw_cmdt_aborted_rx_delta, fw_t3_abort_reason, fw_t3_abort_ms]
     ztest: [motorctl.j1939]
     rationale: T3 = 1250 ms. [J1939][P1]
+
+  # Added 2026-12-15 during an independent verification, after the first
+  # evaluation, together with the firmware fix it checks (a request for
+  # Address Claimed was ignored once the address was lost).
+  - id: J1939-FW-009
+    category: Firmware network management
+    text: >-
+      When another node claims 0x80, the firmware shall defend the address
+      against a higher NAME; against a lower NAME it shall send Cannot Claim
+      from the null address 0xFE, send nothing more from 0x80, and answer a
+      request for Address Claimed with Cannot Claim.
+    method: hil
+    measurements: [fw_ac_defended, fw_ac_cannot_claim_sent, fw_ac_frames_from_0x80_after_loss,
+                   fw_ac_request_answered_cannot_claim, fw_ac_lost_flag]
+    ztest: []
+    rationale: The numerically lower NAME wins; a node that is not arbitrary-address capable sends Cannot Claim. [J1939][P1]

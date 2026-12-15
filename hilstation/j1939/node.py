@@ -81,6 +81,12 @@ class J1939Node:
             except self._can.CanError:
                 self.tx_errors += 1
 
+    def send_frame(self, can_id: int, data: bytes) -> None:
+        """Send one frame exactly as given, with any source address (fault
+        injection, e.g. a competing Address Claimed)."""
+        with self._lock:
+            self._send_raw(can_id, bytes(data))
+
     def send(self, pgn: int, data: bytes, da: int = ADDR_GLOBAL, priority: int = 6) -> None:
         """Send a message of any length (single frame or transport protocol)."""
         with self._lock:

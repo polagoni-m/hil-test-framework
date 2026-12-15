@@ -17,9 +17,9 @@ import pytest
 
 from hilstation.dut.canproto import Mode
 from hilstation.j1939.dm import decode_dm
-from hilstation.j1939.ids import (ADDR_GLOBAL, PGN_ACK, PGN_ADDRESS_CLAIMED, PGN_DM1, PGN_DM2,
-                                  PGN_DM11, PGN_SOFT, PGN_CI, PGN_TP_CM, PGN_TP_DT, Name,
-                                  decode_id)
+from hilstation.j1939.ids import (ADDR_GLOBAL, ADDR_NULL, PGN_ACK, PGN_ADDRESS_CLAIMED, PGN_DM1,
+                                  PGN_DM2, PGN_DM11, PGN_SOFT, PGN_CI, PGN_TP_CM, PGN_TP_DT,
+                                  Name, decode_id, encode_id)
 from hilstation.j1939.params import CCVS1, EBC1, EEC1, ERROR, MC_STATUS, VDC2
 from hilstation.j1939.timing import fit_dut_clock, period_stats
 from hilstation.j1939.tp import ABORT, ABORT_RESOURCES, RTS
@@ -250,7 +250,15 @@ def test_firmware_broadcast(station, dut, tester, meas):
               and decode_id(f.can_id).sa == FW]
     st = period_stats([clk.to_dut_ms(f.t) for f in status], 100.0)
     meas.check("fw_status_period_mean_ms", st["mean"])
-    meas.check("fw_status_period_max_dev_ms", st["max_dev"])
+    # the heartbeat mapping can be off by several ms (12 ms seen on a quiet
+    # host), so the deviation is judged on the firmware's own timing record
+    meas.info("fw_status_period_max_dev_mapped_ms", round(st["max_dev"], 3))
+    fs = j1939_stats(dut)
+    meas.info("fw_status_periods_recorded", fs.get("status_periods"))
+    meas.check("fw_status_period_max_dev_ms",
+               max(abs(fs["status_period_min_us"] - 100000),
+                   abs(fs["status_period_max_us"] - 100000)) / 1000.0
+               if fs.get("status_periods") else None)
     vm = statistics.fmean(MC_STATUS.decode(f.data)["supply_voltage"] for f in status[-10:])
     meas.check("fw_status_supply_error_v", abs(vm - station.cfg.supply_v))
     dm1 = [f for f in window if decode_id(f.can_id).pgn == PGN_DM1
@@ -299,11 +307,14 @@ def test_firmware_requests(station, dut, truck, tester, meas, sequence):
     if len(tp) >= 2:
         clk = dut_clock(tester, tp[0].t, tp[-1].t)
         gaps = [clk.to_dut_ms(b.t) - clk.to_dut_ms(a.t) for a, b in zip(tp, tp[1:])]
-        meas.check("fw_bam_gap_min_ms", min(gaps))
-        meas.check("fw_bam_gap_max_ms", max(gaps))
-    else:
-        meas.check("fw_bam_gap_min_ms", None)
-        meas.check("fw_bam_gap_max_ms", None)
+        meas.info("fw_bam_gap_min_mapped_ms", round(min(gaps), 3))
+        meas.info("fw_bam_gap_max_mapped_ms", round(max(gaps), 3))
+    # judged on the firmware's record of every BAM so far: time between the
+    # returns of the synchronous sends, i.e. frames leaving the controller
+    fs = j1939_stats(dut)
+    meas.info("fw_bam_gaps_recorded", fs.get("bam_gaps"))
+    meas.check("fw_bam_gap_min_ms", fs["bam_gap_min_us"] / 1000.0 if fs.get("bam_gaps") else None)
+    meas.check("fw_bam_gap_max_ms", fs["bam_gap_max_us"] / 1000.0 if fs.get("bam_gaps") else None)
 
     # component identification carries the serial number the station gave the unit
     fmark, mmark = tester.mark()
@@ -466,9 +477,11 @@ def test_firmware_cmdt_loss_abort_timeout(station, dut, tester, meas):
     if ab is not None and rts:
         time.sleep(0.5)
         clk = dut_clock(tester, rts[0].t, ab.t)
-        meas.check("fw_t3_abort_ms", clk.to_dut_ms(ab.t) - clk.to_dut_ms(rts[0].t))
-    else:
-        meas.check("fw_t3_abort_ms", None)
+        meas.info("fw_t3_abort_mapped_ms",
+                  round(clk.to_dut_ms(ab.t) - clk.to_dut_ms(rts[0].t), 3))
+    fs = j1939_stats(dut)
+    meas.check("fw_t3_abort_ms", fs["t3_last_us"] / 1000.0
+               if ab is not None and fs.get("t3_aborts") else None)
     meas.info("fw_j1939_stats_end", j1939_stats(dut))
 
 
@@ -495,3 +508,41 @@ def test_station_cmdt_1785_bytes(truck, tester, meas):
         meas.info("py_cmdt_1785_seconds", round(got[-1][6] - got[-1][5], 4))
         meas.info("py_cmdt_1785_bytes_per_s", round(1785 / (got[-1][6] - got[-1][5]), 0))
     meas.info("py_cmdt_1785_wall_s", round(time.monotonic() - t0, 3))
+
+
+@pytest.mark.req("J1939-FW-009")
+def test_firmware_address_conflict(dut, tester, meas):
+    """Last step: the firmware gives up 0x80 until the next power-on.
+    A competing claim for 0x80 with a higher NAME is defended; one with a
+    lower NAME wins, after which the firmware sends Cannot Claim from 0xFE,
+    stops sending from 0x80 and answers a request for Address Claimed with
+    Cannot Claim."""
+    fw_name = Name(identity=0x1A4B, function=0xFE)
+    claim_id = encode_id(6, PGN_ADDRESS_CLAIMED, FW, ADDR_GLOBAL)
+
+    def ac_from(sa):
+        return lambda f: decode_id(f.can_id).sa == sa and Name.unpack(f.data) == fw_name
+
+    # higher NAME (industry group 1): the firmware defends 0x80
+    mark = tester.mark()[0]
+    tester.send_frame(claim_id, Name(identity=0x1A4B, function=0xFE, industry_group=1).to_bytes())
+    f = wait_frames(tester, mark, PGN_ADDRESS_CLAIMED, FW, ac_from(FW), 1.0)
+    meas.check("fw_ac_defended", "yes" if f else "no")
+
+    # lower NAME (function 0): the firmware loses 0x80
+    mark = tester.mark()[0]
+    t_claim = time.monotonic()
+    tester.send_frame(claim_id, Name(identity=0x1A4B, function=0x00).to_bytes())
+    f = wait_frames(tester, mark, PGN_ADDRESS_CLAIMED, ADDR_NULL, ac_from(ADDR_NULL), 1.0)
+    meas.check("fw_ac_cannot_claim_sent", "yes" if f else "no")
+    time.sleep(1.5)
+    t_end = time.monotonic()
+    after = [x for x in drained(tester, t_end) if t_claim + 0.05 <= x.t <= t_end
+             and decode_id(x.can_id).sa == FW]
+    meas.check("fw_ac_frames_from_0x80_after_loss", len(after))
+
+    mark = tester.mark()[0]
+    tester.request(PGN_ADDRESS_CLAIMED, ADDR_GLOBAL)
+    f = wait_frames(tester, mark, PGN_ADDRESS_CLAIMED, ADDR_NULL, ac_from(ADDR_NULL), 1.0)
+    meas.check("fw_ac_request_answered_cannot_claim", "yes" if f else "no")
+    meas.check("fw_ac_lost_flag", str(j1939_stats(dut).get("lost")))
