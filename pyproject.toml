@@ -35,9 +35,11 @@ hilstation = ["sim/*.yaml", "templates/*.j2"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
-addopts = "-p pytester"
+addopts = "-p pytester -p hilstation.reqtrace"
 markers = [
   "dut: needs the native_sim firmware image (build/dut/zephyr/zephyr.exe)",
+  "req(*ids): requirement ids this test verifies (hilstation.reqtrace)",
+  "vcan: needs a SocketCAN vcan interface",
 ]
 
 [tool.ruff]
