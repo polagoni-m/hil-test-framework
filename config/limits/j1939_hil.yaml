@@ -1,0 +1,132 @@
+# J1939 HIL sequence (j1939_tests/): the haul-truck model (simulated engine
+# 0x00 and brake 0x0B controllers) and the motor controller firmware on Zephyr
+# native_sim (0x80) on one SocketCAN vcan interface; the station is the
+# service tool (0xF9). Requirements: requirements/j1939_hil.yaml (the
+# requirement id is given in brackets at the start of each rationale).
+#
+# Firmware timing is judged on the firmware clock (host receive times mapped
+# through the 10 Hz heartbeat uptime, hilstation/j1939/timing.py); the
+# simulated vehicle runs on the host and is judged on the host clock.
+# Where the 2 ms clock-mapping allowance is used it is stated.
+#
+#   [J1939] public descriptions of J1939 behaviour   [P1] firmware j1939 branch
+#   [SIM] truck simulation configuration              [ENG] engineering judgement
+part: MC-DRV8871-G474
+revision: A
+title: J1939 HIL sequence (haul-truck model + motor controller on vcan)
+
+limits:
+  firmware_version:
+    expected: "0.1.0"
+    critical: true
+    rationale: Boot banner. [P1 fw_version.h]
+
+  # -- J1939-FW-001 address claim ---------------------------------------------
+  fw_boot_claim_seen:
+    expected: "yes"
+    rationale: "[J1939-FW-001] Address Claimed from 0x80 seen after power-on. [P1]"
+  fw_claimed_address:
+    expected: "0x80"
+    rationale: "[J1939-FW-001] Answer to a global request for Address Claimed. [P1]"
+  fw_name_identity:
+    expected: "0x1a4b"
+    rationale: "[J1939-FW-001] CONFIG_MOTOR_J1939_IDENTITY. [P1]"
+  fw_name_arbitrary:
+    expected: "0"
+    rationale: "[J1939-FW-001] Fixed address, not arbitrary-address capable. [P1]"
+
+  # -- J1939-VEH-001 broadcast timing (host clock) ---------------------------------
+  eec1_period_mean_ms: {lo: 19.6, hi: 20.4, units: ms, rationale: "[J1939-VEH-001] 20 ms +-2 %. [SIM][ENG]"}
+  eec1_period_p99_dev_ms: {hi: 10.0, units: ms, rationale: "[J1939-VEH-001] Half a period. [ENG]"}
+  vdc2_period_mean_ms: {lo: 9.8, hi: 10.2, units: ms, rationale: "[J1939-VEH-001] 10 ms +-2 %. [SIM][ENG]"}
+  vdc2_period_p99_dev_ms: {hi: 5.0, units: ms, rationale: "[J1939-VEH-001] Half a period. [ENG]"}
+  ccvs1_period_mean_ms: {lo: 98.0, hi: 102.0, units: ms, rationale: "[J1939-VEH-001] 100 ms +-2 %. [SIM][ENG]"}
+  ccvs1_period_p99_dev_ms: {hi: 50.0, units: ms, rationale: "[J1939-VEH-001] Half a period. [ENG]"}
+  ebc1_period_mean_ms: {lo: 98.0, hi: 102.0, units: ms, rationale: "[J1939-VEH-001] 100 ms +-2 %. [SIM][ENG]"}
+  ebc1_period_p99_dev_ms: {hi: 50.0, units: ms, rationale: "[J1939-VEH-001] Half a period. [ENG]"}
+
+  # -- J1939-VEH-002 decoded values vs model --------------------------------------
+  veh_value_max_err_lsb:
+    hi: 0.5
+    units: LSB
+    rationale: "[J1939-VEH-002] Largest |decoded - encoded| over all parameters, in resolution steps. [ENG]"
+  veh_value_frames_compared: {lo: 1000, units: frames, rationale: "[J1939-VEH-002] [ENG]"}
+  veh_value_unmatched_frames: {hi: 0, units: frames, rationale: "[J1939-VEH-002] Every received frame has a logged model value. [ENG]"}
+
+  # -- J1939-VEH-004 healthy DM1 ------------------------------------------------------
+  veh_dm1_healthy_dtc_count: {lo: 0, hi: 0, rationale: "[J1939-VEH-004] [SIM]"}
+  veh_dm1_healthy_lamps_on: {lo: 0, hi: 0, rationale: "[J1939-VEH-004] [SIM]"}
+  veh_dm1_rate_hz: {lo: 0.9, hi: 1.1, units: Hz, rationale: "[J1939-VEH-004] Per controller, once per second. [J1939]"}
+
+  # -- J1939-VEH-003 yaw-rate fault ------------------------------------------------
+  veh_yaw_dtc_latency_s: {lo: 0.0, hi: 1.0, units: s, rationale: "[J1939-VEH-003] Injection to DM1 with the DTC (host clock). [SIM][ENG]"}
+  veh_yaw_dtc:
+    expected: "1808/2"
+    rationale: "[J1939-VEH-003] SPN 1808 (yaw rate), FMI 2 (data erratic). [J1939][SIM]"
+  veh_yaw_dtc_lamp_amber: {expected: "1", rationale: "[J1939-VEH-003] [SIM]"}
+  veh_vdc2_yaw_error_indicator:
+    expected: "yes"
+    rationale: "[J1939-VEH-003] VDC2 yaw rate in the error range (0xFExx) while the DTC is active. [J1939]"
+  veh_yaw_dtc_cleared_s: {lo: 0.0, hi: 2.0, units: s, rationale: "[J1939-VEH-003] Removal to DM1 without DTC. [SIM][ENG]"}
+
+  # -- J1939-FW-002 / FW-003 firmware broadcast (firmware clock) ------------------
+  fw_status_period_mean_ms: {lo: 99.0, hi: 101.0, units: ms, rationale: "[J1939-FW-002] CONFIG_MOTOR_J1939_STATUS_PERIOD_MS. [P1]"}
+  fw_status_period_max_dev_ms: {hi: 10.0, units: ms, rationale: "[J1939-FW-002] [ENG]"}
+  fw_status_supply_error_v: {hi: 0.1, units: V, rationale: "[J1939-FW-002] |decoded VM - PSU setting|. [ENG]"}
+  fw_dm1_period_mean_ms: {lo: 990.0, hi: 1010.0, units: ms, rationale: "[J1939-FW-003] [J1939][P1]"}
+  fw_dm1_healthy_dtc_count: {lo: 0, hi: 0, rationale: "[J1939-FW-003] [P1]"}
+  fw_dm1_healthy_lamps_on: {lo: 0, hi: 0, rationale: "[J1939-FW-003] [P1]"}
+
+  # -- J1939-FW-004 requests ----------------------------------------------------------
+  fw_request_response_ms:
+    lo: 0.0
+    hi: 200.0
+    units: ms
+    rationale: "[J1939-FW-004] Request to first response frame (RTS), firmware clock; Tr = 200 ms. [J1939]"
+  fw_soft_cmdt_data: {expected: match, rationale: "[J1939-FW-004] SOFT = 2 fields, 'motor-controller-firmware*0.1.0*'. [P1]"}
+  fw_soft_bam_data: {expected: match, rationale: "[J1939-FW-004] Same content by BAM. [P1]"}
+  fw_ci_data: {expected: match, rationale: "[J1939-FW-004] 'MCFW*MC-DRV8871-G474*<serial>*1*'. [P1]"}
+  fw_nack_control: {expected: "1", rationale: "[J1939-FW-004] Acknowledgement control byte 1 = NACK. [J1939]"}
+
+  # -- J1939-TP-002 BAM spacing -----------------------------------------------------------
+  fw_bam_gap_min_ms:
+    lo: 48.0
+    units: ms
+    rationale: "[J1939-TP-002] 50 ms minus the 2 ms clock-mapping allowance (firmware clock). [J1939][ENG]"
+  fw_bam_gap_max_ms: {hi: 200.0, units: ms, rationale: "[J1939-TP-002] [J1939]"}
+  py_bam_gap_min_ms: {lo: 50.0, units: ms, rationale: "[J1939-TP-002] Station BAM, kernel receive timestamps at the engine node (host clock). [J1939]"}
+  py_bam_gap_max_ms: {hi: 200.0, units: ms, rationale: "[J1939-TP-002] [J1939]"}
+  py_bam_data: {expected: match, rationale: "[J1939-TP-002] 100-byte BAM received intact by the engine node. [ENG]"}
+
+  # -- J1939-FW-005 / FW-006 under-voltage DTC ---------------------------------------
+  fw_uv_dm1_latency_ms:
+    lo: -10.0
+    hi: 50.0
+    units: ms
+    rationale: "[J1939-FW-005] First TELEM with the UV bit to DM1 with the DTC, firmware clock. [P1][ENG]"
+  fw_uv_dtc: {expected: "168/1/1", rationale: "[J1939-FW-005] SPN 168 / FMI 1 / OC 1. [P1]"}
+  fw_uv_lamp_amber: {expected: "1", rationale: "[J1939-FW-005] [P1]"}
+  fw_uv_lamp_red: {expected: "0", rationale: "[J1939-FW-005] [P1]"}
+  fw_dm11_ack: {expected: "0", rationale: "[J1939-FW-006] Control byte 0 = ACK (all faults cleared). [J1939][P1]"}
+  fw_dm1_after_clear_dtcs: {expected: "0", rationale: "[J1939-FW-006] [P1]"}
+  fw_dm2_dtc: {expected: "168/1/1", rationale: "[J1939-FW-006] Previously active DTC. [P1]"}
+
+  # -- J1939-FW-007 two DTCs by BAM ------------------------------------------------------
+  fw_dm1_bam_dtcs: {expected: "168/1/2,520194/9/1", rationale: "[J1939-FW-007] [P1]"}
+  fw_dm1_bam_lamp_amber: {expected: "1", rationale: "[J1939-FW-007] [P1]"}
+
+  # -- J1939-FW-008 firmware RTS/CTS sender ------------------------------------------
+  fw_cmdt_after_loss_data: {expected: match, rationale: "[J1939-FW-008] [P1]"}
+  fw_cmdt_retransmits_delta: {expected: "1", rationale: "[J1939-FW-008] Firmware counter of CTS asking for sent packets. [P1]"}
+  fw_dt_after_abort: {expected: "0", rationale: "[J1939-FW-008] Data packets later than 50 ms after the Abort. [P1][ENG]"}
+  fw_cmdt_aborted_rx_delta: {expected: "1", rationale: "[J1939-FW-008] [P1]"}
+  fw_t3_abort_reason: {expected: "3", rationale: "[J1939-FW-008] Abort reason 3 = timeout. [J1939]"}
+  fw_t3_abort_ms:
+    lo: 1248.0
+    hi: 1300.0
+    units: ms
+    rationale: "[J1939-FW-008] RTS to Abort, firmware clock: T3 1250 ms, 2 ms clock-mapping allowance, +50 ms for the 10 ms poll. [J1939][ENG]"
+
+  # -- J1939-TP-001 station transport on vcan ----------------------------------------
+  py_cmdt_1785_data: {expected: match, rationale: "[J1939-TP-001] 1785 bytes station -> engine node. [J1939]"}
+  py_cmdt_1785_retransmit_requests: {expected: "1", rationale: "[J1939-TP-001] One packet dropped at the receiver. [ENG]"}

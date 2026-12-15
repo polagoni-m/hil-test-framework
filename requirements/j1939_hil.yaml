@@ -1,0 +1,213 @@
+# J1939 requirements for the HIL sequence: the haul-truck model (simulated
+# engine and brake controllers, SA 0x00 / 0x0B) and the motor controller
+# firmware (SA 0x80, Zephyr native_sim) on one SocketCAN vcan bus, with the
+# station as service tool (SA 0xF9).
+#
+# Each requirement is a "shall" statement verified by
+#   - HIL measurements of j1939_tests/ (judged by config/limits/j1939_hil.yaml;
+#     the names are listed under `measurements`), and/or
+#   - unit tests marked @pytest.mark.req(<id>) (Python, tests/) or the
+#     firmware's Ztest suite tests/j1939 (method `unit`, listed under `ztest`).
+# Thresholds were written before the first HIL run of this sequence and are
+# not changed to make a result pass; a requirement that is not met is reported
+# as FAIL with an explanation.
+#
+# Where the numbers come from:
+#   [J1939]  public descriptions of SAE J1939 behaviour (transport timeouts,
+#            BAM spacing 50-200 ms, request response time Tr 200 ms, DM1 once
+#            per second); no text of the standard is reproduced
+#   [P1]     motor-controller-firmware j1939 branch (Kconfig defaults, fault map)
+#   [SIM]    hilstation/plant/truck_ecus.py configuration
+#   [ENG]    engineering judgement, stated
+#
+# Fields: id, category, text, method (hil | unit | both), measurements,
+# ztest (firmware test suites), rationale.
+
+meta:
+  document: j1939_hil_requirements
+  version: 1
+  thresholds_frozen_on: '2026-12-14'
+  baseline_commit: c9c06e6
+  environment: Ubuntu 24.04 (WSL2), SocketCAN vcan, Zephyr native_sim, Python 3.12
+
+requirements:
+  - id: J1939-COD-001
+    category: Codec
+    text: >-
+      The J1939 codecs shall encode and decode 29-bit identifiers (priority,
+      PGN, PDU1 destination / PDU2 group extension, source address), parameter
+      scaling (resolution, offset, not-available and error ranges), the NAME
+      and DM1/DM2 DTC fields (19-bit SPN, FMI, occurrence count, lamps)
+      identically in the firmware (C) and the station (Python).
+    method: unit
+    measurements: []
+    ztest: [motorctl.j1939]
+    rationale: Reference values are published examples (EEC1 = 0x0CF00400) and hand-packed layouts. [J1939]
+
+  - id: J1939-TP-001
+    category: Transport protocol
+    text: >-
+      The station's transport protocol shall transfer 9..1785-byte messages by
+      BAM and by RTS/CTS, reassemble packets received out of order, request
+      lost packets again (RTS/CTS), drop an incomplete BAM at T1, abort after
+      2 unanswered retransmission requests, and apply the T1/T2/T3/T4 timeouts;
+      on vcan a 1785-byte RTS/CTS transfer with one lost packet shall complete
+      with identical data.
+    method: both
+    measurements: [py_cmdt_1785_data, py_cmdt_1785_retransmit_requests]
+    ztest: [motorctl.j1939]
+    rationale: Timeouts T1 750 ms, T2/T3 1250 ms, T4 1050 ms; at most 255 packets of 7 bytes. [J1939]
+
+  - id: J1939-TP-002
+    category: Transport protocol
+    text: >-
+      Every BAM sender (firmware and station) shall space the data packets of
+      a BAM by 50 to 200 ms.
+    method: hil
+    measurements: [fw_bam_gap_min_ms, fw_bam_gap_max_ms, py_bam_gap_min_ms, py_bam_gap_max_ms,
+                   py_bam_data]
+    ztest: [motorctl.j1939]
+    rationale: BAM packet spacing 50-200 ms; firmware gap is CONFIG_MOTOR_J1939_BAM_GAP_MS = 50, judged on the firmware clock. [J1939][P1]
+
+  - id: J1939-VEH-001
+    category: Vehicle model broadcast
+    text: >-
+      The simulated vehicle shall broadcast EEC1 every 20 ms, VDC2 every 10 ms,
+      and CCVS1 and EBC1 every 100 ms, with a mean period within 2 % of nominal
+      and the 99th percentile of |period - nominal| within half the nominal
+      period, over a 10 s window.
+    method: hil
+    measurements: [eec1_period_mean_ms, eec1_period_p99_dev_ms, vdc2_period_mean_ms,
+                   vdc2_period_p99_dev_ms, ccvs1_period_mean_ms, ccvs1_period_p99_dev_ms,
+                   ebc1_period_mean_ms, ebc1_period_p99_dev_ms]
+    ztest: []
+    rationale: Rates are the simulation's configuration; 2 % and half a period are engineering limits for a host process (no real-time OS). [SIM][ENG]
+
+  - id: J1939-VEH-002
+    category: Vehicle model values
+    text: >-
+      Every EEC1, CCVS1, EBC1 and VDC2 parameter the station decodes from the
+      bus shall equal the value the vehicle model encoded within half a
+      resolution step (engine speed 0.0625 rpm, wheel speed 1/512 km/h, yaw
+      rate 1/16384 rad/s, ...), for at least 1000 frames and with no frame
+      left unmatched.
+    method: hil
+    measurements: [veh_value_max_err_lsb, veh_value_frames_compared, veh_value_unmatched_frames]
+    ztest: []
+    rationale: Rounding to the nearest raw step is the only loss in an exact encode/decode chain. [J1939][ENG]
+
+  - id: J1939-VEH-003
+    category: Vehicle model diagnostics
+    text: >-
+      When a 0.08 rad/s yaw-rate sensor offset is injected while driving, the
+      simulated brake controller shall broadcast DM1 with SPN 1808 FMI 2 and
+      the amber lamp within 1.0 s, send the VDC2 yaw rate as "error" while the
+      DTC is active, and clear the DTC from DM1 within 2.0 s of the fault
+      being removed.
+    method: hil
+    measurements: [veh_yaw_dtc_latency_s, veh_yaw_dtc, veh_yaw_dtc_lamp_amber,
+                   veh_vdc2_yaw_error_indicator, veh_yaw_dtc_cleared_s]
+    ztest: []
+    rationale: Plausibility persistence 0.5 s and heal time 1.0 s plus message spacing. [SIM][ENG]
+
+  - id: J1939-VEH-004
+    category: Vehicle model diagnostics
+    text: >-
+      In healthy operation the simulated engine and brake controllers shall
+      broadcast DM1 once per second with no active DTC and all lamps off.
+    method: hil
+    measurements: [veh_dm1_healthy_dtc_count, veh_dm1_healthy_lamps_on, veh_dm1_rate_hz]
+    ztest: []
+    rationale: DM1 once per second. [J1939][SIM]
+
+  - id: J1939-FW-001
+    category: Firmware network management
+    text: >-
+      The firmware shall claim source address 0x80 at start-up with its NAME
+      (identity 0x1A4B, not arbitrary-address capable) and answer a request
+      for Address Claimed with the same claim.
+    method: hil
+    measurements: [fw_boot_claim_seen, fw_claimed_address, fw_name_identity, fw_name_arbitrary]
+    ztest: []
+    rationale: CONFIG_MOTOR_J1939_SA = 128, CONFIG_MOTOR_J1939_IDENTITY = 0x1a4b. [P1]
+
+  - id: J1939-FW-002
+    category: Firmware broadcast
+    text: >-
+      The firmware shall broadcast its motor status (PGN 65296) every
+      100 ms +-1 ms mean on its own clock, with no period off by more than
+      10 ms, and report the supply voltage within 0.1 V of the station supply.
+    method: hil
+    measurements: [fw_status_period_mean_ms, fw_status_period_max_dev_ms, fw_status_supply_error_v]
+    ztest: []
+    rationale: CONFIG_MOTOR_J1939_STATUS_PERIOD_MS = 100; 0.05 V/bit plus the firmware's VM filter. [P1][ENG]
+
+  - id: J1939-FW-003
+    category: Firmware diagnostics
+    text: >-
+      The firmware shall broadcast DM1 every 1000 ms +-10 ms mean on its own
+      clock, with no DTC and all lamps off while no fault is latched.
+    method: hil
+    measurements: [fw_dm1_period_mean_ms, fw_dm1_healthy_dtc_count, fw_dm1_healthy_lamps_on]
+    ztest: []
+    rationale: DM1 once per second. [J1939][P1]
+
+  - id: J1939-FW-004
+    category: Firmware requests
+    text: >-
+      The firmware shall answer a request within 200 ms (first response frame,
+      firmware clock): software identification by RTS/CTS to a requester and
+      by BAM to a global request, component identification with the unit's
+      serial number, and a NACK for an unsupported PGN requested
+      destination-specifically.
+    method: hil
+    measurements: [fw_request_response_ms, fw_soft_cmdt_data, fw_soft_bam_data, fw_ci_data,
+                   fw_nack_control]
+    ztest: []
+    rationale: Response time Tr = 200 ms. [J1939]
+
+  - id: J1939-FW-005
+    category: Firmware diagnostics
+    text: >-
+      When the supply drops below the under-voltage trip, the firmware shall
+      send DM1 with SPN 168 FMI 1, occurrence count 1 and only the amber lamp
+      within 50 ms (firmware clock) of the fault appearing in its telemetry.
+    method: hil
+    measurements: [fw_uv_dm1_latency_ms, fw_uv_dtc, fw_uv_lamp_amber, fw_uv_lamp_red]
+    ztest: [motorctl.j1939]
+    rationale: Fault manager polled every 10 ms, DM1 on a change of state; the telemetry fault bit is itself sampled every 10 ms, hence -10 ms is allowed. [P1][ENG]
+
+  - id: J1939-FW-006
+    category: Firmware diagnostics
+    text: >-
+      A destination-specific DM11 request shall clear the latched faults and be
+      acknowledged; afterwards DM1 shall carry no DTC and DM2 shall list the
+      cleared DTC with its occurrence count.
+    method: hil
+    measurements: [fw_dm11_ack, fw_dm1_after_clear_dtcs, fw_dm2_dtc]
+    ztest: [motorctl.j1939]
+    rationale: DM11 clears active DTCs, which then become previously active (DM2). [J1939][P1]
+
+  - id: J1939-FW-007
+    category: Firmware diagnostics
+    text: >-
+      With two faults latched (command timeout, then under-voltage) the
+      firmware shall broadcast DM1 by BAM carrying both DTCs (SPN 168 FMI 1
+      occurrence 2, SPN 520194 FMI 9) with the amber lamp.
+    method: hil
+    measurements: [fw_dm1_bam_dtcs, fw_dm1_bam_lamp_amber]
+    ztest: [motorctl.j1939]
+    rationale: Two DTCs = 10 bytes, more than one frame. [J1939][P1]
+
+  - id: J1939-FW-008
+    category: Firmware transport
+    text: >-
+      The firmware's RTS/CTS sender shall send again the packets a CTS asks
+      for after a lost packet, stop sending after a Connection Abort from the
+      receiver, and abort with reason 3 when no CTS arrives within T3
+      (1250 ms, firmware clock).
+    method: both
+    measurements: [fw_cmdt_after_loss_data, fw_cmdt_retransmits_delta, fw_dt_after_abort,
+                   fw_cmdt_aborted_rx_delta, fw_t3_abort_reason, fw_t3_abort_ms]
+    ztest: [motorctl.j1939]
+    rationale: T3 = 1250 ms. [J1939][P1]
