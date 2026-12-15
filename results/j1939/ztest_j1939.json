@@ -2,7 +2,7 @@
  "environment": {
   "zephyr_version": "v4.5.0-7787-g1b0463223f6d",
   "toolchain": "zephyr/gnu",
-  "run_date": "2026-12-15T04:19:06+00:00",
+  "run_date": "2026-12-15T09:19:50+00:00",
   "os": "Linux"
  },
  "testsuites": [
@@ -83,6 +83,16 @@
     },
     {
      "identifier": "motorctl.j1939.j1939_tp.bam_gap_clamped",
+     "execution_time": "0.00",
+     "status": "passed"
+    },
+    {
+     "identifier": "motorctl.j1939.j1939_tp.t3_at_sub_ms_resolution",
+     "execution_time": "0.00",
+     "status": "passed"
+    },
+    {
+     "identifier": "motorctl.j1939.j1939_tp.bam_gap_at_sub_ms_resolution",
      "execution_time": "0.00",
      "status": "passed"
     },

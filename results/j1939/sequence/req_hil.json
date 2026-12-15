@@ -85,6 +85,14 @@
    ],
    "outcome": "passed",
    "message": ""
+  },
+  {
+   "nodeid": "j1939_tests/test_j1939_sequence.py::test_firmware_address_conflict",
+   "reqs": [
+    "J1939-FW-009"
+   ],
+   "outcome": "passed",
+   "message": ""
   }
  ]
 }
