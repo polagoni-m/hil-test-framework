@@ -3,12 +3,14 @@
 The firmware on native_sim does not run in real time, so its timing is
 judged on its own clock: the motor controller's 11-bit heartbeat
 (0x700 + node, 10 Hz) carries the firmware uptime in ms. Each heartbeat is
-one (host receive time, uptime) pair; a host timestamp is mapped to
-firmware milliseconds by linear interpolation between the neighbouring
-heartbeats (100 ms of firmware time apart). A single least-squares line
-is not used for mapping: under host load native_sim's rate against wall
-clock changes within seconds (RMS residuals of 12-277 ms were seen), so
-the line's rate and residual are kept only as diagnostics.
+one (host receive time, uptime) pair. A host timestamp is mapped to
+firmware milliseconds with a least-squares line through the heartbeats
+within +-0.5 s of it (about 10 heartbeats). Local, because under host
+load native_sim's rate against the host clock changes within seconds (one
+line over a 6.5 s window left RMS residuals of 12-277 ms); a line rather
+than interpolation between the two neighbours, because a heartbeat's
+uptime is read before a send that can wait up to 5 ms for the transmit
+slot, and a single late heartbeat would bend a 50 ms interval by that much.
 Simulated vehicle messages come from a host process and are judged on
 the host's CLOCK_MONOTONIC (kernel receive timestamps converted in
 hilstation/j1939/node.py; the wall clock is not used because it can be
@@ -32,17 +34,22 @@ class DutClock:
     host_s: tuple = ()  # heartbeat host times [s], increasing
     dut_ms: tuple = ()  # heartbeat uptimes [ms]
 
+    half_window_s: float = 0.5
+
     def to_dut_ms(self, t_host: float) -> float:
-        """Firmware ms at host time t_host: interpolation between heartbeats,
-        the fitted rate beyond the first / last heartbeat."""
+        """Firmware ms at host time t_host: least-squares line through the
+        heartbeats within +-half_window_s (the whole-window line if fewer
+        than 3 heartbeats are that close)."""
         if not self.host_s:
             return self.rate * t_host * 1000.0 + self.offset_ms
-        h, d = self.host_s, self.dut_ms
-        if t_host <= h[0]:
-            return d[0] - self.rate * (h[0] - t_host) * 1000.0
-        if t_host >= h[-1]:
-            return d[-1] + self.rate * (t_host - h[-1]) * 1000.0
-        return float(np.interp(t_host, h, d))
+        h = np.asarray(self.host_s)
+        d = np.asarray(self.dut_ms)
+        sel = np.abs(h - t_host) <= self.half_window_s
+        if sel.sum() < 3:
+            return self.rate * t_host * 1000.0 + self.offset_ms
+        hs, ds = h[sel], d[sel]
+        a, b = np.polyfit((hs - t_host) * 1000.0, ds, 1)
+        return float(b)
 
 
 def fit_dut_clock(heartbeats: list[tuple[float, int]]) -> DutClock:
