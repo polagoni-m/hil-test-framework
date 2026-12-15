@@ -89,7 +89,7 @@ and life-test results were produced with the earlier pin `2da67fc`, before
 UDS existed) and is not modified; everything station-specific is added at build time
 (`EXTRA_ZEPHYR_MODULES`, `EXTRA_CONF_FILE`, a devicetree overlay that points
 the CAN controller at a host SocketCAN interface). On the `j1939` branch
-the pin is firmware commit `c11a4c4` (its `j1939` branch, which adds the
+the pin is firmware commit `ec2f302` (its `j1939` branch, which adds the
 J1939 node); that branch has to be published to the firmware repository
 before `git submodule update` resolves the pin.
 
@@ -281,7 +281,7 @@ bus were involved.
 
 | Part | Where | Why there |
 |---|---|---|
-| Firmware node (C) | [motor-controller-firmware `j1939` branch](https://github.com/polagoni-m/motor-controller-firmware/tree/j1939): `lib/j1939/`, `app/src/j1939_if.c` | The ECU side has to run in the firmware: address claim (SA 0x80), motor status PGN 65296 every 100 ms, DM1 every 1 s and on change from the fault manager, DM2/DM11, answers to requests (software and component identification, NACK), and BAM and RTS/CTS senders. It has no transport receiver: nothing it accepts is longer than 8 bytes, so an incoming RTS is refused with Connection Abort (reason 2). 23 Ztest cases cover the codec and transport. |
+| Firmware node (C) | [motor-controller-firmware `j1939` branch](https://github.com/polagoni-m/motor-controller-firmware/tree/j1939): `lib/j1939/`, `app/src/j1939_if.c` | The ECU side has to run in the firmware: address claim (SA 0x80), motor status PGN 65296 every 100 ms, DM1 every 1 s and on change from the fault manager, DM2/DM11, answers to requests (software and component identification, NACK), and BAM and RTS/CTS senders. It has no transport receiver: nothing it accepts is longer than 8 bytes, so an incoming RTS is refused with Connection Abort (reason 2). 25 Ztest cases cover the codec and transport. `motor j1939` also prints a timing record on the firmware clock (status period, BAM gaps, last T3). |
 | Station stack (Python) | [hilstation/j1939/](hilstation/j1939/) | The test side: 29-bit ID and PDU1/PDU2 codec, parameter scaling, DM1/DM2, the BAM/CMDT transport with T1–T4 timeouts, a node on python-can, the firmware-clock mapping and trace output. A station needs its own stack anyway, both to check the firmware's and to stand in for nodes that are not there. |
 | Plant | [hilstation/plant/](hilstation/plant/) | `haul_truck.py` is the dynamic bicycle model from vehicle-state-estimation-sysid (vendored unchanged). `truck_ecus.py` runs it in its own process and publishes EEC1 (20 ms), VDC2 (10 ms), CCVS1 and EBC1 (100 ms) and DM1 from SA 0x00 (engine) and 0x0B (brakes), with injectable sensor faults. |
 
@@ -304,15 +304,21 @@ and in the firmware's `docs/j1939.md`.
 
 ### Requirements and the sequence
 
-[requirements/j1939_hil.yaml](requirements/j1939_hil.yaml) has 15
-requirements, frozen before the first run. [config/limits/j1939_hil.yaml](config/limits/j1939_hil.yaml)
+[requirements/j1939_hil.yaml](requirements/j1939_hil.yaml) has 16
+requirements. The first 15 and their limits were committed together with
+the sequence (`a03314d`), after the first evaluation runs, so the history
+cannot show that they came first; J1939-FW-009 and the timing-limit change
+described below were added on 2026-12-15 by an independent verification.
+[config/limits/j1939_hil.yaml](config/limits/j1939_hil.yaml)
 holds one limit per measurement, and each rationale names its requirement.
-The [j1939_tests/](j1939_tests/) sequence has 10 steps: power-on and address
+The [j1939_tests/](j1939_tests/) sequence has 11 steps: power-on and address
 claim; vehicle broadcast periods and decoded values against the model's own
 values; an injected yaw-rate sensor offset and its DM1; firmware status and
 DM1 periods; requests (RTS/CTS, BAM, NACK); an under-voltage DM1, DM11 and
 DM2; two DTCs in one DM1 by BAM; the firmware's RTS/CTS with a lost packet,
-a receiver abort and T3; and a 1785-byte RTS/CTS transfer with a lost packet.
+a receiver abort and T3; a 1785-byte RTS/CTS transfer with a lost packet;
+and, last, an address-claim conflict (defend against a higher NAME, lose to
+a lower one, Cannot Claim).
 [tools/j1939_trace_matrix.py](tools/j1939_trace_matrix.py) joins the
 requirements with the sequencer database (every run), the pytest
 requirement markers and the firmware Ztest results into
@@ -325,47 +331,59 @@ From `tools/j1939_evaluate.sh` with 5 sequence runs
 ([results/j1939/summary.json](results/j1939/summary.json),
 [repeats.md](results/j1939/repeats.md)):
 
-- **Traceability: 15 requirements, 15 PASS, 0 FAIL, 0 NOT TESTED**, judged
-  over all 5 runs. 5/5 runs passed. The reference run took 36.8 s with
-  10/10 steps and 57/57 measurements passing.
+- **Traceability: 16 requirements, 16 PASS, 0 FAIL, 0 NOT TESTED**, judged
+  over all 5 runs. 5/5 runs passed. The reference run took 37.9 s with
+  11/11 steps and 62/62 measurements passing. Firmware `ec2f302`
+  (code as `4586ef0`), quiet host apart from the run itself.
 - Station unit tests: 81 passed (codec, transport, clock mapping). Firmware:
-  `motorctl.j1939` 23/23 Ztest cases.
+  `motorctl.j1939` 25/25 Ztest cases.
 
 | Measurement | Reference run | 5 runs (min..max) | Limit |
 |---|---|---|---|
-| EEC1 period, mean / p99 \|dev\| | 19.9998 / 0.544 ms | p99 0.423..0.725 ms | 19.6..20.4 / ≤ 10 ms |
-| VDC2 period, mean / p99 \|dev\| | 9.99994 / 0.394 ms | p99 0.313..0.584 ms | 9.8..10.2 / ≤ 5 ms |
+| EEC1 period, mean / p99 \|dev\| | 20.0008 / 0.643 ms | p99 0.643..1.18 ms | 19.6..20.4 / ≤ 10 ms |
+| VDC2 period, mean / p99 \|dev\| | 10.0001 / 0.481 ms | p99 0.481..1.148 ms | 9.8..10.2 / ≤ 5 ms |
 | Decoded value vs model, worst | 0.4999 LSB over 1700 frames | 0.4999 LSB | ≤ 0.5 LSB |
-| Yaw-rate DTC (SPN 1808 FMI 2) set / cleared | 0.510 s / 1.010 s | 0.5101..0.5103 s / 1.01 s | ≤ 1 s / ≤ 2 s |
-| Firmware status period, mean / max \|dev\| | 99.9997 / 4.19 ms | max 4.19..7.93 ms | 99..101 / ≤ 10 ms |
-| Firmware DM1 period, mean | 1000.44 ms | 999.1..1001 ms | 990..1010 ms |
-| Firmware request → first response | 0.152 ms | 0.152..0.698 ms | ≤ 200 ms |
-| Firmware under-voltage → DM1 (SPN 168 FMI 1) | 0.82 ms | −7.13..0.82 ms | −10..50 ms |
-| Firmware BAM packet gap, min / max | 49.88 / 53.04 ms | min 48.32..50.28 ms | ≥ 48 / ≤ 200 ms |
-| Station BAM packet gap, min / max | 50.11 / 50.24 ms | min 50.03..50.11 ms | ≥ 50 / ≤ 200 ms |
-| Firmware T3 abort (no CTS) | 1253.9 ms | 1248..1254 ms | 1248..1300 ms |
+| Yaw-rate DTC (SPN 1808 FMI 2) set / cleared | 0.510 s / 1.010 s | 0.5103..0.5105 s / 1.01 s | ≤ 1 s / ≤ 2 s |
+| Firmware status period, mean (mapped) / max \|dev\| (record) | 99.96 / 1.02 ms | max 1.02 ms | 99..101 / ≤ 10 ms |
+| Firmware DM1 period, mean | 1000.54 ms | 997.3..1001 ms | 990..1010 ms |
+| Firmware request → first response | 0.119 ms | 0.119..1.024 ms | ≤ 200 ms |
+| Firmware under-voltage → DM1 (SPN 168 FMI 1) | −3.58 ms | −3.58..−2.23 ms | −10..50 ms |
+| Firmware BAM packet gap, min / max (record) | 51.51 / 52.52 ms | min 51.51 ms | ≥ 50 / ≤ 200 ms |
+| Station BAM packet gap, min / max | 50.09 / 50.27 ms | min 50.04..50.12 ms | ≥ 50 / ≤ 200 ms |
+| Firmware T3 abort (no CTS, record) | 1250.43 ms | 1250..1251 ms | 1250..1300 ms |
+| Address conflict: defended / Cannot Claim / answered on request | yes / yes / yes | 5/5 | yes |
 
-Firmware times are on the firmware's own clock (see below). The other
-times use the host's monotonic clock.
+"Record" values come from the firmware's own timing record (`motor j1939`,
+microseconds on its clock). The other firmware times are mapped from the
+heartbeat (see below). The vehicle and station times use the host's
+monotonic clock.
 
 Transport throughput on vcan (reference run, `key_info`): a 1785-byte
 RTS/CTS transfer to the simulated engine with one lost packet took
-0.0825 s (21,638 B/s, 1 retransmission request). The firmware's software
-identification by RTS/CTS ran at 3,888.4 B/s. A 100-byte BAM (16 frames)
+0.0871 s (20,498 B/s, 1 retransmission request). The firmware's software
+identification by RTS/CTS ran at 4,118.8 B/s. A 100-byte BAM (16 frames)
 took 0.7528 s, set by the 50 ms packet spacing. vcan has no bit timing, so
 these are software-path figures, not bus figures.
 
 **Measurement notes.**
-- `native_sim` runs at about 0.84× host time in the reference run
+- `native_sim` runs at about 0.78× host time in the reference run
   (`fw_clock_rate`), and the rate drifts with host load. Firmware times
-  are therefore mapped from the 10 Hz heartbeat, which carries the uptime,
-  with a least-squares line through the heartbeats within ±0.5 s.
-- One line over a whole window left 11.7 ms RMS residual
-  (`fw_clock_fit_residual_ms`).
-- The firmware BAM-gap limit (≥ 48 ms) includes a 2 ms allowance for this
-  mapping. In the requirement the spacing is 50 ms.
-- Margins are thin on two measurements: the firmware BAM gap minimum
-  (48.32 ms in the worst run) and T3 (1248 ms, at the lower limit).
+  are mapped from the 10 Hz heartbeat, which carries the uptime, with a
+  least-squares line through the heartbeats within ±0.5 s. One line over
+  a whole window left 13.6 ms RMS residual (`fw_clock_fit_residual_ms`).
+- The mapping is not good enough for millisecond limits. On the original
+  firmware (`c11a4c4`) and a quiet host, the verification's 5-run
+  evaluation passed only 2 of 5 runs: status deviation up to 11.98 ms and
+  T3 down to 1247 ms (mapped). An instrumented build of the same firmware
+  printing its own send times measured a status deviation of at most
+  1.02 ms and T3 of at least 1249.4 ms. In the reference run above the
+  mapped status deviation was again 11.24 ms against 1.02 ms recorded.
+- Since 2026-12-15 the status deviation, the firmware BAM gaps and T3 are
+  therefore judged on the firmware's timing record, with the requirement's
+  numbers and no allowance (BAM ≥ 50 ms instead of ≥ 48 ms, T3 ≥ 1250 ms
+  instead of ≥ 1248 ms). The mapped values are still logged
+  (`*_mapped_ms`). Means, the request response and the under-voltage
+  latency are still mapped; they have wide margins.
 - An earlier evaluation (not kept) interpolated between the two
   neighbouring heartbeats, and its firmware BAM gap minimum fell below the
   limit in some runs. That led to the local fit.
@@ -375,6 +393,15 @@ these are software-path figures, not bus figures.
   so its gaps came out short of 50 ms on its own clock. It now times the next
   packet from the end of the send (firmware commit `caa17b1`, with a
   Ztest), and the station sender does the same.
+- Found by the verification: the gap was still counted from the truncated
+  millisecond uptime, so 15 of 150 gaps measured by an instrumented build
+  lay between 49.49 and 50 ms, and T3 could end up to 1 ms early. Fixed in
+  firmware `258b1a6` / `4586ef0` (rounded-up reference clock, two Ztests on
+  a microsecond time base); the same build then measured 50.50 ms as the
+  smallest gap.
+- Found by the verification: after losing its address the firmware ignored
+  a request for Address Claimed instead of answering Cannot Claim. Fixed in
+  `4586ef0`; J1939-FW-009 and the last sequence step check the conflict.
 - Under WSL2 the host wall clock was seen to step during runs. The
   station therefore converts kernel receive timestamps to
   `CLOCK_MONOTONIC` and counts any steps it sees
@@ -391,15 +418,16 @@ tools/ci_local.sh                          # the CI workflow's steps on a local 
 ```
 
 The firmware pin for this branch is the `j1939` branch of
-motor-controller-firmware (commit `c11a4c4`; results/j1939/ was produced
-with `eb7d433`, which differs from it only in the README). **That branch has to be
+motor-controller-firmware (commit `ec2f302`; results/j1939/ was produced
+with `4586ef0`, which differs from it only in documentation and
+results). **That branch has to be
 published to the firmware repository before `git submodule update` can
 resolve this pin.**
 
 ### Local CI
 
 [tools/ci_local.sh](tools/ci_local.sh) runs the CI workflow's steps on a
-local vcan. Both runs after the evaluation are kept in
+local vcan. The runs are kept in
 [results/j1939/ci_local/](results/j1939/ci_local/). In each, the full
 pytest suite passed 185 tests, the nominal EOL run passed 11, the UDS
 sequence 14, and the J1939 unit tests 81.
@@ -412,12 +440,20 @@ sequence 14, and the J1939 unit tests 81.
 - **Unchanged re-run: every step passed**, with 6.77 ms for the same
   measurement.
 
-So J1939-FW-002 has the least margin under host load. The limit was not
-changed.
+- **Third run, after the verification's changes** (firmware `4586ef0`,
+  status deviation judged on the firmware's timing record): every step
+  passed, the J1939 sequence with 11 steps
+  ([run3_after_fixes.log](results/j1939/ci_local/run3_after_fixes.log)).
 
-The matrix header names commit `78c1e15` because the evaluation ran before
-the sequence, timing and tools commits on top of it. Those files were
-committed unchanged afterwards.
+The 10 ms limit was not changed. What changed is how the deviation is
+measured: the verification showed that the heartbeat mapping alone can
+report about 12 ms while the firmware's own record stays near 1 ms (see
+the measurement notes above).
+
+The matrix header names commit `e8bcb9a` because the evaluation ran on the
+verification's uncommitted changes on top of it (test, limits,
+requirement, node and collector); those files were committed unchanged
+afterwards.
 
 ## Results
 
@@ -573,11 +609,10 @@ additions (vibration, ripple and thermal tests). Worksheet:
 - J1939 runs on vcan only, between simulated nodes: no bit timing,
   arbitration, error frames or bus load, and no real J1939 ECU. The
   vehicle ECUs are a Python model of a haul truck, not a vehicle. The
-  firmware has no transport receiver. Its address-claim arbitration (NAME
-  comparison, cannot-claim) is implemented but not tested; only the claim
-  itself is. Firmware
-  timing is inferred from its heartbeat, and two measurements (BAM gap
-  minimum, status-period deviation) have little margin under host load.
+  firmware has no transport receiver, and it does not delay its Cannot
+  Claim answer pseudo-randomly. Firmware timing limits rely on the
+  firmware's own timing record; the heartbeat mapping used for the other
+  firmware times can be off by several milliseconds under host load.
 
 ## Next steps
 
