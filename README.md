@@ -89,7 +89,7 @@ and life-test results were produced with the earlier pin `2da67fc`, before
 UDS existed) and is not modified; everything station-specific is added at build time
 (`EXTRA_ZEPHYR_MODULES`, `EXTRA_CONF_FILE`, a devicetree overlay that points
 the CAN controller at a host SocketCAN interface). On the `j1939` branch
-the pin is firmware commit `eb7d433` (its `j1939` branch, which adds the
+the pin is firmware commit `c11a4c4` (its `j1939` branch, which adds the
 J1939 node); that branch has to be published to the firmware repository
 before `git submodule update` resolves the pin.
 
@@ -391,7 +391,8 @@ tools/ci_local.sh                          # the CI workflow's steps on a local 
 ```
 
 The firmware pin for this branch is the `j1939` branch of
-motor-controller-firmware (commit `eb7d433`). **That branch has to be
+motor-controller-firmware (commit `c11a4c4`; results/j1939/ was produced
+with `eb7d433`, which differs from it only in the README). **That branch has to be
 published to the firmware repository before `git submodule update` can
 resolve this pin.**
 
