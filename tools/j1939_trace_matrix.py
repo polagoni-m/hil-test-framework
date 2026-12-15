@@ -184,8 +184,9 @@ def write(rows: list[dict], meta: dict, runs: list, out: Path) -> dict:
     for r in rows:
         cats.setdefault(r["category"], Counter())[r["verdict"]] += 1
     head = (f"Generated {datetime.now().isoformat(timespec='seconds')} at commit {git_head()}. "
-            f"Thresholds frozen on {meta.get('thresholds_frozen_on')} "
-            f"(baseline {meta.get('baseline_commit')}). HIL evidence: {len(runs)} sequence "
+            f"Thresholds frozen on {meta.get('thresholds_frozen_on')}"
+            + (f", amended on {meta['amended_on']} " if meta.get("amended_on") else " ")
+            + f"(baseline {meta.get('baseline_commit')}). HIL evidence: {len(runs)} sequence "
             f"run(s), {sum(r['result'] == 'PASS' for r in runs)} passed "
             f"(firmware {runs[0]['fw_version']}; first run {runs[0]['run_id']}).")
     tested = count["PASS"] + count["FAIL"]

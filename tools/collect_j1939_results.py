@@ -35,6 +35,7 @@ KEY_INFO = [
     "fw_soft_bam_host_seconds", "py_bam_100_frames", "py_bam_100_seconds",
     "py_cmdt_1785_seconds", "py_cmdt_1785_bytes_per_s", "veh_speed_range_kmh",
     "veh_value_worst_parameter", "eec1_frames", "vdc2_frames",
+    "fw_status_period_max_dev_mapped_ms", "fw_bam_gap_min_mapped_ms", "fw_t3_abort_mapped_ms",
 ]
 
 
@@ -157,6 +158,8 @@ def main(argv=None) -> int:
 
     by_name = {r["name"]: r for r in rows}
     summary = {
+        "overall": "PASS" if all(r["result"] == "PASS" for r in runs)
+                   and matrix.get("FAIL", 0) == 0 and matrix.get("NOT TESTED", 0) == 0 else "FAIL",
         "reference_run": ref["run_id"], "result": ref["result"],
         "duration_s": round(ref["duration_s"], 1), "fw_version": ref["fw_version"],
         "steps": steps, "measurements": verdicts,
@@ -167,7 +170,8 @@ def main(argv=None) -> int:
         "truck_sim": info.get("truck_sim"),
     }
     (dst / "summary.json").write_text(json.dumps(summary, indent=1), encoding="utf-8")
-    print(json.dumps({"result": ref["result"], "runs": summary["runs"], "matrix": matrix,
+    print(json.dumps({"overall": summary["overall"], "reference_run_result": ref["result"],
+                      "runs": summary["runs"], "matrix": matrix,
                       "unit": unit_counts}))
     return 0
 
