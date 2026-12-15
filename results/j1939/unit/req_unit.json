@@ -1,0 +1,652 @@
+{
+ "records": [
+  {
+   "nodeid": "tests/test_j1939_codec.py::test_eec1_identifier_matches_the_usual_value",
+   "reqs": [
+    "J1939-COD-001"
+   ],
+   "outcome": "passed",
+   "message": ""
+  },
+  {
+   "nodeid": "tests/test_j1939_codec.py::test_pdu1_destination_is_not_part_of_the_pgn",
+   "reqs": [
+    "J1939-COD-001"
+   ],
+   "outcome": "passed",
+   "message": ""
+  },
+  {
+   "nodeid": "tests/test_j1939_codec.py::test_identifier_roundtrip[0-256]",
+   "reqs": [
+    "J1939-COD-001"
+   ],
+   "outcome": "passed",
+   "message": ""
+  },
+  {
+   "nodeid": "tests/test_j1939_codec.py::test_identifier_roundtrip[0-61184]",
+   "reqs": [
+    "J1939-COD-001"
+   ],
+   "outcome": "passed",
+   "message": ""
+  },
+  {
+   "nodeid": "tests/test_j1939_codec.py::test_identifier_roundtrip[0-65226]",
+   "reqs": [
+    "J1939-COD-001"
+   ],
+   "outcome": "passed",
+   "message": ""
+  },
+  {
+   "nodeid": "tests/test_j1939_codec.py::test_identifier_roundtrip[0-126980]",
+   "reqs": [
+    "J1939-COD-001"
+   ],
+   "outcome": "passed",
+   "message": ""
+  },
+  {
+   "nodeid": "tests/test_j1939_codec.py::test_identifier_roundtrip[0-261904]",
+   "reqs": [
+    "J1939-COD-001"
+   ],
+   "outcome": "passed",
+   "message": ""
+  },
+  {
+   "nodeid": "tests/test_j1939_codec.py::test_identifier_roundtrip[1-256]",
+   "reqs": [
+    "J1939-COD-001"
+   ],
+   "outcome": "passed",
+   "message": ""
+  },
+  {
+   "nodeid": "tests/test_j1939_codec.py::test_identifier_roundtrip[1-61184]",
+   "reqs": [
+    "J1939-COD-001"
+   ],
+   "outcome": "passed",
+   "message": ""
+  },
+  {
+   "nodeid": "tests/test_j1939_codec.py::test_identifier_roundtrip[1-65226]",
+   "reqs": [
+    "J1939-COD-001"
+   ],
+   "outcome": "passed",
+   "message": ""
+  },
+  {
+   "nodeid": "tests/test_j1939_codec.py::test_identifier_roundtrip[1-126980]",
+   "reqs": [
+    "J1939-COD-001"
+   ],
+   "outcome": "passed",
+   "message": ""
+  },
+  {
+   "nodeid": "tests/test_j1939_codec.py::test_identifier_roundtrip[1-261904]",
+   "reqs": [
+    "J1939-COD-001"
+   ],
+   "outcome": "passed",
+   "message": ""
+  },
+  {
+   "nodeid": "tests/test_j1939_codec.py::test_identifier_roundtrip[2-256]",
+   "reqs": [
+    "J1939-COD-001"
+   ],
+   "outcome": "passed",
+   "message": ""
+  },
+  {
+   "nodeid": "tests/test_j1939_codec.py::test_identifier_roundtrip[2-61184]",
+   "reqs": [
+    "J1939-COD-001"
+   ],
+   "outcome": "passed",
+   "message": ""
+  },
+  {
+   "nodeid": "tests/test_j1939_codec.py::test_identifier_roundtrip[2-65226]",
+   "reqs": [
+    "J1939-COD-001"
+   ],
+   "outcome": "passed",
+   "message": ""
+  },
+  {
+   "nodeid": "tests/test_j1939_codec.py::test_identifier_roundtrip[2-126980]",
+   "reqs": [
+    "J1939-COD-001"
+   ],
+   "outcome": "passed",
+   "message": ""
+  },
+  {
+   "nodeid": "tests/test_j1939_codec.py::test_identifier_roundtrip[2-261904]",
+   "reqs": [
+    "J1939-COD-001"
+   ],
+   "outcome": "passed",
+   "message": ""
+  },
+  {
+   "nodeid": "tests/test_j1939_codec.py::test_identifier_roundtrip[3-256]",
+   "reqs": [
+    "J1939-COD-001"
+   ],
+   "outcome": "passed",
+   "message": ""
+  },
+  {
+   "nodeid": "tests/test_j1939_codec.py::test_identifier_roundtrip[3-61184]",
+   "reqs": [
+    "J1939-COD-001"
+   ],
+   "outcome": "passed",
+   "message": ""
+  },
+  {
+   "nodeid": "tests/test_j1939_codec.py::test_identifier_roundtrip[3-65226]",
+   "reqs": [
+    "J1939-COD-001"
+   ],
+   "outcome": "passed",
+   "message": ""
+  },
+  {
+   "nodeid": "tests/test_j1939_codec.py::test_identifier_roundtrip[3-126980]",
+   "reqs": [
+    "J1939-COD-001"
+   ],
+   "outcome": "passed",
+   "message": ""
+  },
+  {
+   "nodeid": "tests/test_j1939_codec.py::test_identifier_roundtrip[3-261904]",
+   "reqs": [
+    "J1939-COD-001"
+   ],
+   "outcome": "passed",
+   "message": ""
+  },
+  {
+   "nodeid": "tests/test_j1939_codec.py::test_identifier_roundtrip[4-256]",
+   "reqs": [
+    "J1939-COD-001"
+   ],
+   "outcome": "passed",
+   "message": ""
+  },
+  {
+   "nodeid": "tests/test_j1939_codec.py::test_identifier_roundtrip[4-61184]",
+   "reqs": [
+    "J1939-COD-001"
+   ],
+   "outcome": "passed",
+   "message": ""
+  },
+  {
+   "nodeid": "tests/test_j1939_codec.py::test_identifier_roundtrip[4-65226]",
+   "reqs": [
+    "J1939-COD-001"
+   ],
+   "outcome": "passed",
+   "message": ""
+  },
+  {
+   "nodeid": "tests/test_j1939_codec.py::test_identifier_roundtrip[4-126980]",
+   "reqs": [
+    "J1939-COD-001"
+   ],
+   "outcome": "passed",
+   "message": ""
+  },
+  {
+   "nodeid": "tests/test_j1939_codec.py::test_identifier_roundtrip[4-261904]",
+   "reqs": [
+    "J1939-COD-001"
+   ],
+   "outcome": "passed",
+   "message": ""
+  },
+  {
+   "nodeid": "tests/test_j1939_codec.py::test_identifier_roundtrip[5-256]",
+   "reqs": [
+    "J1939-COD-001"
+   ],
+   "outcome": "passed",
+   "message": ""
+  },
+  {
+   "nodeid": "tests/test_j1939_codec.py::test_identifier_roundtrip[5-61184]",
+   "reqs": [
+    "J1939-COD-001"
+   ],
+   "outcome": "passed",
+   "message": ""
+  },
+  {
+   "nodeid": "tests/test_j1939_codec.py::test_identifier_roundtrip[5-65226]",
+   "reqs": [
+    "J1939-COD-001"
+   ],
+   "outcome": "passed",
+   "message": ""
+  },
+  {
+   "nodeid": "tests/test_j1939_codec.py::test_identifier_roundtrip[5-126980]",
+   "reqs": [
+    "J1939-COD-001"
+   ],
+   "outcome": "passed",
+   "message": ""
+  },
+  {
+   "nodeid": "tests/test_j1939_codec.py::test_identifier_roundtrip[5-261904]",
+   "reqs": [
+    "J1939-COD-001"
+   ],
+   "outcome": "passed",
+   "message": ""
+  },
+  {
+   "nodeid": "tests/test_j1939_codec.py::test_identifier_roundtrip[6-256]",
+   "reqs": [
+    "J1939-COD-001"
+   ],
+   "outcome": "passed",
+   "message": ""
+  },
+  {
+   "nodeid": "tests/test_j1939_codec.py::test_identifier_roundtrip[6-61184]",
+   "reqs": [
+    "J1939-COD-001"
+   ],
+   "outcome": "passed",
+   "message": ""
+  },
+  {
+   "nodeid": "tests/test_j1939_codec.py::test_identifier_roundtrip[6-65226]",
+   "reqs": [
+    "J1939-COD-001"
+   ],
+   "outcome": "passed",
+   "message": ""
+  },
+  {
+   "nodeid": "tests/test_j1939_codec.py::test_identifier_roundtrip[6-126980]",
+   "reqs": [
+    "J1939-COD-001"
+   ],
+   "outcome": "passed",
+   "message": ""
+  },
+  {
+   "nodeid": "tests/test_j1939_codec.py::test_identifier_roundtrip[6-261904]",
+   "reqs": [
+    "J1939-COD-001"
+   ],
+   "outcome": "passed",
+   "message": ""
+  },
+  {
+   "nodeid": "tests/test_j1939_codec.py::test_identifier_roundtrip[7-256]",
+   "reqs": [
+    "J1939-COD-001"
+   ],
+   "outcome": "passed",
+   "message": ""
+  },
+  {
+   "nodeid": "tests/test_j1939_codec.py::test_identifier_roundtrip[7-61184]",
+   "reqs": [
+    "J1939-COD-001"
+   ],
+   "outcome": "passed",
+   "message": ""
+  },
+  {
+   "nodeid": "tests/test_j1939_codec.py::test_identifier_roundtrip[7-65226]",
+   "reqs": [
+    "J1939-COD-001"
+   ],
+   "outcome": "passed",
+   "message": ""
+  },
+  {
+   "nodeid": "tests/test_j1939_codec.py::test_identifier_roundtrip[7-126980]",
+   "reqs": [
+    "J1939-COD-001"
+   ],
+   "outcome": "passed",
+   "message": ""
+  },
+  {
+   "nodeid": "tests/test_j1939_codec.py::test_identifier_roundtrip[7-261904]",
+   "reqs": [
+    "J1939-COD-001"
+   ],
+   "outcome": "passed",
+   "message": ""
+  },
+  {
+   "nodeid": "tests/test_j1939_codec.py::test_identifier_range_checks",
+   "reqs": [
+    "J1939-COD-001"
+   ],
+   "outcome": "passed",
+   "message": ""
+  },
+  {
+   "nodeid": "tests/test_j1939_codec.py::test_name_roundtrip_and_layout",
+   "reqs": [
+    "J1939-COD-001"
+   ],
+   "outcome": "passed",
+   "message": ""
+  },
+  {
+   "nodeid": "tests/test_j1939_codec.py::test_engine_speed_scaling_spn190",
+   "reqs": [
+    "J1939-COD-001"
+   ],
+   "outcome": "passed",
+   "message": ""
+  },
+  {
+   "nodeid": "tests/test_j1939_codec.py::test_wheel_speed_scaling_spn84",
+   "reqs": [
+    "J1939-COD-001"
+   ],
+   "outcome": "passed",
+   "message": ""
+  },
+  {
+   "nodeid": "tests/test_j1939_codec.py::test_eec1_encode_decode_roundtrip",
+   "reqs": [
+    "J1939-COD-001"
+   ],
+   "outcome": "passed",
+   "message": ""
+  },
+  {
+   "nodeid": "tests/test_j1939_codec.py::test_vdc2_signed_quantities_through_offset",
+   "reqs": [
+    "J1939-COD-001"
+   ],
+   "outcome": "passed",
+   "message": ""
+  },
+  {
+   "nodeid": "tests/test_j1939_codec.py::test_two_bit_status_and_missing_values",
+   "reqs": [
+    "J1939-COD-001"
+   ],
+   "outcome": "passed",
+   "message": ""
+  },
+  {
+   "nodeid": "tests/test_j1939_codec.py::test_short_fields_error_and_reserved",
+   "reqs": [
+    "J1939-COD-001"
+   ],
+   "outcome": "passed",
+   "message": ""
+  },
+  {
+   "nodeid": "tests/test_j1939_codec.py::test_mc_status_matches_firmware_layout",
+   "reqs": [
+    "J1939-COD-001"
+   ],
+   "outcome": "passed",
+   "message": ""
+  },
+  {
+   "nodeid": "tests/test_j1939_codec.py::test_dtc_layout_19_bit_spn",
+   "reqs": [
+    "J1939-COD-001"
+   ],
+   "outcome": "passed",
+   "message": ""
+  },
+  {
+   "nodeid": "tests/test_j1939_codec.py::test_dm1_no_dtc_single_and_multi",
+   "reqs": [
+    "J1939-COD-001"
+   ],
+   "outcome": "passed",
+   "message": ""
+  },
+  {
+   "nodeid": "tests/test_j1939_tp.py::test_bam_spacing_and_reassembly",
+   "reqs": [
+    "J1939-TP-001"
+   ],
+   "outcome": "passed",
+   "message": ""
+  },
+  {
+   "nodeid": "tests/test_j1939_tp.py::test_bam_out_of_order_still_reassembled",
+   "reqs": [
+    "J1939-TP-001"
+   ],
+   "outcome": "passed",
+   "message": ""
+  },
+  {
+   "nodeid": "tests/test_j1939_tp.py::test_bam_lost_packet_drops_message_at_t1",
+   "reqs": [
+    "J1939-TP-001"
+   ],
+   "outcome": "passed",
+   "message": ""
+  },
+  {
+   "nodeid": "tests/test_j1939_tp.py::test_bam_duplicate_packet_ignored",
+   "reqs": [
+    "J1939-TP-001"
+   ],
+   "outcome": "passed",
+   "message": ""
+  },
+  {
+   "nodeid": "tests/test_j1939_tp.py::test_bam_spacing_limits",
+   "reqs": [
+    "J1939-TP-001"
+   ],
+   "outcome": "passed",
+   "message": ""
+  },
+  {
+   "nodeid": "tests/test_j1939_tp.py::test_bam_gap_counts_from_end_of_a_slow_send",
+   "reqs": [
+    "J1939-TP-001"
+   ],
+   "outcome": "passed",
+   "message": ""
+  },
+  {
+   "nodeid": "tests/test_j1939_tp.py::test_cmdt_sizes[9]",
+   "reqs": [
+    "J1939-TP-001"
+   ],
+   "outcome": "passed",
+   "message": ""
+  },
+  {
+   "nodeid": "tests/test_j1939_tp.py::test_cmdt_sizes[16]",
+   "reqs": [
+    "J1939-TP-001"
+   ],
+   "outcome": "passed",
+   "message": ""
+  },
+  {
+   "nodeid": "tests/test_j1939_tp.py::test_cmdt_sizes[255]",
+   "reqs": [
+    "J1939-TP-001"
+   ],
+   "outcome": "passed",
+   "message": ""
+  },
+  {
+   "nodeid": "tests/test_j1939_tp.py::test_cmdt_sizes[1785]",
+   "reqs": [
+    "J1939-TP-001"
+   ],
+   "outcome": "passed",
+   "message": ""
+  },
+  {
+   "nodeid": "tests/test_j1939_tp.py::test_cmdt_rejects_bad_sizes",
+   "reqs": [
+    "J1939-TP-001"
+   ],
+   "outcome": "passed",
+   "message": ""
+  },
+  {
+   "nodeid": "tests/test_j1939_tp.py::test_cmdt_lost_packet_is_requested_again",
+   "reqs": [
+    "J1939-TP-001"
+   ],
+   "outcome": "passed",
+   "message": ""
+  },
+  {
+   "nodeid": "tests/test_j1939_tp.py::test_cmdt_out_of_order_within_window_needs_no_retransmit",
+   "reqs": [
+    "J1939-TP-001"
+   ],
+   "outcome": "passed",
+   "message": ""
+  },
+  {
+   "nodeid": "tests/test_j1939_tp.py::test_cmdt_lost_packet_three_times_aborts_with_reason_5",
+   "reqs": [
+    "J1939-TP-001"
+   ],
+   "outcome": "passed",
+   "message": ""
+  },
+  {
+   "nodeid": "tests/test_j1939_tp.py::test_cmdt_receiver_abort_stops_sender",
+   "reqs": [
+    "J1939-TP-001"
+   ],
+   "outcome": "passed",
+   "message": ""
+  },
+  {
+   "nodeid": "tests/test_j1939_tp.py::test_cmdt_sender_t3_timeout_without_cts",
+   "reqs": [
+    "J1939-TP-001"
+   ],
+   "outcome": "passed",
+   "message": ""
+  },
+  {
+   "nodeid": "tests/test_j1939_tp.py::test_cmdt_receiver_t1_timeout_when_last_packet_lost",
+   "reqs": [
+    "J1939-TP-001"
+   ],
+   "outcome": "passed",
+   "message": ""
+  },
+  {
+   "nodeid": "tests/test_j1939_tp.py::test_cmdt_receiver_hold_then_resume",
+   "reqs": [
+    "J1939-TP-001"
+   ],
+   "outcome": "passed",
+   "message": ""
+  },
+  {
+   "nodeid": "tests/test_j1939_tp.py::test_cmdt_hold_longer_than_t4_times_out_sender",
+   "reqs": [
+    "J1939-TP-001"
+   ],
+   "outcome": "passed",
+   "message": ""
+  },
+  {
+   "nodeid": "tests/test_j1939_tp.py::test_second_rts_from_same_sender_is_refused",
+   "reqs": [
+    "J1939-TP-001"
+   ],
+   "outcome": "passed",
+   "message": ""
+  },
+  {
+   "nodeid": "tests/test_j1939_tp.py::test_cts_while_sending_aborts",
+   "reqs": [
+    "J1939-TP-001"
+   ],
+   "outcome": "passed",
+   "message": ""
+  },
+  {
+   "nodeid": "tests/test_j1939_tp.py::test_parallel_bam_and_cmdt_from_one_node",
+   "reqs": [
+    "J1939-TP-001"
+   ],
+   "outcome": "passed",
+   "message": ""
+  },
+  {
+   "nodeid": "tests/test_j1939_tp.py::test_custom_timeouts_are_used",
+   "reqs": [
+    "J1939-TP-001"
+   ],
+   "outcome": "passed",
+   "message": ""
+  },
+  {
+   "nodeid": "tests/test_j1939_timing.py::test_follows_rate_changes_locally",
+   "reqs": [
+    "J1939-COD-001"
+   ],
+   "outcome": "passed",
+   "message": ""
+  },
+  {
+   "nodeid": "tests/test_j1939_timing.py::test_one_late_heartbeat_barely_bends_an_interval",
+   "reqs": [
+    "J1939-COD-001"
+   ],
+   "outcome": "passed",
+   "message": ""
+  },
+  {
+   "nodeid": "tests/test_j1939_timing.py::test_extrapolates_with_fitted_rate_outside_heartbeats",
+   "reqs": [
+    "J1939-COD-001"
+   ],
+   "outcome": "passed",
+   "message": ""
+  },
+  {
+   "nodeid": "tests/test_j1939_timing.py::test_needs_three_heartbeats",
+   "reqs": [
+    "J1939-COD-001"
+   ],
+   "outcome": "passed",
+   "message": ""
+  },
+  {
+   "nodeid": "tests/test_j1939_timing.py::test_period_stats",
+   "reqs": [
+    "J1939-COD-001"
+   ],
+   "outcome": "passed",
+   "message": ""
+  }
+ ]
+}

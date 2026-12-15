@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>MC-J1939-0001 PASS - J1939 HIL sequence (haul-truck model + motor controller on vcan) report</title>
+<style>
+ body { font-family: system-ui, sans-serif; margin: 24px; color: #222; max-width: 1100px; }
+ h1 { margin-bottom: 4px; }
+ .verdict { display: inline-block; padding: 4px 14px; border-radius: 4px; font-weight: 700; color: #fff; }
+ .PASS { background: #1a7f37; } .FAIL { background: #cf222e; } .ERROR, .INCOMPLETE { background: #9a6700; }
+ table { border-collapse: collapse; margin: 10px 0 22px; font-size: 13px; }
+ th, td { border: 1px solid #d0d7de; padding: 4px 8px; text-align: left; }
+ th { background: #f6f8fa; }
+ td.num { text-align: right; font-variant-numeric: tabular-nums; }
+ tr.fail td { background: #ffebe9; } tr.retry td { color: #777; }
+ .note { color: #57606a; font-size: 12px; }
+ img { max-width: 100%; border: 1px solid #d0d7de; margin: 6px 0; }
+</style>
+</head>
+<body>
+<h1>J1939 HIL sequence (haul-truck model + motor controller on vcan) report</h1>
+<p><span class="verdict PASS">PASS</span>
+ &nbsp; serial <b>MC-J1939-0001</b> &nbsp; run <code>EOLSIM01-20261215T042825-41582c56</code></p>
+
+<table>
+<tr><th>Station</th><td>EOL-SIM-01</td><th>Batch</th><td>-</td></tr>
+<tr><th>Part / limits rev</th><td>MC-DRV8871-G474 / A</td><th>Firmware</th><td>0.1.0</td></tr>
+<tr><th>Started (UTC)</th><td>2026-12-15T04:28:25.981+00:00</td><th>Duration</th><td>36.8 s</td></tr>
+<tr><th>First failure</th><td colspan="3">-</td></tr>
+</table>
+<p class="note">Instruments are pyvisa-sim simulations and the DUT is the motor-controller
+firmware running on Zephyr native_sim with a plant model; no hardware was connected.</p>
+
+<h2>Measurements</h2>
+<table>
+<tr><th>Step</th><th>Measurement</th><th>Value</th><th>Low</th><th>High</th><th>Units</th><th>Attempt</th><th>Verdict</th></tr>
+
+<tr class=" ">
+<td>test_power_on</td><td>firmware_version *</td>
+<td class="num">0.1.0</td>
+<td class="num">0.1.0</td>
+<td class="num"></td>
+<td></td><td class="num">1</td>
+<td>PASS</td></tr>
+
+<tr class=" ">
+<td>test_power_on</td><td>fw_boot_claim_seen</td>
+<td class="num">yes</td>
+<td class="num">yes</td>
+<td class="num"></td>
+<td></td><td class="num">1</td>
+<td>PASS</td></tr>
+
+<tr class=" ">
+<td>test_address_claim</td><td>fw_claimed_address</td>
+<td class="num">0x80</td>
+<td class="num">0x80</td>
+<td class="num"></td>
+<td></td><td class="num">1</td>
+<td>PASS</td></tr>
+
+<tr class=" ">
+<td>test_address_claim</td><td>fw_name_identity</td>
+<td class="num">0x1a4b</td>
+<td class="num">0x1a4b</td>
+<td class="num"></td>
+<td></td><td class="num">1</td>
+<td>PASS</td></tr>
+
+<tr class=" ">
+<td>test_address_claim</td><td>fw_name_arbitrary</td>
+<td class="num">0</td>
+<td class="num">0</td>
+<td class="num"></td>
+<td></td><td class="num">1</td>
+<td>PASS</td></tr>
+
+<tr class=" ">
+<td>test_vehicle_broadcast</td><td>eec1_period_mean_ms</td>
+<td class="num">19.9998</td>
+<td class="num">19.6</td>
+<td class="num">20.4</td>
+<td>ms</td><td class="num">1</td>
+<td>PASS</td></tr>
+
+<tr class=" ">
+<td>test_vehicle_broadcast</td><td>eec1_period_p99_dev_ms</td>
+<td class="num">0.544137</td>
+<td class="num"></td>
+<td class="num">10</td>
+<td>ms</td><td class="num">1</td>
+<td>PASS</td></tr>
+
+<tr class=" ">
+<td>test_vehicle_broadcast</td><td>vdc2_period_mean_ms</td>
+<td class="num">9.99994</td>
+<td class="num">9.8</td>
+<td class="num">10.2</td>
+<td>ms</td><td class="num">1</td>
+<td>PASS</td></tr>
+
+<tr class=" ">
+<td>test_vehicle_broadcast</td><td>vdc2_period_p99_dev_ms</td>
+<td class="num">0.394397</td>
+<td class="num"></td>
+<td class="num">5</td>
+<td>ms</td><td class="num">1</td>
+<td>PASS</td></tr>
+
+<tr class=" ">
+<td>test_vehicle_broadcast</td><td>ccvs1_period_mean_ms</td>
+<td class="num">100.001</td>
+<td class="num">98</td>
+<td class="num">102</td>
+<td>ms</td><td class="num">1</td>
+<td>PASS</td></tr>
+
+<tr class=" ">
+<td>test_vehicle_broadcast</td><td>ccvs1_period_p99_dev_ms</td>
+<td class="num">2.07485</td>
+<td class="num"></td>
+<td class="num">50</td>
+<td>ms</td><td class="num">1</td>
+<td>PASS</td></tr>
+
+<tr class=" ">
+<td>test_vehicle_broadcast</td><td>ebc1_period_mean_ms</td>
+<td class="num">100.001</td>
+<td class="num">98</td>
+<td class="num">102</td>
+<td>ms</td><td class="num">1</td>
+<td>PASS</td></tr>
+
+<tr class=" ">
+<td>test_vehicle_broadcast</td><td>ebc1_period_p99_dev_ms</td>
+<td class="num">2.1264</td>
+<td class="num"></td>
+<td class="num">50</td>
+<td>ms</td><td class="num">1</td>
+<td>PASS</td></tr>
+
+<tr class=" ">
+<td>test_vehicle_broadcast</td><td>veh_value_max_err_lsb</td>
+<td class="num">0.499923</td>
+<td class="num"></td>
+<td class="num">0.5</td>
+<td>LSB</td><td class="num">1</td>
+<td>PASS</td></tr>
+
+<tr class=" ">
+<td>test_vehicle_broadcast</td><td>veh_value_frames_compared</td>
+<td class="num">1700</td>
+<td class="num">1000</td>
+<td class="num"></td>
+<td>frames</td><td class="num">1</td>
+<td>PASS</td></tr>
+
+<tr class=" ">
+<td>test_vehicle_broadcast</td><td>veh_value_unmatched_frames</td>
+<td class="num">0</td>
+<td class="num"></td>
+<td class="num">0</td>
+<td>frames</td><td class="num">1</td>
+<td>PASS</td></tr>
+
+<tr class=" ">
+<td>test_vehicle_broadcast</td><td>veh_dm1_healthy_dtc_count</td>
+<td class="num">0</td>
+<td class="num">0</td>
+<td class="num">0</td>
+<td></td><td class="num">1</td>
+<td>PASS</td></tr>
+
+<tr class=" ">
+<td>test_vehicle_broadcast</td><td>veh_dm1_healthy_lamps_on</td>
+<td class="num">0</td>
+<td class="num">0</td>
+<td class="num">0</td>
+<td></td><td class="num">1</td>
+<td>PASS</td></tr>
+
+<tr class=" ">
+<td>test_vehicle_broadcast</td><td>veh_dm1_rate_hz</td>
+<td class="num">0.999993</td>
+<td class="num">0.9</td>
+<td class="num">1.1</td>
+<td>Hz</td><td class="num">1</td>
+<td>PASS</td></tr>
+
+<tr class=" ">
+<td>test_vehicle_yaw_rate_fault</td><td>veh_yaw_dtc_latency_s</td>
+<td class="num">0.510072</td>
+<td class="num">0</td>
+<td class="num">1</td>
+<td>s</td><td class="num">1</td>
+<td>PASS</td></tr>
+
+<tr class=" ">
+<td>test_vehicle_yaw_rate_fault</td><td>veh_yaw_dtc</td>
+<td class="num">1808/2</td>
+<td class="num">1808/2</td>
+<td class="num"></td>
+<td></td><td class="num">1</td>
+<td>PASS</td></tr>
+
+<tr class=" ">
+<td>test_vehicle_yaw_rate_fault</td><td>veh_yaw_dtc_lamp_amber</td>
+<td class="num">1</td>
+<td class="num">1</td>
+<td class="num"></td>
+<td></td><td class="num">1</td>
+<td>PASS</td></tr>
+
+<tr class=" ">
+<td>test_vehicle_yaw_rate_fault</td><td>veh_vdc2_yaw_error_indicator</td>
+<td class="num">yes</td>
+<td class="num">yes</td>
+<td class="num"></td>
+<td></td><td class="num">1</td>
+<td>PASS</td></tr>
+
+<tr class=" ">
+<td>test_vehicle_yaw_rate_fault</td><td>veh_yaw_dtc_cleared_s</td>
+<td class="num">1.01024</td>
+<td class="num">0</td>
+<td class="num">2</td>
+<td>s</td><td class="num">1</td>
+<td>PASS</td></tr>
+
+<tr class=" ">
+<td>test_firmware_broadcast</td><td>fw_status_period_mean_ms</td>
+<td class="num">99.9997</td>
+<td class="num">99</td>
+<td class="num">101</td>
+<td>ms</td><td class="num">1</td>
+<td>PASS</td></tr>
+
+<tr class=" ">
+<td>test_firmware_broadcast</td><td>fw_status_period_max_dev_ms</td>
+<td class="num">4.19009</td>
+<td class="num"></td>
+<td class="num">10</td>
+<td>ms</td><td class="num">1</td>
+<td>PASS</td></tr>
+
+<tr class=" ">
+<td>test_firmware_broadcast</td><td>fw_status_supply_error_v</td>
+<td class="num">0</td>
+<td class="num"></td>
+<td class="num">0.1</td>
+<td>V</td><td class="num">1</td>
+<td>PASS</td></tr>
+
+<tr class=" ">
+<td>test_firmware_broadcast</td><td>fw_dm1_period_mean_ms</td>
+<td class="num">1000.44</td>
+<td class="num">990</td>
+<td class="num">1010</td>
+<td>ms</td><td class="num">1</td>
+<td>PASS</td></tr>
+
+<tr class=" ">
+<td>test_firmware_broadcast</td><td>fw_dm1_healthy_dtc_count</td>
+<td class="num">0</td>
+<td class="num">0</td>
+<td class="num">0</td>
+<td></td><td class="num">1</td>
+<td>PASS</td></tr>
+
+<tr class=" ">
+<td>test_firmware_broadcast</td><td>fw_dm1_healthy_lamps_on</td>
+<td class="num">0</td>
+<td class="num">0</td>
+<td class="num">0</td>
+<td></td><td class="num">1</td>
+<td>PASS</td></tr>
+
+<tr class=" ">
+<td>test_firmware_requests</td><td>fw_soft_cmdt_data</td>
+<td class="num">match</td>
+<td class="num">match</td>
+<td class="num"></td>
+<td></td><td class="num">1</td>
+<td>PASS</td></tr>
+
+<tr class=" ">
+<td>test_firmware_requests</td><td>fw_request_response_ms</td>
+<td class="num">0.152398</td>
+<td class="num">0</td>
+<td class="num">200</td>
+<td>ms</td><td class="num">1</td>
+<td>PASS</td></tr>
+
+<tr class=" ">
+<td>test_firmware_requests</td><td>fw_soft_bam_data</td>
+<td class="num">match</td>
+<td class="num">match</td>
+<td class="num"></td>
+<td></td><td class="num">1</td>
+<td>PASS</td></tr>
+
+<tr class=" ">
+<td>test_firmware_requests</td><td>fw_bam_gap_min_ms</td>
+<td class="num">49.8798</td>
+<td class="num">48</td>
+<td class="num"></td>
+<td>ms</td><td class="num">1</td>
+<td>PASS</td></tr>
+
+<tr class=" ">
+<td>test_firmware_requests</td><td>fw_bam_gap_max_ms</td>
+<td class="num">53.0442</td>
+<td class="num"></td>
+<td class="num">200</td>
+<td>ms</td><td class="num">1</td>
+<td>PASS</td></tr>
+
+<tr class=" ">
+<td>test_firmware_requests</td><td>fw_ci_data</td>
+<td class="num">match</td>
+<td class="num">match</td>
+<td class="num"></td>
+<td></td><td class="num">1</td>
+<td>PASS</td></tr>
+
+<tr class=" ">
+<td>test_firmware_requests</td><td>fw_nack_control</td>
+<td class="num">1</td>
+<td class="num">1</td>
+<td class="num"></td>
+<td></td><td class="num">1</td>
+<td>PASS</td></tr>
+
+<tr class=" ">
+<td>test_firmware_requests</td><td>py_bam_gap_min_ms</td>
+<td class="num">50.1122</td>
+<td class="num">50</td>
+<td class="num"></td>
+<td>ms</td><td class="num">1</td>
+<td>PASS</td></tr>
+
+<tr class=" ">
+<td>test_firmware_requests</td><td>py_bam_gap_max_ms</td>
+<td class="num">50.2372</td>
+<td class="num"></td>
+<td class="num">200</td>
+<td>ms</td><td class="num">1</td>
+<td>PASS</td></tr>
+
+<tr class=" ">
+<td>test_firmware_requests</td><td>py_bam_data</td>
+<td class="num">match</td>
+<td class="num">match</td>
+<td class="num"></td>
+<td></td><td class="num">1</td>
+<td>PASS</td></tr>
+
+<tr class=" ">
+<td>test_firmware_undervoltage_dtc</td><td>fw_uv_dm1_latency_ms</td>
+<td class="num">0.81905</td>
+<td class="num">-10</td>
+<td class="num">50</td>
+<td>ms</td><td class="num">1</td>
+<td>PASS</td></tr>
+
+<tr class=" ">
+<td>test_firmware_undervoltage_dtc</td><td>fw_uv_dtc</td>
+<td class="num">168/1/1</td>
+<td class="num">168/1/1</td>
+<td class="num"></td>
+<td></td><td class="num">1</td>
+<td>PASS</td></tr>
+
+<tr class=" ">
+<td>test_firmware_undervoltage_dtc</td><td>fw_uv_lamp_amber</td>
+<td class="num">1</td>
+<td class="num">1</td>
+<td class="num"></td>
+<td></td><td class="num">1</td>
+<td>PASS</td></tr>
+
+<tr class=" ">
+<td>test_firmware_undervoltage_dtc</td><td>fw_uv_lamp_red</td>
+<td class="num">0</td>
+<td class="num">0</td>
+<td class="num"></td>
+<td></td><td class="num">1</td>
+<td>PASS</td></tr>
+
+<tr class=" ">
+<td>test_firmware_undervoltage_dtc</td><td>fw_dm11_ack</td>
+<td class="num">0</td>
+<td class="num">0</td>
+<td class="num"></td>
+<td></td><td class="num">1</td>
+<td>PASS</td></tr>
+
+<tr class=" ">
+<td>test_firmware_undervoltage_dtc</td><td>fw_dm1_after_clear_dtcs</td>
+<td class="num">0</td>
+<td class="num">0</td>
+<td class="num"></td>
+<td></td><td class="num">1</td>
+<td>PASS</td></tr>
+
+<tr class=" ">
+<td>test_firmware_undervoltage_dtc</td><td>fw_dm2_dtc</td>
+<td class="num">168/1/1</td>
+<td class="num">168/1/1</td>
+<td class="num"></td>
+<td></td><td class="num">1</td>
+<td>PASS</td></tr>
+
+<tr class=" ">
+<td>test_firmware_two_dtcs_by_bam</td><td>fw_dm1_bam_dtcs</td>
+<td class="num">168/1/2,520194/9/1</td>
+<td class="num">168/1/2,520194/9/1</td>
+<td class="num"></td>
+<td></td><td class="num">1</td>
+<td>PASS</td></tr>
+
+<tr class=" ">
+<td>test_firmware_two_dtcs_by_bam</td><td>fw_dm1_bam_lamp_amber</td>
+<td class="num">1</td>
+<td class="num">1</td>
+<td class="num"></td>
+<td></td><td class="num">1</td>
+<td>PASS</td></tr>
+
+<tr class=" ">
+<td>test_firmware_cmdt_loss_abort_timeout</td><td>fw_cmdt_after_loss_data</td>
+<td class="num">match</td>
+<td class="num">match</td>
+<td class="num"></td>
+<td></td><td class="num">1</td>
+<td>PASS</td></tr>
+
+<tr class=" ">
+<td>test_firmware_cmdt_loss_abort_timeout</td><td>fw_cmdt_retransmits_delta</td>
+<td class="num">1</td>
+<td class="num">1</td>
+<td class="num"></td>
+<td></td><td class="num">1</td>
+<td>PASS</td></tr>
+
+<tr class=" ">
+<td>test_firmware_cmdt_loss_abort_timeout</td><td>fw_dt_after_abort</td>
+<td class="num">0</td>
+<td class="num">0</td>
+<td class="num"></td>
+<td></td><td class="num">1</td>
+<td>PASS</td></tr>
+
+<tr class=" ">
+<td>test_firmware_cmdt_loss_abort_timeout</td><td>fw_cmdt_aborted_rx_delta</td>
+<td class="num">1</td>
+<td class="num">1</td>
+<td class="num"></td>
+<td></td><td class="num">1</td>
+<td>PASS</td></tr>
+
+<tr class=" ">
+<td>test_firmware_cmdt_loss_abort_timeout</td><td>fw_t3_abort_reason</td>
+<td class="num">3</td>
+<td class="num">3</td>
+<td class="num"></td>
+<td></td><td class="num">1</td>
+<td>PASS</td></tr>
+
+<tr class=" ">
+<td>test_firmware_cmdt_loss_abort_timeout</td><td>fw_t3_abort_ms</td>
+<td class="num">1253.89</td>
+<td class="num">1248</td>
+<td class="num">1300</td>
+<td>ms</td><td class="num">1</td>
+<td>PASS</td></tr>
+
+<tr class=" ">
+<td>test_station_cmdt_1785_bytes</td><td>py_cmdt_1785_data</td>
+<td class="num">match</td>
+<td class="num">match</td>
+<td class="num"></td>
+<td></td><td class="num">1</td>
+<td>PASS</td></tr>
+
+<tr class=" ">
+<td>test_station_cmdt_1785_bytes</td><td>py_cmdt_1785_retransmit_requests</td>
+<td class="num">1</td>
+<td class="num">1</td>
+<td class="num"></td>
+<td></td><td class="num">1</td>
+<td>PASS</td></tr>
+
+</table>
+<p class="note">* critical: a failure aborts the sequence. Greyed rows are attempts that were re-measured.</p>
+
+<h2>Steps</h2>
+<table>
+<tr><th>#</th><th>Step</th><th>Outcome</th><th>Duration [s]</th><th>Message</th></tr>
+
+<tr class=""><td class="num">1</td><td>test_power_on</td>
+<td>PASS</td><td class="num">0.27</td><td></td></tr>
+
+<tr class=""><td class="num">2</td><td>test_address_claim</td>
+<td>PASS</td><td class="num">0.02</td><td></td></tr>
+
+<tr class=""><td class="num">3</td><td>test_vehicle_broadcast</td>
+<td>PASS</td><td class="num">14.04</td><td></td></tr>
+
+<tr class=""><td class="num">4</td><td>test_vehicle_yaw_rate_fault</td>
+<td>PASS</td><td class="num">1.86</td><td></td></tr>
+
+<tr class=""><td class="num">5</td><td>test_firmware_broadcast</td>
+<td>PASS</td><td class="num">7.53</td><td></td></tr>
+
+<tr class=""><td class="num">6</td><td>test_firmware_requests</td>
+<td>PASS</td><td class="num">4.09</td><td></td></tr>
+
+<tr class=""><td class="num">7</td><td>test_firmware_undervoltage_dtc</td>
+<td>PASS</td><td class="num">2.37</td><td></td></tr>
+
+<tr class=""><td class="num">8</td><td>test_firmware_two_dtcs_by_bam</td>
+<td>PASS</td><td class="num">1.71</td><td></td></tr>
+
+<tr class=""><td class="num">9</td><td>test_firmware_cmdt_loss_abort_timeout</td>
+<td>PASS</td><td class="num">4.58</td><td></td></tr>
+
+<tr class=""><td class="num">10</td><td>test_station_cmdt_1785_bytes</td>
+<td>PASS</td><td class="num">0.32</td><td></td></tr>
+
+</table>
+
+
+
+
+<h2>Station info</h2>
+<table>
+<tr><th>instruments</th><td>{&#39;psu&#39;: &#39;HILSIM,PSU-30V3A,SIM-PSU-0001,1.0&#39;, &#39;dmm&#39;: &#39;HILSIM,DMM-6.5D,SIM-DMM-0001,1.0&#39;, &#39;dyno&#39;: &#39;HILSIM,DYNO-0.1NM,SIM-DYN-0001,1.0&#39;}</td></tr><tr><th>truck_sim_started</th><td>3234.889</td></tr><tr><th>fw_j1939_claimed</th><td>0</td></tr><tr><th>tester_rx_backlog_s</th><td>0.004</td></tr><tr><th>veh_vdc2_sent_max_gap_ms</th><td>10.84</td></tr><tr><th>veh_vdc2_rx_max_gap_ms</th><td>12.06</td></tr><tr><th>veh_vdc2_sent_in_window</th><td>1000</td></tr><tr><th>truck_tx_errors</th><td>0</td></tr><tr><th>eec1_frames</th><td>500</td></tr><tr><th>eec1_period_max_dev_ms</th><td>2.195</td></tr><tr><th>vdc2_frames</th><td>1000</td></tr><tr><th>vdc2_period_max_dev_ms</th><td>2.065</td></tr><tr><th>ccvs1_frames</th><td>100</td></tr><tr><th>ccvs1_period_max_dev_ms</th><td>2.168</td></tr><tr><th>ebc1_frames</th><td>100</td></tr><tr><th>ebc1_period_max_dev_ms</th><td>2.131</td></tr><tr><th>veh_value_worst_parameter</th><td>EEC1.drivers_demand_torque</td></tr><tr><th>veh_speed_range_kmh</th><td>0.01..19.00</td></tr><tr><th>veh_vdc2_frames_checked</th><td>29</td></tr><tr><th>fw_clock_rate</th><td>0.8369</td></tr><tr><th>fw_clock_fit_residual_ms</th><td>11.739</td></tr><tr><th>fw_dm1_frames</th><td>5</td></tr><tr><th>fw_soft_cmdt_bytes_per_s</th><td>3888.4</td></tr><tr><th>fw_soft_bam_host_seconds</th><td>0.3256</td></tr><tr><th>py_bam_100_frames</th><td>16</td></tr><tr><th>py_bam_100_seconds</th><td>0.7528</td></tr><tr><th>fw_uv_step_can_tx_err</th><td>0</td></tr><tr><th>fw_dm1_bam_bytes</th><td>10</td></tr><tr><th>faults_left_after_clear</th><td>0x00</td></tr><tr><th>fw_j1939_stats_end</th><td>{&#39;sa&#39;: 128, &#39;claimed&#39;: 1, &#39;lost&#39;: 0, &#39;active_dtcs&#39;: 0, &#39;dm1_sent&#39;: 34, &#39;dm1_changes&#39;: 4, &#39;status_sent&#39;: 304, &#39;rx&#39;: 19, &#39;tx_ok&#39;: 378, &#39;tx_err&#39;: 0, &#39;requests&#39;: 10, &#39;acks&#39;: 1, &#39;nacks&#39;: 1, &#39;tp_busy&#39;: 0, &#39;rts_refused&#39;: 0, &#39;bam_sessions&#39;: 2, &#39;bam_completed&#39;: 2, &#39;bam_packets&#39;: 7, &#39;cmdt_sessions&#39;: 5, &#39;cmdt_completed&#39;: 3, &#39;cmdt_packets&#39;: 21, &#39;cmdt_retransmits&#39;: 1, &#39;cmdt_aborted_rx&#39;: 1, &#39;cmdt_timeouts&#39;: 1}</td></tr><tr><th>py_cmdt_1785_seconds</th><td>0.0825</td></tr><tr><th>py_cmdt_1785_bytes_per_s</th><td>21638.0</td></tr><tr><th>py_cmdt_1785_wall_s</th><td>0.2</td></tr><tr><th>truck_sim</th><td>{&#39;late_max_s&#39;: 0.0, &#39;steps&#39;: 3647, &#39;tx_errors&#39;: 0}</td></tr><tr><th>tester_max_rx_lag_s</th><td>0.0104</td></tr><tr><th>tester_wall_clock_steps_seen</th><td>0</td></tr><tr><th>tester_rx_lag_over_200ms</th><td>[]</td></tr>
+</table>
+
+
+
+<h2>Attachments</h2>
+
+<ul><li><a href="EOLSIM01-20261215T042825-41582c56/j1939_trace.txt">j1939_trace</a></li><li><a href="EOLSIM01-20261215T042825-41582c56/run_info.json">run_info</a></li><li><a href="EOLSIM01-20261215T042825-41582c56/dut_console.txt">dut_console</a></li><li><a href="EOLSIM01-20261215T042825-41582c56/scpi_transcript.txt">scpi_transcript</a></li></ul>
+
+<p class="note">Generated by hilstation 0.1.0.</p>
+</body>
+</html>

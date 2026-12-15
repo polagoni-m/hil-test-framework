@@ -1,0 +1,327 @@
+*** Booting Zephyr OS build v4.5.0-7787-g1b0463223f6d ***
+motor-controller-firmware 0.1.0 on native_sim/native (native_sim plant model)
+[00:00:00.000,000] <inf> fs_nvs: 3 Sectors of 2048 bytes
+[00:00:00.000,000] <inf> fs_nvs: alloc wra: 0, 7e8
+[00:00:00.000,000] <inf> fs_nvs: data wra: 0, 0
+storage: params defaults, event log 2 records in 16 x 2048 B sectors
+
+eol:~$ current-sense offset calibrated, state ready, VM 12.00 V
+current-sense offset calibrated, state ready, VM 12.00 V
+eol:~$ [00:00:00.025,610] <inf> can_if: CAN node 1: cmd 0x201, telem 0x181, heartbeat 0x701 @ 500000 bit/s
+[00:00:00.025,610] <inf> can_if: CAN node 1: cmd 0x201, telem 0x181, heartbeat 0x701 @ 500000 bit/s
+eol:~$ [00:00:00.025,610] <inf> uds_if: UDS server: request 0x7e0, response 0x7e8, BS 8, STmin 0x00, slot 2 at 0x00075000, 430080 bytes
+[00:00:00.025,610] <inf> uds_if: UDS server: request 0x7e0, response 0x7e8, BS 8, STmin 0x00, slot 2 at 0x00075000, 430080 bytes
+eol:~$ [00:00:00.025,610] <inf> j1939_if: J1939 node: SA 0x80, DM1 every 1000 ms, status PGN 65296 every 100 ms
+[00:00:00.025,610] <inf> j1939_if: J1939 node: SA 0x80, DM1 every 1000 ms, status PGN 65296 every 100 ms
+eol:~$ ready: type 'motor' for commands
+ready: type 'motor' for commands
+eol:~$ 
+j1939 sa=0x80 claimed=0 lost=0 active_dtcs=0 dm1_sent=0 dm1_changes=0 status_sent=0
+j1939 rx=1 tx_ok=2 tx_err=0 requests=1 acks=0 nacks=0 tp_busy=0 rts_refused=0
+j1939 bam sessions=0 completed=0 packets=0
+j1939 cmdt sessions=0 completed=0 packets=0 retransmits=0 aborted_rx=0 timeouts=0
+eol:~$ 
+sync 1
+eol:~$ [00:00:00.275,600] <inf> j1939_if: J1939 address 0x80 claimed
+[00:00:00.275,600] <inf> j1939_if: J1939 address 0x80 claimed
+eol:~$ 
+rx ok 0, rejected 0, stale 0, refused 0; tx ok 2566, err 0
+eol:~$ 
+sync 2
+eol:~$ 
+ok
+eol:~$ 
+sync 3
+eol:~$ 
+rx ok 0, rejected 0, stale 0, refused 0; tx ok 2661, err 0
+eol:~$ 
+sync 4
+eol:~$ 
+ok
+eol:~$ 
+sync 5
+eol:~$ 
+truth t=24.240000 i=0.00000 rpm=0.0000 ibus=0.00000 vterm=0.00000 vm=12.0000 load=0.000000 itrip=0
+eol:~$ 
+sync 6
+eol:~$ 
+truth t=24.250000 i=0.00000 rpm=0.0000 ibus=0.00000 vterm=0.00000 vm=12.0000 load=0.000000 itrip=0
+eol:~$ 
+sync 7
+eol:~$ 
+truth t=24.270000 i=0.00000 rpm=0.0000 ibus=0.00000 vterm=0.00000 vm=12.0000 load=0.000000 itrip=0
+eol:~$ 
+sync 8
+eol:~$ 
+truth t=24.290000 i=0.00000 rpm=0.0000 ibus=0.00000 vterm=0.00000 vm=12.0000 load=0.000000 itrip=0
+eol:~$ 
+sync 9
+eol:~$ 
+truth t=24.310000 i=0.00000 rpm=0.0000 ibus=0.00000 vterm=0.00000 vm=12.0000 load=0.000000 itrip=0
+eol:~$ 
+sync 10
+eol:~$ 
+truth t=24.330000 i=0.00000 rpm=0.0000 ibus=0.00000 vterm=0.00000 vm=12.0000 load=0.000000 itrip=0
+eol:~$ 
+sync 11
+eol:~$ 
+truth t=24.350000 i=0.00000 rpm=0.0000 ibus=0.00000 vterm=0.00000 vm=12.0000 load=0.000000 itrip=0
+eol:~$ 
+sync 12
+eol:~$ 
+truth t=24.370000 i=0.00000 rpm=0.0000 ibus=0.00000 vterm=0.00000 vm=12.0000 load=0.000000 itrip=0
+eol:~$ 
+sync 13
+eol:~$ 
+truth t=24.390000 i=0.00000 rpm=0.0000 ibus=0.00000 vterm=0.00000 vm=12.0000 load=0.000000 itrip=0
+eol:~$ 
+sync 14
+eol:~$ 
+truth t=24.410000 i=0.00000 rpm=0.0000 ibus=0.00000 vterm=0.00000 vm=12.0000 load=0.000000 itrip=0
+eol:~$ 
+sync 15
+eol:~$ 
+truth t=24.430000 i=0.00000 rpm=0.0000 ibus=0.00000 vterm=0.00000 vm=12.0000 load=0.000000 itrip=0
+eol:~$ 
+sync 16
+eol:~$ 
+truth t=24.450000 i=0.00000 rpm=0.0000 ibus=0.00000 vterm=0.00000 vm=12.0000 load=0.000000 itrip=0
+eol:~$ 
+sync 17
+eol:~$ 
+truth t=24.470000 i=0.00000 rpm=0.0000 ibus=0.00000 vterm=0.00000 vm=12.0000 load=0.000000 itrip=0
+eol:~$ 
+sync 18
+eol:~$ 
+truth t=24.490000 i=0.00000 rpm=0.0000 ibus=0.00000 vterm=0.00000 vm=12.0000 load=0.000000 itrip=0
+eol:~$ 
+sync 19
+eol:~$ 
+truth t=24.510000 i=0.00000 rpm=0.0000 ibus=0.00000 vterm=0.00000 vm=12.0000 load=0.000000 itrip=0
+eol:~$ 
+sync 20
+eol:~$ 
+truth t=24.530000 i=0.00000 rpm=0.0000 ibus=0.00000 vterm=0.00000 vm=12.0000 load=0.000000 itrip=0
+eol:~$ 
+sync 21
+eol:~$ 
+truth t=24.550000 i=0.00000 rpm=0.0000 ibus=0.00000 vterm=0.00000 vm=12.0000 load=0.000000 itrip=0
+eol:~$ 
+sync 22
+eol:~$ 
+truth t=25.640000 i=0.12088 rpm=29.9701 ibus=0.01988 vterm=1.97351 vm=12.0000 load=0.000000 itrip=0
+eol:~$ 
+sync 23
+eol:~$ 
+truth t=25.650000 i=0.12045 rpm=30.0374 ibus=0.01984 vterm=1.97685 vm=12.0000 load=0.000000 itrip=0
+eol:~$ 
+sync 24
+eol:~$ 
+truth t=25.670000 i=0.11942 rpm=29.9158 ibus=0.01978 vterm=1.98836 vm=12.0000 load=0.000000 itrip=0
+eol:~$ 
+sync 25
+eol:~$ 
+truth t=25.690000 i=0.12060 rpm=30.0537 ibus=0.01988 vterm=1.97831 vm=12.0000 load=0.000000 itrip=0
+eol:~$ 
+sync 26
+eol:~$ 
+truth t=25.710000 i=0.12198 rpm=30.0190 ibus=0.02011 vterm=1.97805 vm=12.0000 load=0.000000 itrip=0
+eol:~$ 
+sync 27
+eol:~$ 
+truth t=25.730000 i=0.06640 rpm=30.0230 ibus=0.01004 vterm=1.81309 vm=12.0000 load=0.000000 itrip=0
+eol:~$ 
+sync 28
+eol:~$ 
+truth t=25.750000 i=0.12085 rpm=29.9532 ibus=0.01986 vterm=1.97234 vm=12.0000 load=0.000000 itrip=0
+eol:~$ 
+sync 29
+eol:~$ 
+truth t=25.770000 i=0.06407 rpm=29.9540 ibus=0.00975 vterm=1.82590 vm=12.0000 load=0.000000 itrip=0
+eol:~$ 
+sync 30
+eol:~$ 
+truth t=25.790000 i=0.12060 rpm=30.0550 ibus=0.01988 vterm=1.97795 vm=12.0000 load=0.000000 itrip=0
+eol:~$ 
+sync 31
+eol:~$ 
+truth t=25.810000 i=0.11917 rpm=29.9334 ibus=0.01974 vterm=1.98932 vm=12.0000 load=0.000000 itrip=0
+eol:~$ 
+sync 32
+eol:~$ 
+truth t=25.830000 i=0.00000 rpm=28.1872 ibus=0.00000 vterm=1.55385 vm=12.0000 load=0.000000 itrip=0
+eol:~$ 
+sync 33
+eol:~$ 
+truth t=25.850000 i=0.00000 rpm=25.0523 ibus=0.00000 vterm=1.38104 vm=12.0000 load=0.000000 itrip=0
+eol:~$ 
+sync 34
+eol:~$ 
+truth t=25.870000 i=0.00000 rpm=21.9672 ibus=0.00000 vterm=1.21097 vm=12.0000 load=0.000000 itrip=0
+eol:~$ 
+sync 35
+eol:~$ 
+truth t=25.890000 i=0.00000 rpm=18.9311 ibus=0.00000 vterm=1.04361 vm=12.0000 load=0.000000 itrip=0
+eol:~$ 
+sync 36
+eol:~$ 
+truth t=25.910000 i=0.00000 rpm=15.9431 ibus=0.00000 vterm=0.87890 vm=12.0000 load=0.000000 itrip=0
+eol:~$ 
+sync 37
+eol:~$ 
+truth t=25.930000 i=0.00000 rpm=13.0026 ibus=0.00000 vterm=0.71680 vm=12.0000 load=0.000000 itrip=0
+eol:~$ 
+sync 38
+eol:~$ 
+truth t=25.950000 i=0.00000 rpm=10.1088 ibus=0.00000 vterm=0.55728 vm=12.0000 load=0.000000 itrip=0
+eol:~$ 
+sync 39
+eol:~$ 
+truth t=25.970000 i=0.00000 rpm=7.2608 ibus=0.00000 vterm=0.40029 vm=12.0000 load=0.000000 itrip=0
+eol:~$ 
+sync 40
+eol:~$ 
+truth t=25.990000 i=0.00000 rpm=4.4583 ibus=0.00000 vterm=0.24580 vm=12.0000 load=0.000000 itrip=0
+eol:~$ 
+sync 41
+eol:~$ 
+truth t=26.010000 i=0.00000 rpm=1.7334 ibus=0.00000 vterm=0.09559 vm=12.0000 load=0.000000 itrip=0
+eol:~$ 
+sync 42
+eol:~$ 
+truth t=26.030000 i=0.00000 rpm=0.1833 ibus=0.00000 vterm=0.01011 vm=12.0000 load=0.000000 itrip=0
+eol:~$ 
+sync 43
+eol:~$ 
+truth t=26.050000 i=0.00000 rpm=0.0126 ibus=0.00000 vterm=0.00070 vm=12.0000 load=0.000000 itrip=0
+eol:~$ 
+sync 44
+eol:~$ 
+truth t=26.070000 i=0.00000 rpm=0.0009 ibus=0.00000 vterm=0.00005 vm=12.0000 load=0.000000 itrip=0
+eol:~$ 
+sync 45
+eol:~$ 
+truth t=26.090000 i=0.00000 rpm=0.0001 ibus=0.00000 vterm=0.00000 vm=12.0000 load=0.000000 itrip=0
+eol:~$ 
+sync 46
+eol:~$ 
+truth t=26.110000 i=0.00000 rpm=0.0000 ibus=0.00000 vterm=0.00000 vm=12.0000 load=0.000000 itrip=0
+eol:~$ 
+sync 47
+eol:~$ 
+truth t=26.130000 i=0.00000 rpm=0.0000 ibus=0.00000 vterm=0.00000 vm=12.0000 load=0.000000 itrip=0
+eol:~$ 
+sync 48
+eol:~$ 
+truth t=26.150000 i=0.00000 rpm=0.0000 ibus=0.00000 vterm=0.00000 vm=12.0000 load=0.000000 itrip=0
+eol:~$ 
+sync 49
+eol:~$ 
+ok
+eol:~$ 
+sync 50
+eol:~$ 
+ok
+eol:~$ 
+sync 51
+eol:~$ 
+truth t=26.390000 i=0.00000 rpm=0.0000 ibus=0.00000 vterm=0.00000 vm=12.0000 load=0.000000 itrip=0
+eol:~$ 
+sync 52
+eol:~$ 
+truth t=26.400000 i=0.00000 rpm=0.0000 ibus=0.00000 vterm=0.00000 vm=12.0000 load=0.000000 itrip=0
+eol:~$ 
+sync 53
+eol:~$ 
+truth t=26.420000 i=0.00000 rpm=0.0000 ibus=0.00000 vterm=0.00000 vm=12.0000 load=0.000000 itrip=0
+eol:~$ 
+sync 54
+eol:~$ 
+truth t=26.440000 i=0.00000 rpm=0.0000 ibus=0.00000 vterm=0.00000 vm=12.0000 load=0.000000 itrip=0
+eol:~$ 
+sync 55
+eol:~$ 
+truth t=26.460000 i=0.00000 rpm=0.0000 ibus=0.00000 vterm=0.00000 vm=12.0000 load=0.000000 itrip=0
+eol:~$ 
+sync 56
+eol:~$ 
+truth t=26.480000 i=0.00000 rpm=0.0000 ibus=0.00000 vterm=0.00000 vm=12.0000 load=0.000000 itrip=0
+eol:~$ 
+sync 57
+eol:~$ 
+truth t=26.500000 i=0.00000 rpm=0.0000 ibus=0.00000 vterm=0.00000 vm=12.0000 load=0.000000 itrip=0
+eol:~$ 
+sync 58
+eol:~$ 
+truth t=26.520000 i=0.00000 rpm=0.0000 ibus=0.00000 vterm=0.00000 vm=12.0000 load=0.000000 itrip=0
+eol:~$ 
+sync 59
+eol:~$ 
+truth t=26.540000 i=0.00000 rpm=0.0000 ibus=0.00000 vterm=0.00000 vm=12.0000 load=0.000000 itrip=0
+eol:~$ 
+sync 60
+eol:~$ 
+truth t=26.560000 i=0.00000 rpm=0.0000 ibus=0.00000 vterm=0.00000 vm=12.0000 load=0.000000 itrip=0
+eol:~$ 
+sync 61
+eol:~$ 
+truth t=26.580000 i=0.00000 rpm=0.0000 ibus=0.00000 vterm=0.00000 vm=12.0000 load=0.000000 itrip=0
+eol:~$ 
+sync 62
+eol:~$ 
+truth t=26.600000 i=0.00000 rpm=0.0000 ibus=0.00000 vterm=0.00000 vm=12.0000 load=0.000000 itrip=0
+eol:~$ 
+sync 63
+eol:~$ 
+truth t=26.620000 i=0.00000 rpm=0.0000 ibus=0.00000 vterm=0.00000 vm=12.0000 load=0.000000 itrip=0
+eol:~$ 
+sync 64
+eol:~$ 
+truth t=26.640000 i=0.00000 rpm=0.0000 ibus=0.00000 vterm=0.00000 vm=12.0000 load=0.000000 itrip=0
+eol:~$ 
+sync 65
+eol:~$ 
+truth t=26.660000 i=0.00000 rpm=0.0000 ibus=0.00000 vterm=0.00000 vm=12.0000 load=0.000000 itrip=0
+eol:~$ 
+sync 66
+eol:~$ 
+truth t=26.680000 i=0.00000 rpm=0.0000 ibus=0.00000 vterm=0.00000 vm=12.0000 load=0.000000 itrip=0
+eol:~$ 
+sync 67
+eol:~$ 
+truth t=26.700000 i=0.00000 rpm=0.0000 ibus=0.00000 vterm=0.00000 vm=12.0000 load=0.000000 itrip=0
+eol:~$ 
+sync 68
+eol:~$ 
+faults cleared
+eol:~$ 
+sync 69
+eol:~$ 
+j1939 sa=0x80 claimed=1 lost=0 active_dtcs=0 dm1_sent=29 dm1_changes=4 status_sent=265
+j1939 rx=11 tx_ok=320 tx_err=0 requests=7 acks=1 nacks=1 tp_busy=0 rts_refused=0
+j1939 bam sessions=2 completed=2 packets=7
+j1939 cmdt sessions=2 completed=2 packets=11 retransmits=0 aborted_rx=0 timeouts=0
+eol:~$ 
+sync 70
+eol:~$ 
+j1939 sa=0x80 claimed=1 lost=0 active_dtcs=0 dm1_sent=29 dm1_changes=4 status_sent=266
+j1939 rx=15 tx_ok=330 tx_err=0 requests=8 acks=1 nacks=1 tp_busy=0 rts_refused=0
+j1939 bam sessions=2 completed=2 packets=7
+j1939 cmdt sessions=3 completed=3 packets=19 retransmits=1 aborted_rx=0 timeouts=0
+eol:~$ 
+sync 71
+eol:~$ 
+j1939 sa=0x80 claimed=1 lost=0 active_dtcs=0 dm1_sent=32 dm1_changes=4 status_sent=282
+j1939 rx=18 tx_ok=352 tx_err=0 requests=9 acks=1 nacks=1 tp_busy=0 rts_refused=0
+j1939 bam sessions=2 completed=2 packets=7
+j1939 cmdt sessions=4 completed=3 packets=21 retransmits=1 aborted_rx=1 timeouts=0
+eol:~$ 
+sync 72
+eol:~$ 
+j1939 sa=0x80 claimed=1 lost=0 active_dtcs=0 dm1_sent=34 dm1_changes=4 status_sent=304
+j1939 rx=19 tx_ok=378 tx_err=0 requests=10 acks=1 nacks=1 tp_busy=0 rts_refused=0
+j1939 bam sessions=2 completed=2 packets=7
+j1939 cmdt sessions=5 completed=3 packets=21 retransmits=1 aborted_rx=1 timeouts=1
+eol:~$ 
+sync 73
+eol:~$ 

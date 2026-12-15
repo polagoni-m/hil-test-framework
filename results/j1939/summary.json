@@ -1,0 +1,66 @@
+{
+ "reference_run": "EOLSIM01-20261215T042825-41582c56",
+ "result": "PASS",
+ "duration_s": 36.8,
+ "fw_version": "0.1.0",
+ "steps": {
+  "PASS": 10
+ },
+ "measurements": {
+  "PASS": 57
+ },
+ "runs": {
+  "total": 5,
+  "passed": 5
+ },
+ "unit_tests": {
+  "passed": 81
+ },
+ "traceability": {
+  "requirements": 15,
+  "PASS": 15,
+  "FAIL": 0,
+  "NOT TESTED": 0
+ },
+ "key_measurements": {
+  "eec1_period_mean_ms": 19.999788376037966,
+  "eec1_period_p99_dev_ms": 0.5441371917724604,
+  "vdc2_period_mean_ms": 9.99994058389444,
+  "vdc2_period_p99_dev_ms": 0.394397163391113,
+  "ccvs1_period_mean_ms": 100.00111599161167,
+  "ebc1_period_mean_ms": 100.0006560123328,
+  "veh_value_max_err_lsb": 0.499922902,
+  "veh_value_frames_compared": 1700.0,
+  "veh_yaw_dtc_latency_s": 0.5100718966450586,
+  "veh_yaw_dtc_cleared_s": 1.0102391995860671,
+  "fw_status_period_mean_ms": 99.99974406428494,
+  "fw_status_period_max_dev_ms": 4.190086621791124,
+  "fw_dm1_period_mean_ms": 1000.4443536632939,
+  "fw_request_response_ms": 0.15239800930430647,
+  "fw_bam_gap_min_ms": 49.87975496465515,
+  "fw_bam_gap_max_ms": 53.04424736052897,
+  "py_bam_gap_min_ms": 50.112247467041016,
+  "py_bam_gap_max_ms": 50.237178802490234,
+  "fw_uv_dm1_latency_ms": 0.8190498192343512,
+  "fw_t3_abort_ms": 1253.8879470835163
+ },
+ "key_info": {
+  "fw_clock_rate": 0.8369,
+  "fw_clock_fit_residual_ms": 11.739,
+  "fw_soft_cmdt_bytes_per_s": 3888.4,
+  "fw_soft_bam_host_seconds": 0.3256,
+  "py_bam_100_frames": 16,
+  "py_bam_100_seconds": 0.7528,
+  "py_cmdt_1785_seconds": 0.0825,
+  "py_cmdt_1785_bytes_per_s": 21638.0,
+  "veh_speed_range_kmh": "0.01..19.00",
+  "veh_value_worst_parameter": "EEC1.drivers_demand_torque",
+  "eec1_frames": 500,
+  "vdc2_frames": 1000
+ },
+ "truck_sim": {
+  "late_max_s": 0.0,
+  "steps": 3647,
+  "tx_errors": 0
+ }
+}

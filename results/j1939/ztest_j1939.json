@@ -1,0 +1,132 @@
+{
+ "environment": {
+  "zephyr_version": "v4.5.0-7787-g1b0463223f6d",
+  "toolchain": "zephyr/gnu",
+  "run_date": "2026-12-15T04:19:06+00:00",
+  "os": "Linux"
+ },
+ "testsuites": [
+  {
+   "name": "motorctl.j1939",
+   "platform": "native_sim/native",
+   "status": "passed",
+   "testcases": [
+    {
+     "identifier": "motorctl.j1939.j1939_codec.name_fields",
+     "execution_time": "0.00",
+     "status": "passed"
+    },
+    {
+     "identifier": "motorctl.j1939.j1939_codec.dm1_one_and_many",
+     "execution_time": "0.00",
+     "status": "passed"
+    },
+    {
+     "identifier": "motorctl.j1939.j1939_codec.dm1_no_dtc",
+     "execution_time": "0.00",
+     "status": "passed"
+    },
+    {
+     "identifier": "motorctl.j1939.j1939_codec.dtc_pack_layout",
+     "execution_time": "0.00",
+     "status": "passed"
+    },
+    {
+     "identifier": "motorctl.j1939.j1939_codec.id_data_page_roundtrip",
+     "execution_time": "0.00",
+     "status": "passed"
+    },
+    {
+     "identifier": "motorctl.j1939.j1939_codec.id_pdu1_request",
+     "execution_time": "0.00",
+     "status": "passed"
+    },
+    {
+     "identifier": "motorctl.j1939.j1939_codec.id_pdu2_eec1",
+     "execution_time": "0.00",
+     "status": "passed"
+    },
+    {
+     "identifier": "motorctl.j1939.j1939_tp.abort_payload",
+     "execution_time": "0.00",
+     "status": "passed"
+    },
+    {
+     "identifier": "motorctl.j1939.j1939_tp.cmdt_ignores_foreign_and_bad_seq",
+     "execution_time": "0.00",
+     "status": "passed"
+    },
+    {
+     "identifier": "motorctl.j1939.j1939_tp.cmdt_abort_from_receiver",
+     "execution_time": "0.00",
+     "status": "passed"
+    },
+    {
+     "identifier": "motorctl.j1939.j1939_tp.cmdt_hold_then_t4",
+     "execution_time": "0.00",
+     "status": "passed"
+    },
+    {
+     "identifier": "motorctl.j1939.j1939_tp.cmdt_t3_timeout",
+     "execution_time": "0.00",
+     "status": "passed"
+    },
+    {
+     "identifier": "motorctl.j1939.j1939_tp.cmdt_retransmit_after_loss",
+     "execution_time": "0.00",
+     "status": "passed"
+    },
+    {
+     "identifier": "motorctl.j1939.j1939_tp.cmdt_windows_and_eoma",
+     "execution_time": "0.00",
+     "status": "passed"
+    },
+    {
+     "identifier": "motorctl.j1939.j1939_tp.bam_gap_clamped",
+     "execution_time": "0.00",
+     "status": "passed"
+    },
+    {
+     "identifier": "motorctl.j1939.j1939_tp.bam_gap_from_end_of_slow_send",
+     "execution_time": "0.00",
+     "status": "passed"
+    },
+    {
+     "identifier": "motorctl.j1939.j1939_tp.bam_timing_and_payload",
+     "execution_time": "0.00",
+     "status": "passed"
+    },
+    {
+     "identifier": "motorctl.j1939.j1939_tp.size_and_busy",
+     "execution_time": "0.00",
+     "status": "passed"
+    },
+    {
+     "identifier": "motorctl.j1939.j1939_diag.occurrence_saturates",
+     "execution_time": "0.00",
+     "status": "passed"
+    },
+    {
+     "identifier": "motorctl.j1939.j1939_diag.dm3_clear_previous",
+     "execution_time": "0.00",
+     "status": "passed"
+    },
+    {
+     "identifier": "motorctl.j1939.j1939_diag.multiple_needs_transport",
+     "execution_time": "0.00",
+     "status": "passed"
+    },
+    {
+     "identifier": "motorctl.j1939.j1939_diag.occurrence_and_previous",
+     "execution_time": "0.00",
+     "status": "passed"
+    },
+    {
+     "identifier": "motorctl.j1939.j1939_diag.healthy",
+     "execution_time": "0.00",
+     "status": "passed"
+    }
+   ]
+  }
+ ]
+}

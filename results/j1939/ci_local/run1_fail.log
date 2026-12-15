@@ -1,0 +1,51 @@
+
+=== vcan
+vcan_a4b0        UNKNOWN        <NOARP,UP,LOWER_UP> 
+vcan_a4b1        UNKNOWN        <NOARP,UP,LOWER_UP> 
+
+=== unit and integration tests
+........................................................................ [ 38%]
+........................................................................ [ 77%]
+.........................................                                [100%]
+185 passed in 60.58s (0:01:00)
+
+=== end-of-line sequence, nominal unit
+...........                                                              [100%]= UNIT CI-NOMINAL-0001: PASS  (run EOLSIM01-20261215T043552-7d183260, 10.3 s) ==
+report: out/ci_local/reports/CI-NOMINAL-0001_EOLSIM01-20261215T043552-7d183260.html
+
+11 passed in 10.27s
+
+=== UDS sequence and download timing
+..............                                                           [100%]=== UNIT CI-UDS-0001: PASS  (run EOLSIM01-20261215T043603-dde6924c, 42.2 s) ====
+report: out/ci_local/uds_reports/CI-UDS-0001_EOLSIM01-20261215T043603-dde6924c.html
+
+14 passed in 42.17s
+BS  8 STmin 0 ms   64 KiB  rep 1: 1.601 s (40.0 KiB/s), DUT 1.220 s, erase 0.384 s, CRC ok
+BS  8 STmin 0 ms   64 KiB  rep 2: 1.605 s (39.9 KiB/s), DUT 1.220 s, erase 0.379 s, CRC ok
+2 downloads, 0 CRC failures, 5.2 s -> out/ci_local/uds_bench
+
+=== J1939 unit tests, HIL sequence and traceability matrix
+........................................................................ [ 88%]
+.........                                                                [100%]
+81 passed in 0.14s
+....F.....                                                               [100%]== UNIT CI-J1939-0001: FAIL  (run EOLSIM01-20261215T043655-c35a1e4f, 37.0 s) ===
+report: out/ci_local/j1939/reports/CI-J1939-0001_EOLSIM01-20261215T043655-c35a1e4f.html
+
+=================================== FAILURES ===================================
+___________________________ test_firmware_broadcast ____________________________
+
+item = <Function test_firmware_broadcast>
+
+    @pytest.hookimpl(wrapper=True)
+    def pytest_runtest_call(item):
+        state = item.config.stash[STATE_KEY]
+        result = yield
+        rec = state.current
+        if rec is not None and rec.step == item.name and rec.failed:
+>           raise AssertionError("limit failure: " + "; ".join(rec.failure_texts()))
+E           AssertionError: limit failure: fw_status_period_max_dev_ms=12.5023 not in [-inf, 10] ms
+
+hilstation/pytest_plugin.py:147: AssertionError
+=========================== short test summary info ============================
+FAILED j1939_tests/test_j1939_sequence.py::test_firmware_broadcast - Assertio...
+1 failed, 9 passed in 36.99s

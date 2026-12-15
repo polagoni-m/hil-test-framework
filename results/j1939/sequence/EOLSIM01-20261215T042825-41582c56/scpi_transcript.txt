@@ -1,0 +1,15 @@
+psu > *IDN?
+psu < HILSIM,PSU-30V3A,SIM-PSU-0001,1.0
+psu > CURR 3.0000
+psu > VOLT 12.0000
+psu > OUTP 1
+psu > VOLT 8.0000
+psu > VOLT 12.0000
+psu > VOLT 8.0000
+psu > VOLT 12.0000
+dmm > *IDN?
+dmm < HILSIM,DMM-6.5D,SIM-DMM-0001,1.0
+dyno > *IDN?
+dyno < HILSIM,DYNO-0.1NM,SIM-DYN-0001,1.0
+dyno > LOAD:LOCK 0
+dyno > LOAD:TORQ 0.000000

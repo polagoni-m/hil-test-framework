@@ -1,0 +1,51 @@
+
+=== vcan
+vcan_a4b0        UNKNOWN        <NOARP,UP,LOWER_UP> 
+vcan_a4b1        UNKNOWN        <NOARP,UP,LOWER_UP> 
+
+=== unit and integration tests
+........................................................................ [ 38%]
+........................................................................ [ 77%]
+.........................................                                [100%]
+185 passed in 59.74s
+
+=== end-of-line sequence, nominal unit
+...........                                                              [100%]= UNIT CI-NOMINAL-0001: PASS  (run EOLSIM01-20261215T044038-87714d4e, 10.0 s) ==
+report: out/ci_local/reports/CI-NOMINAL-0001_EOLSIM01-20261215T044038-87714d4e.html
+
+11 passed in 10.03s
+
+=== UDS sequence and download timing
+..............                                                           [100%]=== UNIT CI-UDS-0001: PASS  (run EOLSIM01-20261215T044051-c6c6c614, 41.4 s) ====
+report: out/ci_local/uds_reports/CI-UDS-0001_EOLSIM01-20261215T044051-c6c6c614.html
+
+14 passed in 41.40s
+BS  8 STmin 0 ms   64 KiB  rep 1: 1.510 s (42.4 KiB/s), DUT 1.220 s, erase 0.365 s, CRC ok
+BS  8 STmin 0 ms   64 KiB  rep 2: 1.538 s (41.6 KiB/s), DUT 1.220 s, erase 0.370 s, CRC ok
+2 downloads, 0 CRC failures, 5.0 s -> out/ci_local/uds_bench
+
+=== J1939 unit tests, HIL sequence and traceability matrix
+........................................................................ [ 88%]
+.........                                                                [100%]
+81 passed in 0.11s
+..........                                                               [100%]== UNIT CI-J1939-0001: PASS  (run EOLSIM01-20261215T044140-a19dd38a, 36.5 s) ===
+report: out/ci_local/j1939/reports/CI-J1939-0001_EOLSIM01-20261215T044140-a19dd38a.html
+
+10 passed in 36.49s
+{"requirements": 15, "PASS": 15, "FAIL": 0, "NOT TESTED": 0}
+
+=== small batch and analysis pipeline
+batch L01: 6 units, 0 with an injected defect, 2 stations
+[   1/6] MCL01-0001 exit=0 10.8 s
+[   2/6] MCL01-0002 exit=0 10.9 s
+[   3/6] MCL01-0003 exit=0 10.7 s
+[   4/6] MCL01-0004 exit=0 10.6 s
+[   5/6] MCL01-0006 exit=0 10.4 s
+[   6/6] MCL01-0005 exit=0 10.4 s
+first-pass yield 100.0 % of 6 units; defect detection 0/0; summary: out/ci_local/batch/summary.html
+18 failure modes, 15 covered by EOL measurements; uncovered: FM16, FM17, FM18
+beta 3.3356 [2.4773, 4.4914], eta 4457.284 h [4012.018, 4951.9671], B10 2270.2658 h [1815.3098, 2839.2435] (90 % CI)
+Weibull fit reproduced: {'beta': 3.3356, 'eta': 4457.284, 'b10': 2270.2658}
+
+ci_local: all steps passed
+rc=0

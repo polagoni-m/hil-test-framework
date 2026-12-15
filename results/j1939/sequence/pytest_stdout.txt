@@ -1,0 +1,110 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/mayank/ws/hil-uds/.venv/bin/python
+station EOL-SIM-01  serial MC-J1939-0001  run EOLSIM01-20261215T042825-41582c56
+limits /home/mayank/ws/hil-uds/config/limits/j1939_hil.yaml (part MC-DRV8871-G474 rev A)
+rootdir: /home/mayank/ws/hil-uds
+configfile: pyproject.toml
+collecting ... collected 10 items
+
+j1939_tests/test_j1939_sequence.py::test_power_on PASSED                 [ 10%]
+j1939_tests/test_j1939_sequence.py::test_address_claim PASSED            [ 20%]
+j1939_tests/test_j1939_sequence.py::test_vehicle_broadcast PASSED        [ 30%]
+j1939_tests/test_j1939_sequence.py::test_vehicle_yaw_rate_fault PASSED   [ 40%]
+j1939_tests/test_j1939_sequence.py::test_firmware_broadcast PASSED       [ 50%]
+j1939_tests/test_j1939_sequence.py::test_firmware_requests PASSED        [ 60%]
+j1939_tests/test_j1939_sequence.py::test_firmware_undervoltage_dtc PASSED [ 70%]
+j1939_tests/test_j1939_sequence.py::test_firmware_two_dtcs_by_bam PASSED [ 80%]
+j1939_tests/test_j1939_sequence.py::test_firmware_cmdt_loss_abort_timeout PASSED [ 90%]
+j1939_tests/test_j1939_sequence.py::test_station_cmdt_1785_bytes PASSED  [100%]
+== UNIT MC-J1939-0001: PASS  (run EOLSIM01-20261215T042825-41582c56, 36.8 s) ===
+report: /home/mayank/ws/hil-uds/out/j1939_eval/reports/MC-J1939-0001_EOLSIM01-20261215T042825-41582c56.html
+
+============================= 10 passed in 36.83s ==============================
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/mayank/ws/hil-uds/.venv/bin/python
+station EOL-SIM-01  serial MC-J1939-0002  run EOLSIM01-20261215T042904-741f21d7
+limits /home/mayank/ws/hil-uds/config/limits/j1939_hil.yaml (part MC-DRV8871-G474 rev A)
+rootdir: /home/mayank/ws/hil-uds
+configfile: pyproject.toml
+collecting ... collected 10 items
+
+j1939_tests/test_j1939_sequence.py::test_power_on PASSED                 [ 10%]
+j1939_tests/test_j1939_sequence.py::test_address_claim PASSED            [ 20%]
+j1939_tests/test_j1939_sequence.py::test_vehicle_broadcast PASSED        [ 30%]
+j1939_tests/test_j1939_sequence.py::test_vehicle_yaw_rate_fault PASSED   [ 40%]
+j1939_tests/test_j1939_sequence.py::test_firmware_broadcast PASSED       [ 50%]
+j1939_tests/test_j1939_sequence.py::test_firmware_requests PASSED        [ 60%]
+j1939_tests/test_j1939_sequence.py::test_firmware_undervoltage_dtc PASSED [ 70%]
+j1939_tests/test_j1939_sequence.py::test_firmware_two_dtcs_by_bam PASSED [ 80%]
+j1939_tests/test_j1939_sequence.py::test_firmware_cmdt_loss_abort_timeout PASSED [ 90%]
+j1939_tests/test_j1939_sequence.py::test_station_cmdt_1785_bytes PASSED  [100%]
+== UNIT MC-J1939-0002: PASS  (run EOLSIM01-20261215T042904-741f21d7, 36.8 s) ===
+report: /home/mayank/ws/hil-uds/out/j1939_eval/reports/MC-J1939-0002_EOLSIM01-20261215T042904-741f21d7.html
+
+============================= 10 passed in 36.81s ==============================
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/mayank/ws/hil-uds/.venv/bin/python
+station EOL-SIM-01  serial MC-J1939-0003  run EOLSIM01-20261215T042943-e5a7f037
+limits /home/mayank/ws/hil-uds/config/limits/j1939_hil.yaml (part MC-DRV8871-G474 rev A)
+rootdir: /home/mayank/ws/hil-uds
+configfile: pyproject.toml
+collecting ... collected 10 items
+
+j1939_tests/test_j1939_sequence.py::test_power_on PASSED                 [ 10%]
+j1939_tests/test_j1939_sequence.py::test_address_claim PASSED            [ 20%]
+j1939_tests/test_j1939_sequence.py::test_vehicle_broadcast PASSED        [ 30%]
+j1939_tests/test_j1939_sequence.py::test_vehicle_yaw_rate_fault PASSED   [ 40%]
+j1939_tests/test_j1939_sequence.py::test_firmware_broadcast PASSED       [ 50%]
+j1939_tests/test_j1939_sequence.py::test_firmware_requests PASSED        [ 60%]
+j1939_tests/test_j1939_sequence.py::test_firmware_undervoltage_dtc PASSED [ 70%]
+j1939_tests/test_j1939_sequence.py::test_firmware_two_dtcs_by_bam PASSED [ 80%]
+j1939_tests/test_j1939_sequence.py::test_firmware_cmdt_loss_abort_timeout PASSED [ 90%]
+j1939_tests/test_j1939_sequence.py::test_station_cmdt_1785_bytes PASSED  [100%]
+== UNIT MC-J1939-0003: PASS  (run EOLSIM01-20261215T042943-e5a7f037, 35.9 s) ===
+report: /home/mayank/ws/hil-uds/out/j1939_eval/reports/MC-J1939-0003_EOLSIM01-20261215T042943-e5a7f037.html
+
+============================= 10 passed in 35.94s ==============================
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/mayank/ws/hil-uds/.venv/bin/python
+station EOL-SIM-01  serial MC-J1939-0004  run EOLSIM01-20261215T043022-fc26a935
+limits /home/mayank/ws/hil-uds/config/limits/j1939_hil.yaml (part MC-DRV8871-G474 rev A)
+rootdir: /home/mayank/ws/hil-uds
+configfile: pyproject.toml
+collecting ... collected 10 items
+
+j1939_tests/test_j1939_sequence.py::test_power_on PASSED                 [ 10%]
+j1939_tests/test_j1939_sequence.py::test_address_claim PASSED            [ 20%]
+j1939_tests/test_j1939_sequence.py::test_vehicle_broadcast PASSED        [ 30%]
+j1939_tests/test_j1939_sequence.py::test_vehicle_yaw_rate_fault PASSED   [ 40%]
+j1939_tests/test_j1939_sequence.py::test_firmware_broadcast PASSED       [ 50%]
+j1939_tests/test_j1939_sequence.py::test_firmware_requests PASSED        [ 60%]
+j1939_tests/test_j1939_sequence.py::test_firmware_undervoltage_dtc PASSED [ 70%]
+j1939_tests/test_j1939_sequence.py::test_firmware_two_dtcs_by_bam PASSED [ 80%]
+j1939_tests/test_j1939_sequence.py::test_firmware_cmdt_loss_abort_timeout PASSED [ 90%]
+j1939_tests/test_j1939_sequence.py::test_station_cmdt_1785_bytes PASSED  [100%]
+== UNIT MC-J1939-0004: PASS  (run EOLSIM01-20261215T043022-fc26a935, 36.0 s) ===
+report: /home/mayank/ws/hil-uds/out/j1939_eval/reports/MC-J1939-0004_EOLSIM01-20261215T043022-fc26a935.html
+
+============================= 10 passed in 35.99s ==============================
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/mayank/ws/hil-uds/.venv/bin/python
+station EOL-SIM-01  serial MC-J1939-0005  run EOLSIM01-20261215T043100-476eb2df
+limits /home/mayank/ws/hil-uds/config/limits/j1939_hil.yaml (part MC-DRV8871-G474 rev A)
+rootdir: /home/mayank/ws/hil-uds
+configfile: pyproject.toml
+collecting ... collected 10 items
+
+j1939_tests/test_j1939_sequence.py::test_power_on PASSED                 [ 10%]
+j1939_tests/test_j1939_sequence.py::test_address_claim PASSED            [ 20%]
+j1939_tests/test_j1939_sequence.py::test_vehicle_broadcast PASSED        [ 30%]
+j1939_tests/test_j1939_sequence.py::test_vehicle_yaw_rate_fault PASSED   [ 40%]
+j1939_tests/test_j1939_sequence.py::test_firmware_broadcast PASSED       [ 50%]
+j1939_tests/test_j1939_sequence.py::test_firmware_requests PASSED        [ 60%]
+j1939_tests/test_j1939_sequence.py::test_firmware_undervoltage_dtc PASSED [ 70%]
+j1939_tests/test_j1939_sequence.py::test_firmware_two_dtcs_by_bam PASSED [ 80%]
+j1939_tests/test_j1939_sequence.py::test_firmware_cmdt_loss_abort_timeout PASSED [ 90%]
+j1939_tests/test_j1939_sequence.py::test_station_cmdt_1785_bytes PASSED  [100%]
+== UNIT MC-J1939-0005: PASS  (run EOLSIM01-20261215T043100-476eb2df, 36.9 s) ===
+report: /home/mayank/ws/hil-uds/out/j1939_eval/reports/MC-J1939-0005_EOLSIM01-20261215T043100-476eb2df.html
+
+============================= 10 passed in 36.94s ==============================

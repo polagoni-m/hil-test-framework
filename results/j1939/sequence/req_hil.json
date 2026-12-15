@@ -1,0 +1,90 @@
+{
+ "records": [
+  {
+   "nodeid": "j1939_tests/test_j1939_sequence.py::test_power_on",
+   "reqs": [
+    "J1939-FW-001"
+   ],
+   "outcome": "passed",
+   "message": ""
+  },
+  {
+   "nodeid": "j1939_tests/test_j1939_sequence.py::test_address_claim",
+   "reqs": [
+    "J1939-FW-001"
+   ],
+   "outcome": "passed",
+   "message": ""
+  },
+  {
+   "nodeid": "j1939_tests/test_j1939_sequence.py::test_vehicle_broadcast",
+   "reqs": [
+    "J1939-VEH-001",
+    "J1939-VEH-002",
+    "J1939-VEH-004"
+   ],
+   "outcome": "passed",
+   "message": ""
+  },
+  {
+   "nodeid": "j1939_tests/test_j1939_sequence.py::test_vehicle_yaw_rate_fault",
+   "reqs": [
+    "J1939-VEH-003"
+   ],
+   "outcome": "passed",
+   "message": ""
+  },
+  {
+   "nodeid": "j1939_tests/test_j1939_sequence.py::test_firmware_broadcast",
+   "reqs": [
+    "J1939-FW-002",
+    "J1939-FW-003"
+   ],
+   "outcome": "passed",
+   "message": ""
+  },
+  {
+   "nodeid": "j1939_tests/test_j1939_sequence.py::test_firmware_requests",
+   "reqs": [
+    "J1939-FW-004",
+    "J1939-TP-002"
+   ],
+   "outcome": "passed",
+   "message": ""
+  },
+  {
+   "nodeid": "j1939_tests/test_j1939_sequence.py::test_firmware_undervoltage_dtc",
+   "reqs": [
+    "J1939-FW-005",
+    "J1939-FW-006"
+   ],
+   "outcome": "passed",
+   "message": ""
+  },
+  {
+   "nodeid": "j1939_tests/test_j1939_sequence.py::test_firmware_two_dtcs_by_bam",
+   "reqs": [
+    "J1939-FW-007"
+   ],
+   "outcome": "passed",
+   "message": ""
+  },
+  {
+   "nodeid": "j1939_tests/test_j1939_sequence.py::test_firmware_cmdt_loss_abort_timeout",
+   "reqs": [
+    "J1939-FW-008",
+    "J1939-TP-001"
+   ],
+   "outcome": "passed",
+   "message": ""
+  },
+  {
+   "nodeid": "j1939_tests/test_j1939_sequence.py::test_station_cmdt_1785_bytes",
+   "reqs": [
+    "J1939-TP-001"
+   ],
+   "outcome": "passed",
+   "message": ""
+  }
+ ]
+}

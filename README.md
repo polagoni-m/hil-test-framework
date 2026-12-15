@@ -32,6 +32,7 @@ repo), and the unit-to-unit tolerances and defect rates are assumptions.
 - [How to run](#how-to-run)
 - [The EOL test plan](#the-eol-test-plan)
 - [UDS diagnostics over CAN](#uds-diagnostics-over-can)
+- [SAE J1939 on virtual CAN with a simulated haul truck](#sae-j1939-on-virtual-can-with-a-simulated-haul-truck)
 - [Results](#results)
 - [Design decisions and trade-offs](#design-decisions-and-trade-offs)
 - [Limitations](#limitations)
@@ -87,7 +88,10 @@ security-access lockout, is not exercised by the sequence; the EOL batch
 and life-test results were produced with the earlier pin `2da67fc`, before
 UDS existed) and is not modified; everything station-specific is added at build time
 (`EXTRA_ZEPHYR_MODULES`, `EXTRA_CONF_FILE`, a devicetree overlay that points
-the CAN controller at a host SocketCAN interface).
+the CAN controller at a host SocketCAN interface). On the `j1939` branch
+the pin is firmware commit `eb7d433` (its `j1939` branch, which adds the
+J1939 node); that branch has to be published to the firmware repository
+before `git submodule update` resolves the pin.
 
 ## How to run
 
@@ -123,6 +127,9 @@ python -m pytest eol_tests --serial SN0001 -v      # one unit through the EOL se
 python -m pytest uds_tests --serial SN0001 -v      # UDS diagnostic sequence (needs vcan)
 python tools/run_uds_bench.py --can-if vcan0       # download time / throughput matrix
 tools/uds_evaluate.sh                              # regenerate results/uds/ (~8 min)
+python -m pytest j1939_tests --serial MC-J1939-0001 --can-if vcan0  # J1939 HIL sequence
+CAN_IF=vcan0 tools/j1939_evaluate.sh               # regenerate results/j1939/ (5 runs)
+tools/ci_local.sh                                  # the CI steps on a local vcan
 python tools/run_batch.py --units 200 --workers 4  # simulated batch + analysis
 python tools/run_lifetest.py --workers 4           # synthetic life test + Weibull fit
 python tools/make_fmea.py --batch-db out/batch/batch.sqlite
@@ -140,11 +147,13 @@ unchanged (this path was not exercised, since no instruments were available).
 CI ([.github/workflows/ci.yml](.github/workflows/ci.yml)) sets up the Zephyr
 workspace and SDK, builds the DUT, creates vcan interfaces, runs the test
 suite, a nominal EOL run, the UDS sequence plus a short download-timing run
-(only when vcan is available), a 6-unit batch and the FMEA, and re-fits the
+(only when vcan is available), the J1939 unit tests, one J1939 HIL
+sequence run and the traceability matrix, a 6-unit batch and the FMEA, and re-fits the
 committed life data against [results/lifetest/weibull_fit.json](results/lifetest/weibull_fit.json).
 On the GitHub-hosted `ubuntu-24.04` runner the `vcan` module loads (from
 `linux-modules-extra`), so CI runs the whole suite (104 tests at the last
-local run), including the CAN and UDS integration tests, with
+local run; 185 with the J1939 tests, see
+[results/j1939/ci_local/](results/j1939/ci_local/)), including the CAN and UDS integration tests, with
 `HIL_REQUIRE_CAN=1`, and the nominal EOL run includes both CAN steps. If `vcan` cannot be loaded, the workflow prints a warning and
 the CAN steps are skipped instead of failing. CI does not re-run the 200-unit
 batch or the full life test (about 20 minutes); those numbers come from
@@ -258,6 +267,156 @@ the three 256 KiB downloads lost a frame and the TransferData request got
 no response (the firmware counted one ISO-TP receive error), which is why
 the server announces BS 8. Any non-zero STmin dominates (the tester sleeps
 between consecutive frames on the host clock).
+
+## SAE J1939 on virtual CAN with a simulated haul truck
+
+A J1939 layer on the same vcan setup, and a requirement-traced HIL
+sequence in which a simulated 60 t haul-truck model acts as the engine and
+brake controllers. The motor-controller firmware on `native_sim` is a third
+J1939 node, and the station acts as the service tool. Everything runs on
+SocketCAN `vcan` and in simulation. No truck, no real ECU and no physical
+bus were involved.
+
+### Where the J1939 code lives
+
+| Part | Where | Why there |
+|---|---|---|
+| Firmware node (C) | [motor-controller-firmware `j1939` branch](https://github.com/polagoni-m/motor-controller-firmware/tree/j1939): `lib/j1939/`, `app/src/j1939_if.c` | The ECU side has to run in the firmware: address claim (SA 0x80), motor status PGN 65296 every 100 ms, DM1 every 1 s and on change from the fault manager, DM2/DM11, answers to requests (software and component identification, NACK), and BAM and RTS/CTS senders. It has no transport receiver: nothing it accepts is longer than 8 bytes, so an incoming RTS is refused with Connection Abort (reason 2). 23 Ztest cases cover the codec and transport. |
+| Station stack (Python) | [hilstation/j1939/](hilstation/j1939/) | The test side: 29-bit ID and PDU1/PDU2 codec, parameter scaling, DM1/DM2, the BAM/CMDT transport with T1–T4 timeouts, a node on python-can, the firmware-clock mapping and trace output. A station needs its own stack anyway, both to check the firmware's and to stand in for nodes that are not there. |
+| Plant | [hilstation/plant/](hilstation/plant/) | `haul_truck.py` is the dynamic bicycle model from vehicle-state-estimation-sysid (vendored unchanged). `truck_ecus.py` runs it in its own process and publishes EEC1 (20 ms), VDC2 (10 ms), CCVS1 and EBC1 (100 ms) and DM1 from SA 0x00 (engine) and 0x0B (brakes), with injectable sensor faults. |
+
+Parameters used (scaling from public descriptions of the parameters):
+
+| PGN | Parameter (SPN) | Resolution / offset |
+|---|---|---|
+| EEC1 61444 | engine speed (190) | 0.125 rpm/bit, 0 |
+| EEC1 61444 | driver's demand / actual torque (512, 513) | 1 %/bit, −125 % |
+| CCVS1 65265 | wheel-based vehicle speed (84) | 1/256 km/h/bit, 0 |
+| EBC1 61441 | brake pedal position (521) | 0.4 %/bit, 0 |
+| VDC2 61449 | steering wheel angle (1807) | 1/1024 rad/bit, −31.374 rad |
+| VDC2 61449 | yaw rate (1808) | 1/8192 rad/s/bit, −3.92 rad/s |
+| VDC2 61449 | lateral acceleration (1809) | 1/2048 m/s² per bit, −15.687 m/s² |
+| VDC2 61449 | longitudinal acceleration (1810) | 0.1 m/s² per bit, −12.5 m/s² |
+| MC_STATUS 65296 (proprietary B) | motor speed / current / supply voltage | 0.125 rpm, −4000 / 0.001 A, −32 / 0.05 V, 0 |
+
+The full list with field positions is in [hilstation/j1939/params.py](hilstation/j1939/params.py)
+and in the firmware's `docs/j1939.md`.
+
+### Requirements and the sequence
+
+[requirements/j1939_hil.yaml](requirements/j1939_hil.yaml) has 15
+requirements, frozen before the first run. [config/limits/j1939_hil.yaml](config/limits/j1939_hil.yaml)
+holds one limit per measurement, and each rationale names its requirement.
+The [j1939_tests/](j1939_tests/) sequence has 10 steps: power-on and address
+claim; vehicle broadcast periods and decoded values against the model's own
+values; an injected yaw-rate sensor offset and its DM1; firmware status and
+DM1 periods; requests (RTS/CTS, BAM, NACK); an under-voltage DM1, DM11 and
+DM2; two DTCs in one DM1 by BAM; the firmware's RTS/CTS with a lost packet,
+a receiver abort and T3; and a 1785-byte RTS/CTS transfer with a lost packet.
+[tools/j1939_trace_matrix.py](tools/j1939_trace_matrix.py) joins the
+requirements with the sequencer database (every run), the pytest
+requirement markers and the firmware Ztest results into
+[results/j1939/traceability_matrix.md](results/j1939/traceability_matrix.md)
+(also [html](results/j1939/traceability_matrix.html) and [csv](results/j1939/traceability_matrix.csv)).
+
+### Results
+
+From `tools/j1939_evaluate.sh` with 5 sequence runs
+([results/j1939/summary.json](results/j1939/summary.json),
+[repeats.md](results/j1939/repeats.md)):
+
+- **Traceability: 15 requirements, 15 PASS, 0 FAIL, 0 NOT TESTED**, judged
+  over all 5 runs. 5/5 runs passed. The reference run took 36.8 s with
+  10/10 steps and 57/57 measurements passing.
+- Station unit tests: 81 passed (codec, transport, clock mapping). Firmware:
+  `motorctl.j1939` 23/23 Ztest cases.
+
+| Measurement | Reference run | 5 runs (min..max) | Limit |
+|---|---|---|---|
+| EEC1 period, mean / p99 \|dev\| | 19.9998 / 0.544 ms | p99 0.423..0.725 ms | 19.6..20.4 / ≤ 10 ms |
+| VDC2 period, mean / p99 \|dev\| | 9.99994 / 0.394 ms | p99 0.313..0.584 ms | 9.8..10.2 / ≤ 5 ms |
+| Decoded value vs model, worst | 0.4999 LSB over 1700 frames | 0.4999 LSB | ≤ 0.5 LSB |
+| Yaw-rate DTC (SPN 1808 FMI 2) set / cleared | 0.510 s / 1.010 s | 0.5101..0.5103 s / 1.01 s | ≤ 1 s / ≤ 2 s |
+| Firmware status period, mean / max \|dev\| | 99.9997 / 4.19 ms | max 4.19..7.93 ms | 99..101 / ≤ 10 ms |
+| Firmware DM1 period, mean | 1000.44 ms | 999.1..1001 ms | 990..1010 ms |
+| Firmware request → first response | 0.152 ms | 0.152..0.698 ms | ≤ 200 ms |
+| Firmware under-voltage → DM1 (SPN 168 FMI 1) | 0.82 ms | −7.13..0.82 ms | −10..50 ms |
+| Firmware BAM packet gap, min / max | 49.88 / 53.04 ms | min 48.32..50.28 ms | ≥ 48 / ≤ 200 ms |
+| Station BAM packet gap, min / max | 50.11 / 50.24 ms | min 50.03..50.11 ms | ≥ 50 / ≤ 200 ms |
+| Firmware T3 abort (no CTS) | 1253.9 ms | 1248..1254 ms | 1248..1300 ms |
+
+Firmware times are on the firmware's own clock (see below). The other
+times use the host's monotonic clock.
+
+Transport throughput on vcan (reference run, `key_info`): a 1785-byte
+RTS/CTS transfer to the simulated engine with one lost packet took
+0.0825 s (21,638 B/s, 1 retransmission request). The firmware's software
+identification by RTS/CTS ran at 3,888.4 B/s. A 100-byte BAM (16 frames)
+took 0.7528 s, set by the 50 ms packet spacing. vcan has no bit timing, so
+these are software-path figures, not bus figures.
+
+**Measurement notes.**
+- `native_sim` runs at about 0.84× host time in the reference run
+  (`fw_clock_rate`), and the rate drifts with host load. Firmware times
+  are therefore mapped from the 10 Hz heartbeat, which carries the uptime,
+  with a least-squares line through the heartbeats within ±0.5 s.
+- One line over a whole window left 11.7 ms RMS residual
+  (`fw_clock_fit_residual_ms`).
+- The firmware BAM-gap limit (≥ 48 ms) includes a 2 ms allowance for this
+  mapping. In the requirement the spacing is 50 ms.
+- Margins are thin on two measurements: the firmware BAM gap minimum
+  (48.32 ms in the worst run) and T3 (1248 ms, at the lower limit).
+- An earlier evaluation (not kept) interpolated between the two
+  neighbouring heartbeats, and its firmware BAM gap minimum fell below the
+  limit in some runs. That led to the local fit.
+
+**Found by the sequence.**
+- The firmware's BAM sender timed each packet from before a blocking send,
+  so its gaps came out short of 50 ms on its own clock. It now times the next
+  packet from the end of the send (firmware commit `caa17b1`, with a
+  Ztest), and the station sender does the same.
+- Under WSL2 the host wall clock was seen to step during runs. The
+  station therefore converts kernel receive timestamps to
+  `CLOCK_MONOTONIC` and counts any steps it sees
+  (`tester_wall_clock_steps_seen`, 0 in the reference run).
+
+### Running it
+
+```bash
+sudo tools/setup_vcan.sh 1                 # vcan0
+python -m pytest tests/test_j1939_codec.py tests/test_j1939_tp.py tests/test_j1939_timing.py
+python -m pytest j1939_tests --serial MC-J1939-0001 --can-if vcan0 -v
+CAN_IF=vcan0 RUNS=5 tools/j1939_evaluate.sh  # regenerate results/j1939/
+tools/ci_local.sh                          # the CI workflow's steps on a local vcan
+```
+
+The firmware pin for this branch is the `j1939` branch of
+motor-controller-firmware (commit `eb7d433`). **That branch has to be
+published to the firmware repository before `git submodule update` can
+resolve this pin.**
+
+### Local CI
+
+[tools/ci_local.sh](tools/ci_local.sh) runs the CI workflow's steps on a
+local vcan. Both runs after the evaluation are kept in
+[results/j1939/ci_local/](results/j1939/ci_local/). In each, the full
+pytest suite passed 185 tests, the nominal EOL run passed 11, the UDS
+sequence 14, and the J1939 unit tests 81.
+- **First run: one failure.** In the J1939 sequence,
+  `fw_status_period_max_dev_ms` was 12.50 ms against the ≤ 10 ms limit
+  (J1939-FW-002). Another build was running on the same machine at the
+  time. The data kept from that run cannot show whether the firmware sent
+  late on its own clock or the heartbeat mapping was off. Over the five
+  evaluation runs, the same value was 4.19..7.93 ms.
+- **Unchanged re-run: every step passed**, with 6.77 ms for the same
+  measurement.
+
+So J1939-FW-002 has the least margin under host load. The limit was not
+changed.
+
+The matrix header names commit `78c1e15` because the evaluation ran before
+the sequence, timing and tools commits on top of it. Those files were
+committed unchanged afterwards.
 
 ## Results
 
@@ -410,6 +569,14 @@ additions (vibration, ripple and thermal tests). Worksheet:
   that the image is written and verified in slot 2, not that it boots.
   ECUReset on native_sim re-initialises the application in place. Only
   physical addressing (0x7E0 / 0x7E8) and one security level are tested.
+- J1939 runs on vcan only, between simulated nodes: no bit timing,
+  arbitration, error frames or bus load, and no real J1939 ECU. The
+  vehicle ECUs are a Python model of a haul truck, not a vehicle. The
+  firmware has no transport receiver. Its address-claim arbitration (NAME
+  comparison, cannot-claim) is implemented but not tested; only the claim
+  itself is. Firmware
+  timing is inferred from its heartbeat, and two measurements (BAM gap
+  minimum, status-period deviation) have little margin under host load.
 
 ## Next steps
 
