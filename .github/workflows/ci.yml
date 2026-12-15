@@ -89,6 +89,23 @@ jobs:
             --can-if vcan0 --db out/ci/uds.sqlite --report-dir out/ci/uds_reports --noise-seed 1
           python tools/run_uds_bench.py --can-if vcan0 --quick --reps 2 --out out/ci/uds_bench
 
+      # SAE J1939 on vcan: the haul-truck model (simulated engine and brake
+      # controllers) and the firmware's J1939 node on one bus; timing, values,
+      # DM1 on injected faults, BAM and RTS/CTS with loss and abort, then the
+      # requirements traceability matrix (requirements/j1939_hil.yaml).
+      - name: J1939 HIL sequence and traceability matrix on vcan
+        if: steps.vcan.outputs.require == '1'
+        working-directory: hil-test-framework
+        run: |
+          python -m pytest tests/test_j1939_codec.py tests/test_j1939_tp.py tests/test_j1939_timing.py \
+            -q -p no:cacheprovider --req-report out/ci/j1939/req_unit.json
+          python -m pytest j1939_tests -v -p no:cacheprovider --serial CI-J1939-0001 \
+            --can-if vcan0 --db out/ci/j1939/j1939.sqlite --report-dir out/ci/j1939/reports \
+            --noise-seed 1 --req-report out/ci/j1939/req_hil.json
+          python tools/j1939_trace_matrix.py --db out/ci/j1939/j1939.sqlite \
+            --req-report out/ci/j1939/req_unit.json --req-report out/ci/j1939/req_hil.json \
+            --ztest results/j1939/ztest_j1939.json --out out/ci/j1939/matrix
+
       - name: Small batch and analysis pipeline (smoke test)
         working-directory: hil-test-framework
         run: |
