@@ -1,8 +1,8 @@
 ============================= test session starts ==============================
-platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/mayank/ws/hil-test-framework/.venv/bin/python
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- <repo>/.venv/bin/python
 station EOL-SIM-01  serial MC-NOMINAL-0001  run EOLSIM01-20261213T034537-28d6d525
-limits /home/mayank/ws/hil-test-framework/config/limits/motor_controller_eol.yaml (part MC-DRV8871-G474 rev A)
-rootdir: /home/mayank/ws/hil-test-framework
+limits <repo>/config/limits/motor_controller_eol.yaml (part MC-DRV8871-G474 rev A)
+rootdir: <repo>
 configfile: pyproject.toml
 collecting ... collected 11 items
 
@@ -18,6 +18,6 @@ eol_tests/test_motor_controller_eol.py::test_stall_detection PASSED      [ 81%]
 eol_tests/test_motor_controller_eol.py::test_can_telemetry PASSED        [ 90%]
 eol_tests/test_motor_controller_eol.py::test_can_control_crc_and_watchdog PASSED [100%]
 = UNIT MC-NOMINAL-0001: PASS  (run EOLSIM01-20261213T034537-28d6d525, 11.8 s) ==
-report: /home/mayank/ws/hil-test-framework/out/eval/nominal/MC-NOMINAL-0001_EOLSIM01-20261213T034537-28d6d525.html
+report: <repo>/out/eval/nominal/MC-NOMINAL-0001_EOLSIM01-20261213T034537-28d6d525.html
 
 ============================= 11 passed in 11.76s ==============================

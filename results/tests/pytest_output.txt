@@ -1,6 +1,6 @@
 ============================= test session starts ==============================
-platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/mayank/ws/hil-test-framework/.venv/bin/python
-rootdir: /home/mayank/ws/hil-test-framework
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- <repo>/.venv/bin/python
+rootdir: <repo>
 configfile: pyproject.toml
 testpaths: tests
 collecting ... collected 95 items
