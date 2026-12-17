@@ -1,8 +1,8 @@
 ============================= test session starts ==============================
-platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/mayank/ws/hil-uds/.venv/bin/python
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- <repo>/.venv/bin/python
 station EOL-SIM-01  serial MC-UDS-0001  run EOLSIM01-20261214T040551-9e59405a
-limits /home/mayank/ws/hil-uds/config/limits/motor_controller_uds.yaml (part MC-DRV8871-G474 rev A)
-rootdir: /home/mayank/ws/hil-uds
+limits <repo>/config/limits/motor_controller_uds.yaml (part MC-DRV8871-G474 rev A)
+rootdir: <repo>
 configfile: pyproject.toml
 collecting ... collected 14 items
 
